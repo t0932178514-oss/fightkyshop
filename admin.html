@@ -29,53 +29,59 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col pb-12">
 
   <!-- ==================== ตั้งค่าระบบหลังบ้าน FIGHTKYSHOP ==================== -->
   <script>
     const ADMIN_CONFIG = {
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
-      SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
-      ADMIN_PASSWORD: "150751" // เปลี่ยนรหัสผ่านเข้าหน้าแอดมินตรงนี้ได้
+      SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql"
     };
   </script>
   <!-- ======================================================================= -->
 
-  <!-- หน้าจอล็อกอินเข้าหลังบ้าน -->
+  <!-- หน้าจอล็อกอินเข้าหลังบ้าน (Supabase Auth) -->
   <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="glass-card rounded-3xl max-w-sm w-full p-6 text-center border border-emerald-500/30 shadow-2xl">
       <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+        <i data-lucide="lock" class="w-7 h-7"></i>
       </div>
       <h1 class="text-xl font-bold text-white">หลังบ้าน FIGHTKY<span class="text-emerald-400">SHOP</span></h1>
-      <p class="text-xs text-zinc-400 mt-1 mb-5">กรอกรหัสผ่านแอดมินเพื่อจัดการร้านค้า</p>
+      <p class="text-xs text-zinc-400 mt-1 mb-5">เข้าสู่ระบบด้วยบัญชีแอดมิน Supabase</p>
 
-      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
-        <input id="admin-pass-input" type="password" required placeholder="รหัสผ่านแอดมิน" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white text-center focus:outline-none focus:border-emerald-500" />
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition">
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3 text-left">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">อีเมลแอดมิน</label>
+          <input id="admin-email-input" type="email" required placeholder="admin@fightkyshop.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">รหัสผ่าน</label>
+          <input id="admin-pass-input" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button id="login-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition mt-2">
           เข้าสู่ระบบหลังบ้าน
         </button>
       </form>
-      <p id="login-error" class="text-xs text-red-400 mt-2.5 hidden">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</p>
+      <p id="login-error" class="text-xs text-red-400 mt-3 hidden"></p>
     </div>
   </div>
 
   <!-- Navbar -->
   <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
           <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
         </div>
-        <div>
-          <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400">ADMIN</span></span>
-          <span class="block text-[10px] text-zinc-400 -mt-1">ระบบจัดการราคา · สต็อก · โค้ดส่วนลด · คำขอลูกค้า</span>
+        <div class="min-w-0">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white block truncate">FIGHTKY<span class="text-emerald-400">ADMIN</span></span>
+          <span id="admin-user-email" class="block text-[10px] text-zinc-400 -mt-1 truncate">ระบบจัดการร้านค้า</span>
         </div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <a href="./index.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 border border-zinc-700 transition">
           <i data-lucide="store" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>ดูหน้าร้าน</span>
+          <span class="hidden sm:inline">ดูหน้าร้าน</span>
         </a>
         <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-medium text-red-400 border border-red-500/40 transition">
           ออกจากระบบ
@@ -87,24 +93,87 @@
   <!-- Main Dashboard -->
   <main id="admin-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- แถวบน: จัดการโค้ดส่วนลด + คำขอสินค้าจากลูกค้า -->
+    <!-- แถบควบคุมสถานะร้านฉุกเฉิน + สรุปยอดขาย -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <!-- สวิตช์เปิด/ปิดร้านฉุกเฉิน -->
+      <div id="shop-status-card" class="glass-card rounded-2xl p-4 border border-emerald-500/30 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-zinc-400 font-medium">สถานะหน้าร้านตอนนี้</span>
+          <span id="shop-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">เปิดปกติ</span>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <span id="shop-status-label" class="text-sm font-bold text-white">เปิดรับออเดอร์</span>
+          <button id="toggle-shop-btn" type="button" onclick="toggleShopEmergencyClose()" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 text-xs font-bold transition">
+            ปิดร้านชั่วคราว
+          </button>
+        </div>
+      </div>
+
+      <!-- ยอดขายวันนี้ -->
+      <div class="glass-card rounded-2xl p-4 border border-zinc-800">
+        <span class="text-xs text-zinc-400 font-medium block">ยอดขายวันนี้</span>
+        <p class="text-2xl font-extrabold text-emerald-400 mt-1">฿<span id="stat-today-sales">0</span></p>
+        <span class="text-[11px] text-zinc-500 mt-1 block">นับจากออเดอร์ตั้งแต่ 00:00 น.</span>
+      </div>
+
+      <!-- ยอดขายรวมทั้งหมด -->
+      <div class="glass-card rounded-2xl p-4 border border-zinc-800">
+        <span class="text-xs text-zinc-400 font-medium block">ยอดขายสะสมทั้งหมด</span>
+        <p class="text-2xl font-extrabold text-amber-300 mt-1">฿<span id="stat-total-sales">0</span></p>
+        <span class="text-[11px] text-zinc-500 mt-1 block">รวมทั้งหมด <span id="stat-total-orders">0</span> ออเดอร์</span>
+      </div>
+
+      <!-- ออเดอร์รอส่งของ -->
+      <div class="glass-card rounded-2xl p-4 border border-zinc-800">
+        <span class="text-xs text-zinc-400 font-medium block">คิวรอส่งไอเทม</span>
+        <p class="text-2xl font-extrabold text-sky-400 mt-1"><span id="stat-pending-orders">0</span> <span class="text-sm font-normal text-zinc-400">รายการ</span></p>
+        <span class="text-[11px] text-zinc-500 mt-1 block">กดเปลี่ยนสถานะด้านล่างเมื่อเทรดเสร็จ</span>
+      </div>
+    </div>
+
+    <!-- ประวัติออเดอร์ลูกค้า (Order History) -->
+    <div class="glass-card rounded-2xl p-5 border border-emerald-500/25">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="receipt" class="w-5 h-5 text-emerald-400"></i>
+          <span>ประวัติออเดอร์ล่าสุด</span>
+        </h2>
+        <div class="flex items-center gap-2">
+          <select id="order-filter-status" onchange="renderAdminOrders()" class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-zinc-200 focus:outline-none">
+            <option value="all">ทั้งหมด</option>
+            <option value="pending">รอส่งของ</option>
+            <option value="completed">ส่งสำเร็จแล้ว</option>
+          </select>
+          <button type="button" onclick="loadAdminOrders()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs text-emerald-400 font-medium transition">
+            รีเฟรช
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-orders-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+        <p class="text-zinc-400 text-xs">กำลังโหลดประวัติออเดอร์...</p>
+      </div>
+    </div>
+
+    <!-- แถวกลาง: จัดการโค้ดส่วนลด + คำขอสินค้าจากลูกค้า -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       
-      <!-- 1. กล่องจัดการโค้ดส่วนลด (Promo Codes) -->
+      <!-- 1. กล่องจัดการโค้ดส่วนลดแบบจำกัดจำนวนครั้ง -->
       <div class="glass-card rounded-2xl p-5 border border-amber-500/25">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-base font-bold text-white flex items-center gap-2">
             <i data-lucide="ticket" class="w-5 h-5 text-amber-400"></i>
             <span>จัดการโค้ดส่วนลดหน้าร้าน</span>
           </h2>
-          <span class="text-[11px] text-zinc-400">ใช้งานได้ทันทีในตะกร้า</span>
+          <span class="text-[11px] text-zinc-400">จำกัดจำนวนครั้งได้</span>
         </div>
 
-        <form onsubmit="addAdminPromoCode(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
-          <input id="admin-promo-code" type="text" required placeholder="ชื่อโค้ด เช่น FIGHTKY50" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm uppercase text-white focus:outline-none focus:border-amber-400" />
-          <input id="admin-promo-discount" type="number" required min="1" placeholder="ลดกี่บาท (เช่น 10)" class="sm:w-36 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-400" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition shrink-0">
-            + สร้างโค้ด
+        <form onsubmit="addAdminPromoCode(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+          <input id="admin-promo-code" type="text" required placeholder="ชื่อโค้ด เช่น FLASH20" class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs sm:text-sm uppercase text-white focus:outline-none focus:border-amber-400" />
+          <input id="admin-promo-discount" type="number" required min="1" placeholder="ลด (บาท)" class="sm:col-span-3 px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+          <input id="admin-promo-max-uses" type="number" min="1" placeholder="จำนวนสิทธิ์ (ไม่ใส่=ไม่จำกัด)" title="เว้นว่างไว้ถ้าต้องการให้ใช้ได้ไม่จำกัดครั้ง" class="sm:col-span-4 px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="sm:col-span-12 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition">
+            + สร้างโค้ดส่วนลด
           </button>
         </form>
 
@@ -172,40 +241,228 @@
   <script>
     lucide.createIcons();
     const db = window.supabase.createClient(ADMIN_CONFIG.SUPABASE_URL, ADMIN_CONFIG.SUPABASE_ANON_KEY);
+    let allOrders = [];
+    let currentForceClosed = false;
 
-    // ===== ระบบล็อกอินแอดมิน =====
-    function checkAdminSession() {
-      if (sessionStorage.getItem('fightky_admin_auth') === 'true') {
+    // ===== ระบบล็อกอินด้วย Supabase Auth =====
+    async function checkAdminSession() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session && session.user) {
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('admin-dashboard').classList.remove('hidden');
+        document.getElementById('admin-user-email').textContent = session.user.email;
         loadAllAdminData();
-      }
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const pass = document.getElementById('admin-pass-input').value;
-      if (pass === ADMIN_CONFIG.ADMIN_PASSWORD) {
-        sessionStorage.setItem('fightky_admin_auth', 'true');
-        document.getElementById('login-error').classList.add('hidden');
-        checkAdminSession();
       } else {
-        document.getElementById('login-error').classList.remove('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('admin-dashboard').classList.add('hidden');
       }
     }
 
-    function logoutAdmin() {
-      sessionStorage.removeItem('fightky_admin_auth');
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email-input').value.trim();
+      const password = document.getElementById('admin-pass-input').value;
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'กำลังตรวจสอบ...';
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.textContent = 'เข้าสู่ระบบหลังบ้าน';
+
+      if (error) {
+        errEl.textContent = 'เข้าสู่ระบบไม่สำเร็จ: ' + error.message;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      checkAdminSession();
+    }
+
+    async function logoutAdmin() {
+      await db.auth.signOut();
       location.reload();
     }
 
     function loadAllAdminData() {
+      loadShopSettings();
+      loadAdminOrders();
       loadAdminPromoCodes();
       loadAdminRequests();
       loadAdminItems();
     }
 
-    // ===== 1. จัดการโค้ดส่วนลด =====
+    // ===== 0. สวิตช์เปิด/ปิดร้านฉุกเฉิน =====
+    async function loadShopSettings() {
+      const { data } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
+      currentForceClosed = Boolean(data?.force_closed);
+      updateShopStatusCardUI();
+    }
+
+    function updateShopStatusCardUI() {
+      const card = document.getElementById('shop-status-card');
+      const pill = document.getElementById('shop-status-pill');
+      const label = document.getElementById('shop-status-label');
+      const btn = document.getElementById('toggle-shop-btn');
+
+      if (currentForceClosed) {
+        card.className = 'glass-card rounded-2xl p-4 border border-red-500/40 flex flex-col justify-between';
+        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400';
+        pill.textContent = 'ปิดฉุกเฉิน';
+        label.textContent = 'ปิดรับออเดอร์ชั่วคราว';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition';
+        btn.textContent = 'เปิดร้านอีกครั้ง';
+      } else {
+        card.className = 'glass-card rounded-2xl p-4 border border-emerald-500/30 flex flex-col justify-between';
+        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400';
+        pill.textContent = 'เปิดปกติ';
+        label.textContent = 'เปิดรับออเดอร์ตามเวลา';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 text-xs font-bold transition';
+        btn.textContent = 'ปิดร้านชั่วคราว';
+      }
+    }
+
+    async function toggleShopEmergencyClose() {
+      const nextState = !currentForceClosed;
+      const msg = nextState
+        ? 'ยืนยันการ "ปิดร้านชั่วคราว" ใช่ไหมครับ? (ลูกค้าหน้าร้านจะกดสั่งซื้อไม่ได้จนกว่าคุณจะกดเปิดใหม่)'
+        : 'ยืนยันการ "เปิดร้านอีกครั้ง" ใช่ไหมครับ?';
+      if (!confirm(msg)) return;
+
+      const { error } = await db
+        .from('shop_settings')
+        .upsert({ id: 1, force_closed: nextState, updated_at: new Date().toISOString() });
+
+      if (error) {
+        alert('อัปเดตสถานะร้านไม่สำเร็จ: ' + error.message);
+        return;
+      }
+
+      currentForceClosed = nextState;
+      updateShopStatusCardUI();
+    }
+
+    // ===== 1. ประวัติออเดอร์และสรุปยอดขาย =====
+    async function loadAdminOrders() {
+      const listEl = document.getElementById('admin-orders-list');
+      const { data, error } = await db
+        .from('orders')
+        .select('*')
+        .order('id', { ascending: false })
+        .limit(100);
+
+      if (error) {
+        listEl.innerHTML = `<p class="text-red-400 text-xs">โหลดประวัติออเดอร์ไม่สำเร็จ: ${error.message}</p>`;
+        return;
+      }
+
+      allOrders = data || [];
+      calculateOrderStats();
+      renderAdminOrders();
+    }
+
+    function calculateOrderStats() {
+      const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+      let todaySales = 0;
+      let totalSales = 0;
+      let pendingCount = 0;
+
+      for (const ord of allOrders) {
+        const amt = Number(ord.total_amount) || 0;
+        totalSales += amt;
+
+        const ordDateStr = new Date(ord.created_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+        if (ordDateStr === todayStr) {
+          todaySales += amt;
+        }
+        if (ord.status !== 'completed') {
+          pendingCount += 1;
+        }
+      }
+
+      document.getElementById('stat-today-sales').textContent = todaySales.toLocaleString();
+      document.getElementById('stat-total-sales').textContent = totalSales.toLocaleString();
+      document.getElementById('stat-total-orders').textContent = allOrders.length;
+      document.getElementById('stat-pending-orders').textContent = pendingCount;
+    }
+
+    function renderAdminOrders() {
+      const listEl = document.getElementById('admin-orders-list');
+      const filter = document.getElementById('order-filter-status').value;
+      const filtered = filter === 'all'
+        ? allOrders
+        : allOrders.filter(o => (o.status || 'pending') === filter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-zinc-500 text-xs text-center py-6">ยังไม่มีรายการออเดอร์ในหมวดนี้</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(ord => {
+        const isDone = ord.status === 'completed';
+        const timeStr = new Date(ord.created_at).toLocaleString('th-TH', {
+          timeZone: 'Asia/Bangkok',
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        return `
+          <div class="bg-zinc-950/90 border ${isDone ? 'border-zinc-800/80' : 'border-amber-500/40'} rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-xs text-amber-300 tracking-wider">${ord.order_code}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
+                  ${isDone ? '✓ ส่งสำเร็จแล้ว' : '⏳ รอส่งของ'}
+                </span>
+                <span class="text-[11px] text-zinc-500">${timeStr} น.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-white">${ord.roblox_username}</span>
+                <button type="button" onclick="copyText('${ord.roblox_username.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[10px] text-zinc-300">
+                  คัดลอกชื่อ
+                </button>
+              </div>
+              <p class="text-xs text-zinc-300">${ord.items_summary}</p>
+              ${ord.promo_used ? `<p class="text-[11px] text-amber-300/90">ส่วนลด: ${ord.promo_used}</p>` : ''}
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-zinc-800">
+              <div class="text-left sm:text-right">
+                <span class="text-base font-extrabold text-emerald-400">฿${ord.total_amount}</span>
+                <span class="block text-[10px] text-zinc-400">${ord.payment_method || ''}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleOrderStatus(${ord.id}, '${isDone ? 'pending' : 'completed'}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isDone ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'}">
+                  ${isDone ? 'ย้อนกลับเป็นรอส่ง' : '✓ กดยืนยันส่งของแล้ว'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleOrderStatus(id, nextStatus) {
+      const { error } = await db.from('orders').update({ status: nextStatus }).eq('id', id);
+      if (error) {
+        alert('อัปเดตสถานะออเดอร์ไม่สำเร็จ: ' + error.message);
+        return;
+      }
+      loadAdminOrders();
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      alert('คัดลอกชื่อลูกค้าแล้ว: ' + txt);
+    }
+
+    // ===== 2. จัดการโค้ดส่วนลด (รองรับจำกัดจำนวนครั้ง) =====
     async function loadAdminPromoCodes() {
       const listEl = document.getElementById('admin-promo-list');
       const { data, error } = await db
@@ -223,39 +480,53 @@
         return;
       }
 
-      listEl.innerHTML = data.map(item => `
-        <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
-          <div class="min-w-0">
-            <span class="font-bold text-amber-300 tracking-wider text-sm">${item.code}</span>
-            <span class="text-zinc-300 text-xs ml-2">ลด ฿${item.discount}</span>
-            <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.is_active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">
-              ${item.is_active ? 'เปิดใช้งาน' : 'ปิดอยู่'}
-            </span>
+      listEl.innerHTML = data.map(item => {
+        const used = item.used_count ?? 0;
+        const quotaBadge = item.max_uses !== null
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-md bg-zinc-800 text-sky-300 text-[10px]">ใช้ไป ${used}/${item.max_uses} ครั้ง</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 text-[10px]">ใช้ไป ${used} ครั้ง (ไม่จำกัด)</span>`;
+
+        return `
+          <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-bold text-amber-300 tracking-wider text-sm">${item.code}</span>
+                <span class="text-zinc-300 text-xs ml-1">ลด ฿${item.discount}</span>
+                <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.is_active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">
+                  ${item.is_active ? 'เปิดใช้งาน' : 'ปิดอยู่'}
+                </span>
+              </div>
+              <div class="mt-1">${quotaBadge}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="toggleAdminPromoCode(${item.id}, ${!item.is_active})" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 transition">
+                ${item.is_active ? 'ปิดโค้ด' : 'เปิดโค้ด'}
+              </button>
+              <button type="button" onclick="deleteAdminPromoCode(${item.id})" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs text-red-400 transition">
+                ลบ
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="toggleAdminPromoCode(${item.id}, ${!item.is_active})" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 transition">
-              ${item.is_active ? 'ปิดโค้ด' : 'เปิดโค้ด'}
-            </button>
-            <button type="button" onclick="deleteAdminPromoCode(${item.id})" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs text-red-400 transition">
-              ลบ
-            </button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     async function addAdminPromoCode(e) {
       e.preventDefault();
       const codeInput = document.getElementById('admin-promo-code');
       const discountInput = document.getElementById('admin-promo-discount');
+      const maxUsesInput = document.getElementById('admin-promo-max-uses');
+
       const code = codeInput.value.trim().toUpperCase();
       const discount = Number(discountInput.value);
+      const maxUsesRaw = maxUsesInput.value.trim();
+      const maxUses = maxUsesRaw !== '' ? parseInt(maxUsesRaw, 10) : null;
 
       if (!code || discount <= 0) return;
 
       const { error } = await db
         .from('promo_codes')
-        .insert([{ code, discount, is_active: true }]);
+        .insert([{ code, discount, max_uses: maxUses, used_count: 0, is_active: true }]);
 
       if (error) {
         alert('เพิ่มโค้ดไม่สำเร็จ (อาจมีชื่อโค้ดนี้ซ้ำแล้ว): ' + error.message);
@@ -264,6 +535,7 @@
 
       codeInput.value = '';
       discountInput.value = '';
+      maxUsesInput.value = '';
       loadAdminPromoCodes();
     }
 
@@ -278,7 +550,7 @@
       loadAdminPromoCodes();
     }
 
-    // ===== 2. จัดการคำขอสินค้าจากลูกค้า =====
+    // ===== 3. จัดการคำขอสินค้าจากลูกค้า =====
     async function loadAdminRequests() {
       const listEl = document.getElementById('admin-requests-list');
       const { data, error } = await db
@@ -314,7 +586,7 @@
       loadAdminRequests();
     }
 
-    // ===== 3. จัดการสินค้า ราคา และสต็อก =====
+    // ===== 4. จัดการสินค้า ราคา และสต็อก =====
     async function loadAdminItems() {
       const listEl = document.getElementById('admin-items-list');
       const { data, error } = await db
