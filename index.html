@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIGHTKYSHOP · ส่งไอเทม Roblox อัตโนมัติ 24 ชม.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Kanit', sans-serif; background-color: #09090b; color: #f4f4f5; }
+    .glass-card { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================= ตั้งค่าระบบร้านค้า FIGHTKYSHOP ================= -->
+  <script>
+    const SHOP_CONFIG = {
+      SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
+      PROMPTPAY_ID: "0932178514",
+      DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580589305821139085/4jQLSwa9df0FTv1GYRwd57RIYNM4vZOfLWZcsigkWVa3ju8MQBTdENCBtundyX6J7iii",
+      CONTACT_URL: "https://facebook.com"
+    };
+  </script>
+  <!-- ================================================================ -->
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="zap" class="w-5 h-5 text-white fill-white"></i>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-wide text-white">FIGHTKY<span class="text-emerald-400">SHOP</span></span>
+          <span class="block text-[10px] text-zinc-400 -mt-1">ส่งไอเทม Roblox · เทรดไวใน 1 นาที</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="nav-contact" href="#" target="_blank" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
+          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> ติดต่อแอดมิน
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+    <!-- Hero & 4 Rules -->
+    <div class="glass-card rounded-2xl p-6 mb-8 border-emerald-500/20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ระบบพร้อมส่ง 24 ชม.
+          </span>
+          <h1 class="text-2xl md:text-3xl font-bold text-white">ร้านค้าไอเทม & ตัวลับ Roblox</h1>
+          <p class="text-sm text-zinc-400 mt-1">ไม่ต้องสุ่ม ไม่ขอรหัสผ่าน โอนปุ๊บทีมงาน/บอทเข้าเทรดให้ในเกมทันที</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
+          <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">@</span>
+          <div><p class="font-semibold text-zinc-200">ใช้ชื่อที่มี @ เท่านั้น</p><p class="text-zinc-400">ไม่ใช่ชื่อเล่นบรรทัดบน</p></div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
+          <span class="font-bold text-amber-400 bg-amber-500/10 px-2 py-1 rounded">&lt;24</span>
+          <div><p class="font-semibold text-zinc-200">ห้องสาธารณะไม่เต็ม</p><p class="text-zinc-400">งดใช้ห้อง VIP</p></div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
+          <span class="font-bold text-sky-400 bg-sky-500/10 px-2 py-1 rounded">LV</span>
+          <div><p class="font-semibold text-zinc-200">เลเวลถึงเกณฑ์เทรด</p><p class="text-zinc-400">ตัวละครต้องพร้อมรับของ</p></div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
+          <span class="font-bold text-purple-400 bg-purple-500/10 px-2 py-1 rounded">✓</span>
+          <div><p class="font-semibold text-zinc-200">เปิด Join Everyone</p><p class="text-zinc-400">Settings &gt; Privacy</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button onclick="filterItems('all', this)" class="cat-btn px-
