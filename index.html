@@ -115,7 +115,7 @@
   </script>
   <!-- ======================================================================= -->
 
-  <!-- Toast แจ้งเตือนสวยๆ ด้านบนจอ (แทน alert เดิม) -->
+  <!-- Toast แจ้งเตือนสวยๆ ด้านบนจอ -->
   <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
 
   <!-- Custom Confirm Modal (หน้าต่างยืนยันสวยๆ แทน confirm เดิม) -->
@@ -471,14 +471,25 @@
   </div>
 
   <script>
-    lucide.createIcons();
+    try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+
     document.getElementById('nav-contact').href = SHOP_CONFIG.CONTACT_URL;
     document.getElementById('box-contact-link').href = SHOP_CONFIG.CONTACT_URL;
     document.getElementById('nav-credit').href = SHOP_CONFIG.CREDIT_URL;
     document.getElementById('hero-credit-btn').href = SHOP_CONFIG.CREDIT_URL;
     document.getElementById('thankyou-credit-btn').href = SHOP_CONFIG.CREDIT_URL;
+    document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
+    document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
 
-    const db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
+    let db = null;
+    try {
+      if (window.supabase) {
+        db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      console.error('Supabase init error:', e);
+    }
+
     let allItems = [];
     let cart = [];
     let appliedCode = "";
@@ -498,7 +509,6 @@
       gamepass: 'เกมพาซ'
     };
 
-    // ===== ระบบแจ้งเตือน Toast สวยๆ แทน alert() =====
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -508,12 +518,7 @@
         warning: 'bg-zinc-950/95 border-amber-400/60 text-amber-200 shadow-[0_10px_25px_rgba(251,191,36,0.2)]',
         info: 'bg-zinc-950/95 border-zinc-700 text-zinc-200 shadow-xl'
       };
-      const icons = {
-        success: '✓',
-        error: '✕',
-        warning: '!',
-        info: '✦'
-      };
+      const icons = { success: '✓', error: '✕', warning: '!', info: '✦' };
 
       toast.className = `animate-toast px-4 py-3 rounded-2xl border backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2.5 ${styles[type] || styles.info}`;
       toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">${icons[type] || '✦'}</span><span>${message}</span>`;
@@ -526,17 +531,14 @@
       }, 2800);
     }
 
-    // ===== หน้าต่างยืนยัน Custom Confirm Modal สวยๆ แทน confirm() =====
     function openConfirmModal(title, desc) {
       document.getElementById('confirm-modal-title').textContent = title;
       document.getElementById('confirm-modal-desc').textContent = desc;
       const modal = document.getElementById('custom-confirm-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
-      return new Promise((resolve) => {
-        confirmResolver = resolve;
-      });
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      return new Promise((resolve) => { confirmResolver = resolve; });
     }
 
     function closeConfirmModal(result) {
@@ -549,13 +551,15 @@
       }
     }
 
-    // เช็กสถานะเปิด-ปิดร้านจากปุ่มกดในหลังบ้านแอดมินอย่างเดียว
     async function syncShopManualStatus() {
-      const { data } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
-      if (data) {
-        isShopClosedByAdmin = Boolean(data.force_closed);
-      }
-      updateShopManualUI();
+      if (!db) return;
+      try {
+        const { data } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
+        if (data) {
+          isShopClosedByAdmin = Boolean(data.force_closed);
+        }
+        updateShopManualUI();
+      } catch (e) {}
     }
 
     function checkShopOpenStatus() {
@@ -634,7 +638,7 @@
         document.getElementById('float-cart-promo').textContent = pairDiscountPercent > 0
           ? `ลดโปรแล้ว ${pairDiscountPercent}%! กดเพื่อชำระเงิน`
           : `เพิ่มอีก 1 ชิ้น ลดเพิ่ม 5%`;
-        lucide.createIcons();
+        try { if (window.lucide) lucide.createIcons(); } catch (e) {}
       } else {
         floatBar.classList.add('hidden');
       }
@@ -888,13 +892,30 @@
 
     async function loadItems() {
       const grid = document.getElementById('items-grid');
-      const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
-      if (error) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-400 text-sm">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
+      if (!db) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-3"><p class="text-red-400 text-sm">เชื่อมต่อระบบไม่สำเร็จ กรุณากดรีเฟรชหน้าเว็บ</p><button type="button" onclick="location.reload()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">รีเฟรชหน้าเว็บ</button></div>`;
         return;
       }
-      allItems = data || [];
-      applyCurrentFilter();
+
+      const timeoutTimer = setTimeout(() => {
+        if (allItems.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-3"><p class="text-amber-300 text-sm">การเชื่อมต่อใช้เวลานานกว่าปกติ</p><button type="button" onclick="loadItems()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">กดโหลดรายการสินค้าอีกครั้ง</button></div>`;
+        }
+      }, 8000);
+
+      try {
+        const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
+        clearTimeout(timeoutTimer);
+        if (error) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-400 text-sm">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
+          return;
+        }
+        allItems = data || [];
+        applyCurrentFilter();
+      } catch (err) {
+        clearTimeout(timeoutTimer);
+        grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-3"><p class="text-red-400 text-sm">เกิดข้อผิดพลาดในการโหลดข้อมูล</p><button type="button" onclick="loadItems()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">ลองใหม่</button></div>`;
+      }
     }
 
     function applyCurrentFilter() {
@@ -983,7 +1004,7 @@
       document.getElementById('thankyou-modal').classList.remove('hidden');
       document.getElementById('thankyou-modal').classList.add('flex');
       syncBodyScrollLock();
-      lucide.createIcons();
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
 
     function closeThankYouModal() {
@@ -1010,7 +1031,7 @@
         boxTM.classList.remove('hidden');
         boxPP.classList.add('hidden');
       }
-      lucide.createIcons();
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
 
     function copyWalletPhone() {
@@ -1069,3 +1090,47 @@
           roblox_username: username,
           items_summary: itemsSummaryLines.join(', '),
           total_amount: finalTotal,
+          payment_method: currentPaymentMethod,
+          promo_used: promoSummary || null,
+          status: 'pending'
+        }]);
+
+        if (SHOP_CONFIG.DISCORD_WEBHOOK) {
+          const paymentChannel = currentPaymentMethod === 'TRUEMONEY'
+            ? `🟠 TrueMoney Wallet (${SHOP_CONFIG.TRUEMONEY_PHONE})`
+            : `🔵 QR พร้อมเพย์ (${SHOP_CONFIG.PROMPTPAY_ID})`;
+          const promoText = promoSummary ? ` [${promoSummary}]` : '';
+
+          const formData = new FormData();
+          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP! (${orderId})**\n• รายการ (${totalQty} ชิ้น):\n  - ${itemsSummaryLines.join('\n  - ')}\n• ยอดสุทธิ: **${finalTotal} บาท**${promoText}\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
+          formData.append('file', slipInput.files[0]);
+          await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, { method: 'POST', body: formData });
+        }
+
+        const receiptData = {
+          orderId,
+          username,
+          itemsText: itemsSummaryLines,
+          finalTotal
+        };
+
+        await clearCart(false);
+        slipInput.value = '';
+        clearSlipPreview();
+
+        loadItems();
+        openThankYouModal(receiptData);
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ยืนยันการสั่งซื้อ';
+      }
+    }
+
+    syncShopManualStatus();
+    setInterval(syncShopManualStatus, 15000);
+    loadItems();
+  </script>
+</body>
+</html>
