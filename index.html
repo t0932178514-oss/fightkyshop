@@ -15,7 +15,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ================= ตั้งค่าระบบร้านค้า FIGHTKYSHOP ================= -->
+  <!-- ==================== ตั้งค่าระบบร้านค้า FIGHTKYSHOP ==================== -->
   <script>
     const SHOP_CONFIG = {
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
@@ -25,62 +25,231 @@
       CONTACT_URL: "https://facebook.com"
     };
   </script>
-  <!-- ================================================================ -->
+  <!-- ======================================================================= -->
 
   <!-- Navbar -->
   <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-          <i data-lucide="zap" class="w-5 h-5 text-white fill-white"></i>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <i data-lucide="zap" class="w-5 h-5 text-zinc-950 fill-zinc-950"></i>
         </div>
         <div>
-          <span class="font-bold text-lg tracking-wide text-white">FIGHTKY<span class="text-emerald-400">SHOP</span></span>
+          <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400">SHOP</span></span>
           <span class="block text-[10px] text-zinc-400 -mt-1">ส่งไอเทม Roblox · เทรดไวใน 1 นาที</span>
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <a id="nav-contact" href="#" target="_blank" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
-          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> ติดต่อแอดมิน
+        <a id="nav-contact" href="#" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+          ติดต่อแอดมิน
         </a>
       </div>
     </div>
   </nav>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
     <!-- Hero & 4 Rules -->
-    <div class="glass-card rounded-2xl p-6 mb-8 border-emerald-500/20">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div class="glass-card rounded-2xl p-6 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full mb-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ระบบพร้อมส่ง 24 ชม.
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            ระบบพร้อมส่ง 24 ชม.
           </span>
-          <h1 class="text-2xl md:text-3xl font-bold text-white">ร้านค้าไอเทม & ตัวลับ Roblox</h1>
+          <h1 class="text-2xl md:text-3xl font-bold text-white">ร้านค้าไอเทม &amp; ตัวลับ Roblox</h1>
           <p class="text-sm text-zinc-400 mt-1">ไม่ต้องสุ่ม ไม่ขอรหัสผ่าน โอนปุ๊บทีมงาน/บอทเข้าเทรดให้ในเกมทันที</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
-          <span class="font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">@</span>
-          <div><p class="font-semibold text-zinc-200">ใช้ชื่อที่มี @ เท่านั้น</p><p class="text-zinc-400">ไม่ใช่ชื่อเล่นบรรทัดบน</p></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center gap-3">
+          <span class="font-bold text-emerald-400 bg-emerald-500/10 w-9 h-9 rounded-lg flex items-center justify-center shrink-0">@</span>
+          <div><p class="font-semibold text-zinc-100 text-xs">ใช้ชื่อที่มี @ เท่านั้น</p><p class="text-[11px] text-zinc-400">ไม่ใช่ชื่อเล่นบรรทัดบน</p></div>
         </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
-          <span class="font-bold text-amber-400 bg-amber-500/10 px-2 py-1 rounded">&lt;24</span>
-          <div><p class="font-semibold text-zinc-200">ห้องสาธารณะไม่เต็ม</p><p class="text-zinc-400">งดใช้ห้อง VIP</p></div>
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center gap-3">
+          <span class="font-bold text-amber-400 bg-amber-500/10 w-9 h-9 rounded-lg flex items-center justify-center text-xs shrink-0">&lt;24</span>
+          <div><p class="font-semibold text-zinc-100 text-xs">ห้องสาธารณะไม่เต็ม</p><p class="text-[11px] text-zinc-400">งดใช้ห้อง VIP</p></div>
         </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
-          <span class="font-bold text-sky-400 bg-sky-500/10 px-2 py-1 rounded">LV</span>
-          <div><p class="font-semibold text-zinc-200">เลเวลถึงเกณฑ์เทรด</p><p class="text-zinc-400">ตัวละครต้องพร้อมรับของ</p></div>
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center gap-3">
+          <span class="font-bold text-sky-400 bg-sky-500/10 w-9 h-9 rounded-lg flex items-center justify-center text-xs shrink-0">LV</span>
+          <div><p class="font-semibold text-zinc-100 text-xs">เลเวลถึงเกณฑ์เทรด</p><p class="text-[11px] text-zinc-400">ตัวละครต้องพร้อมรับของ</p></div>
         </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl flex items-start gap-3">
-          <span class="font-bold text-purple-400 bg-purple-500/10 px-2 py-1 rounded">✓</span>
-          <div><p class="font-semibold text-zinc-200">เปิด Join Everyone</p><p class="text-zinc-400">Settings &gt; Privacy</p></div>
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center gap-3">
+          <span class="font-bold text-purple-400 bg-purple-500/10 w-9 h-9 rounded-lg flex items-center justify-center text-xs shrink-0">✓</span>
+          <div><p class="font-semibold text-zinc-100 text-xs">เปิด Join Everyone</p><p class="text-[11px] text-zinc-400">Settings &gt; Privacy</p></div>
         </div>
       </div>
     </div>
 
     <!-- Category Tabs -->
-    <div class="flex flex-wrap gap-2 mb-6">
-      <button onclick="filterItems('all', this)" class="cat-btn px-
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5" id="category-tabs">
+      <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-zinc-950 transition shrink-0">ทั้งหมด</button>
+      <button onclick="filterCategory('character')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ตัวละคร (Character)</button>
+      <button onclick="filterCategory('weapon')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">อาวุธ (Weapon)</button>
+      <button onclick="filterCategory('pet')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">สัตว์เลี้ยง (Pet)</button>
+    </div>
+
+    <!-- Items Grid -->
+    <div id="items-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="col-span-full text-center py-12 text-zinc-400 text-sm">กำลังโหลดรายการสินค้า...</div>
+    </div>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-5 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h2 class="text-lg font-bold text-white mb-1">สั่งซื้อไอเทม</h2>
+      <p id="modal-item-name" class="text-sm text-emerald-400 font-medium mb-4"></p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">ชื่อในเกม Roblox (ใส่ @ ด้านหน้า เช่น @user123)</label>
+          <input id="roblox-username" type="text" placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-center">
+          <p class="text-xs text-zinc-400 mb-2">สแกน QR พร้อมเพย์เพื่อชำระเงิน</p>
+          <img id="promptpay-qr" src="" alt="PromptPay QR" class="w-44 h-44 mx-auto rounded-xl bg-white p-2 mb-2" />
+          <p class="text-xs text-zinc-300">พร้อมเพย์: <span id="promptpay-text" class="font-semibold text-white"></span></p>
+          <p class="text-base font-bold text-emerald-400 mt-1">ยอดโอน: <span id="modal-price"></span> บาท</p>
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">แนบสลิปการโอนเงิน</label>
+          <input id="slip-file" type="file" accept="image/*" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-zinc-800 file:text-emerald-400 hover:file:bg-zinc-700" />
+        </div>
+
+        <button id="submit-order-btn" onclick="submitOrder()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition">
+          ยืนยันการสั่งซื้อ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('nav-contact').href = SHOP_CONFIG.CONTACT_URL;
+
+    const db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
+    let allItems = [];
+    let selectedItem = null;
+
+    async function loadItems() {
+      const grid = document.getElementById('items-grid');
+      const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
+      if (error) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-400 text-sm">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
+        return;
+      }
+      allItems = data || [];
+      renderItems(allItems);
+    }
+
+    function renderItems(items) {
+      const grid = document.getElementById('items-grid');
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-zinc-400 text-sm">ยังไม่มีสินค้าในหมวดหมู่นี้</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(item => {
+        const outOfStock = (item.stock ?? 0) <= 0;
+        const visual = item.image_url
+          ? `<img src="${item.image_url}" alt="${item.name}" class="w-full h-32 object-cover rounded-xl mb-3 bg-zinc-800" />`
+          : `<div class="w-full h-32 rounded-xl mb-3 bg-zinc-900 border border-zinc-800 flex items-center justify-center text-5xl">${item.emoji || '📦'}</div>`;
+
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between hover:border-emerald-500/40 transition">
+            <div>
+              ${visual}
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400">${item.category || 'item'}</span>
+                <span class="text-[11px] ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">คงเหลือ ${item.stock ?? 0}</span>
+              </div>
+              <h3 class="font-semibold text-sm text-white line-clamp-1">${item.name}</h3>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between">
+              <span class="font-bold text-base text-emerald-400">฿${item.price}</span>
+              <button onclick="openCheckout(${item.id})" ${outOfStock ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-semibold ${outOfStock ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'} transition">
+                ${outOfStock ? 'สินค้าหมด' : 'สั่งซื้อ'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-500', 'text-zinc-950');
+        btn.classList.add('bg-zinc-900', 'text-zinc-300');
+      });
+      event.target.classList.remove('bg-zinc-900', 'text-zinc-300');
+      event.target.classList.add('bg-emerald-500', 'text-zinc-950');
+
+      if (cat === 'all') renderItems(allItems);
+      else renderItems(allItems.filter(i => (i.category || '').toLowerCase() === cat));
+    }
+
+    function openCheckout(id) {
+      selectedItem = allItems.find(i => i.id === id);
+      if (!selectedItem) return;
+      document.getElementById('modal-item-name').textContent = `${selectedItem.emoji || ''} ${selectedItem.name}`;
+      document.getElementById('modal-price').textContent = selectedItem.price;
+      document.getElementById('promptpay-text').textContent = SHOP_CONFIG.PROMPTPAY_ID;
+      document.getElementById('promptpay-qr').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_ID}/${selectedItem.price}.png`;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      document.getElementById('checkout-modal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-modal').classList.remove('flex');
+    }
+
+    async function submitOrder() {
+      const username = document.getElementById('roblox-username').value.trim();
+      const slipInput = document.getElementById('slip-file');
+      if (!username || !username.startsWith('@')) {
+        alert('กรุณากรอกชื่อในเกม Roblox ที่มี @ นำหน้า เช่น @player123');
+        return;
+      }
+      if (!slipInput.files.length) {
+        alert('กรุณาแนบสลิปการโอนเงินก่อนยืนยัน');
+        return;
+      }
+
+      const btn = document.getElementById('submit-order-btn');
+      btn.disabled = true;
+      btn.textContent = 'กำลังส่งคำสั่งซื้อ...';
+
+      try {
+        const newStock = Math.max(0, (selectedItem.stock || 1) - 1);
+        await db.from('items').update({ stock: newStock }).eq('id', selectedItem.id);
+
+        if (SHOP_CONFIG.DISCORD_WEBHOOK) {
+          const formData = new FormData();
+          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP!**\n• สินค้า: **${selectedItem.name}** (${selectedItem.price} บาท)\n• ชื่อลูกค้า: \`${username}\``);
+          formData.append('file', slipInput.files[0]);
+          await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, { method: 'POST', body: formData });
+        }
+
+        alert('สั่งซื้อสำเร็จ! กรุณาเข้าเกมรอทีมงานทักเทรดใน 1-3 นาที');
+        closeModal();
+        loadItems();
+      } catch (err) {
+        alert('เกิดข้อผิดพลาด: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ยืนยันการสั่งซื้อ';
+      }
+    }
+
+    loadItems();
+  </script>
+</body>
+</html>
