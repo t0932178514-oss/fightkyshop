@@ -86,7 +86,14 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-pop-in {
-      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translate(-50%, -20px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .animate-toast {
+      animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
@@ -107,6 +114,29 @@
     };
   </script>
   <!-- ======================================================================= -->
+
+  <!-- Toast แจ้งเตือนสวยๆ ด้านบนจอ (แทน alert เดิม) -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Custom Confirm Modal (หน้าต่างยืนยันสวยๆ แทน confirm เดิม) -->
+  <div id="custom-confirm-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card animate-pop-in rounded-3xl max-w-xs sm:max-w-sm w-full p-5 text-center border border-red-500/40 shadow-[0_0_40px_rgba(239,68,68,0.22)]">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="trash-2" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirm-modal-title" class="text-base font-bold text-white">ยืนยันการยกเลิกตะกร้า?</h3>
+      <p id="confirm-modal-desc" class="text-xs text-zinc-300 mt-1.5 leading-relaxed">ต้องการยกเลิกและลบสินค้าทั้งหมดในตะกร้าใช่ไหมครับ?</p>
+      
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button type="button" onclick="closeConfirmModal(false)" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-semibold text-xs sm:text-sm transition">
+          เก็บไว้ก่อน
+        </button>
+        <button type="button" onclick="closeConfirmModal(true)" class="py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-400 hover:to-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-500/25 transition">
+          ยืนยันลบทั้งหมด
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Navbar -->
   <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
@@ -163,7 +193,7 @@
         <div>
           <span id="hero-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
             <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="hero-status-text">ร้านเปิดให้บริการ</span>
+            <span id="hero-status-text">ร้านเปิดให้บริการ · พร้อมส่งไอเทมทันที</span>
           </span>
           <h1 class="text-2xl md:text-3xl font-bold text-white">
             ร้านค้าไอเทม &amp; ตัวลับ <span class="text-emerald-400 neon-brand">Roblox</span>
@@ -458,6 +488,7 @@
     let savedScrollY = 0;
     let currentSlipPreviewUrl = null;
     let isShopClosedByAdmin = false;
+    let confirmResolver = null;
 
     const CATEGORY_LABELS = {
       character: 'ตัวละคร',
@@ -466,6 +497,57 @@
       pet: 'สัตว์เลี้ยง',
       gamepass: 'เกมพาซ'
     };
+
+    // ===== ระบบแจ้งเตือน Toast สวยๆ แทน alert() =====
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-zinc-950/95 border-emerald-500/60 text-emerald-300 shadow-[0_10px_25px_rgba(16,185,129,0.25)]',
+        error: 'bg-zinc-950/95 border-red-500/60 text-red-300 shadow-[0_10px_25px_rgba(239,68,68,0.25)]',
+        warning: 'bg-zinc-950/95 border-amber-400/60 text-amber-200 shadow-[0_10px_25px_rgba(251,191,36,0.2)]',
+        info: 'bg-zinc-950/95 border-zinc-700 text-zinc-200 shadow-xl'
+      };
+      const icons = {
+        success: '✓',
+        error: '✕',
+        warning: '!',
+        info: '✦'
+      };
+
+      toast.className = `animate-toast px-4 py-3 rounded-2xl border backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2.5 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">${icons[type] || '✦'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    // ===== หน้าต่างยืนยัน Custom Confirm Modal สวยๆ แทน confirm() =====
+    function openConfirmModal(title, desc) {
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-desc').textContent = desc;
+      const modal = document.getElementById('custom-confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+      return new Promise((resolve) => {
+        confirmResolver = resolve;
+      });
+    }
+
+    function closeConfirmModal(result) {
+      const modal = document.getElementById('custom-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (confirmResolver) {
+        confirmResolver(result);
+        confirmResolver = null;
+      }
+    }
 
     // เช็กสถานะเปิด-ปิดร้านจากปุ่มกดในหลังบ้านแอดมินอย่างเดียว
     async function syncShopManualStatus() {
@@ -560,7 +642,7 @@
 
     function addToCart(id, openImmediately = false) {
       if (!checkShopOpenStatus()) {
-        alert('ขณะนี้ร้านปิดให้บริการชั่วคราว');
+        showToast('ขณะนี้ร้านปิดให้บริการชั่วคราว', 'error');
         return;
       }
 
@@ -571,8 +653,9 @@
       if (existing) {
         if (existing.qty < item.stock) {
           existing.qty += 1;
+          if (!openImmediately) showToast(`เพิ่ม "${item.name}" ลงตะกร้าแล้ว (${existing.qty} ชิ้น)`, 'success');
         } else if (!openImmediately) {
-          alert(`สินค้า "${item.name}" มีในร้านสูงสุด ${item.stock} ชิ้น`);
+          showToast(`สินค้า "${item.name}" มีในร้านสูงสุด ${item.stock} ชิ้น`, 'warning');
           return;
         }
       } else {
@@ -584,6 +667,7 @@
           stock: Number(item.stock),
           qty: 1
         });
+        if (!openImmediately) showToast(`เพิ่ม "${item.name}" ลงตะกร้าแล้ว`, 'success');
       }
 
       updateCartBadges();
@@ -611,9 +695,15 @@
       }
     }
 
-    function clearCart(askConfirm = false) {
+    async function clearCart(askConfirm = false) {
       if (cart.length === 0) return;
-      if (askConfirm && !confirm('ต้องการยกเลิกและลบสินค้าทั้งหมดในตะกร้าใช่ไหมครับ?')) return;
+      if (askConfirm) {
+        const confirmed = await openConfirmModal(
+          'ยกเลิกตะกร้าสินค้า?',
+          'ต้องการยกเลิกและลบสินค้าทั้งหมดออกจากตะกร้าใช่ไหมครับ?'
+        );
+        if (!confirmed) return;
+      }
 
       cart = [];
       appliedCode = "";
@@ -622,6 +712,7 @@
       document.getElementById('promo-code-status').classList.add('hidden');
       updateCartBadges();
       closeModal();
+      if (askConfirm) showToast('ลบสินค้าทั้งหมดในตะกร้าเรียบร้อยแล้ว', 'info');
     }
 
     async function applyPromoCode() {
@@ -669,11 +760,11 @@
 
     function openCheckout() {
       if (!checkShopOpenStatus()) {
-        alert('ขณะนี้ร้านปิดให้บริการชั่วคราว');
+        showToast('ขณะนี้ร้านปิดให้บริการชั่วคราว', 'error');
         return;
       }
       if (cart.length === 0) {
-        alert('ยังไม่มีสินค้าในตะกร้า กดเลือกสินค้าที่ต้องการก่อนนะครับ');
+        showToast('ยังไม่มีสินค้าในตะกร้า กดเลือกสินค้าก่อนนะครับ', 'warning');
         return;
       }
 
@@ -785,11 +876,11 @@
           });
         }
 
-        alert('ส่งคำขอเข้าหลังบ้านแอดมินเรียบร้อยแล้ว! ขอบคุณที่แนะนำครับ');
+        showToast('ส่งคำขอเข้าหลังบ้านแอดมินเรียบร้อยแล้ว!', 'success');
         reqInput.value = '';
         contactInput.value = '';
       } catch (err) {
-        alert('ส่งคำขอไม่สำเร็จ: ' + err.message);
+        showToast('ส่งคำขอไม่สำเร็จ: ' + err.message, 'error');
       } finally {
         btn.disabled = false;
       }
@@ -926,12 +1017,13 @@
       navigator.clipboard.writeText(SHOP_CONFIG.TRUEMONEY_PHONE);
       const label = document.getElementById('copy-wallet-text');
       label.textContent = 'คัดลอกแล้ว!';
+      showToast('คัดลอกเบอร์ TrueMoney Wallet แล้ว', 'success');
       setTimeout(() => { label.textContent = 'คัดลอก'; }, 2000);
     }
 
     async function submitOrder() {
       if (!checkShopOpenStatus()) {
-        alert('ขณะนี้ร้านปิดให้บริการชั่วคราว');
+        showToast('ขณะนี้ร้านปิดให้บริการชั่วคราว', 'error');
         return;
       }
 
@@ -939,15 +1031,15 @@
       const slipInput = document.getElementById('slip-file');
 
       if (cart.length === 0) {
-        alert('กรุณาเลือกสินค้าลงตะกร้าก่อนยืนยัน');
+        showToast('กรุณาเลือกสินค้าลงตะกร้าก่อนยืนยัน', 'warning');
         return;
       }
       if (!username || !username.startsWith('@')) {
-        alert('กรุณากรอกชื่อในเกม Roblox ที่มี @ นำหน้า เช่น @player123');
+        showToast('กรุณากรอกชื่อในเกม Roblox ที่มี @ นำหน้า เช่น @player123', 'warning');
         return;
       }
       if (!slipInput.files.length) {
-        alert('กรุณาแนบสลิปการโอนเงินก่อนยืนยัน');
+        showToast('กรุณาแนบสลิปการโอนเงินก่อนยืนยัน', 'warning');
         return;
       }
 
@@ -977,47 +1069,3 @@
           roblox_username: username,
           items_summary: itemsSummaryLines.join(', '),
           total_amount: finalTotal,
-          payment_method: currentPaymentMethod,
-          promo_used: promoSummary || null,
-          status: 'pending'
-        }]);
-
-        if (SHOP_CONFIG.DISCORD_WEBHOOK) {
-          const paymentChannel = currentPaymentMethod === 'TRUEMONEY'
-            ? `🟠 TrueMoney Wallet (${SHOP_CONFIG.TRUEMONEY_PHONE})`
-            : `🔵 QR พร้อมเพย์ (${SHOP_CONFIG.PROMPTPAY_ID})`;
-          const promoText = promoSummary ? ` [${promoSummary}]` : '';
-
-          const formData = new FormData();
-          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP! (${orderId})**\n• รายการ (${totalQty} ชิ้น):\n  - ${itemsSummaryLines.join('\n  - ')}\n• ยอดสุทธิ: **${finalTotal} บาท**${promoText}\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
-          formData.append('file', slipInput.files[0]);
-          await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, { method: 'POST', body: formData });
-        }
-
-        const receiptData = {
-          orderId,
-          username,
-          itemsText: itemsSummaryLines,
-          finalTotal
-        };
-
-        clearCart(false);
-        slipInput.value = '';
-        clearSlipPreview();
-
-        loadItems();
-        openThankYouModal(receiptData);
-      } catch (err) {
-        alert('เกิดข้อผิดพลาด: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'ยืนยันการสั่งซื้อ';
-      }
-    }
-
-    syncShopManualStatus();
-    setInterval(syncShopManualStatus, 15000);
-    loadItems();
-  </script>
-</body>
-</html>
