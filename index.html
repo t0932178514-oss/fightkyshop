@@ -475,14 +475,14 @@
               ${visual}
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catText}</span>
-                <span class="text-[11px] ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">คงเหลือ ${item.stock ?? 0}</span>
+                <span class="text-[11px] font-medium ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? 'กำลังเติมของ' : `คงเหลือ ${item.stock}`}</span>
               </div>
               <h3 class="font-semibold text-sm text-white line-clamp-1">${item.name}</h3>
             </div>
             <div class="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between">
               <span class="font-bold text-base text-emerald-400">฿${item.price}</span>
-              <button onclick="openCheckout(${item.id})" ${outOfStock ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-semibold ${outOfStock ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'} transition">
-                ${outOfStock ? 'สินค้าหมด' : 'สั่งซื้อ'}
+              <button onclick="openCheckout(${item.id})" ${outOfStock ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-semibold ${outOfStock ? 'bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'} transition">
+                ${outOfStock ? 'กำลังเติมของ' : 'สั่งซื้อ'}
               </button>
             </div>
           </div>
