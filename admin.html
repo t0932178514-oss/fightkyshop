@@ -2,8 +2,8 @@
 <html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADMIN PANEL · FIGHTKYSHOP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FIGHTKYSHOP · ระบบหลังบ้านแอดมิน</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,51 +13,19 @@
       font-family: 'Kanit', sans-serif;
       background-color: #070709;
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.08) 0%, transparent 45%),
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       background-attachment: fixed;
       color: #f4f4f5;
-      overflow-x: hidden;
       min-height: 100vh;
     }
     .glass-card {
-      background: rgba(24, 24, 27, 0.78);
-      backdrop-filter: blur(12px);
+      background: rgba(24, 24, 27, 0.9);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .led-board {
-      background-color: #090505;
-      background-image: radial-gradient(rgba(239, 68, 68, 0.22) 1px, transparent 0);
-      background-size: 4px 4px;
-      border-bottom: 1px solid rgba(239, 68, 68, 0.45);
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 4px 15px rgba(239, 68, 68, 0.15);
-      overflow: hidden;
-    }
-    .led-track {
-      display: flex;
-      width: max-content;
-      animation: ledScroll 22s linear infinite;
-    }
-    .led-text {
-      color: #f87171;
-      text-shadow: 0 0 6px rgba(239, 68, 68, 0.9), 0 0 16px rgba(220, 38, 38, 0.65);
-      letter-spacing: 0.04em;
-    }
-    @keyframes ledScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .neon-brand {
-      text-shadow: 0 0 8px rgba(52, 211, 153, 0.65), 0 0 18px rgba(16, 185, 129, 0.35);
-    }
-    .neon-admin-badge {
-      border: 1px solid #ef4444;
-      color: #fecaca;
-      text-shadow: 0 0 6px #ef4444, 0 0 12px #dc2626;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45), inset 0 0 8px rgba(239, 68, 68, 0.25);
     }
   </style>
 </head>
@@ -68,26 +36,27 @@
     const ADMIN_CONFIG = {
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
-      ADMIN_PASSWORD: "150751"
+      ADMIN_PASSWORD: "150751" // เปลี่ยนรหัสผ่านเข้าหน้าแอดมินตรงนี้ได้
     };
   </script>
   <!-- ======================================================================= -->
 
-  <!-- Login Overlay -->
+  <!-- หน้าจอล็อกอินเข้าหลังบ้าน -->
   <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
-    <div class="glass-card rounded-2xl max-w-sm w-full p-6 text-center border border-red-500/30 shadow-[0_0_30px_rgba(239,68,68,0.15)]">
-      <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-3 border border-red-500/50 shadow-lg" />
-      <span class="neon-admin-badge inline-block px-3 py-0.5 rounded-full text-[11px] font-bold tracking-widest mb-2">ADMIN SYSTEM</span>
-      <h1 class="text-xl font-bold text-white">เข้าสู่ระบบหลังบ้าน</h1>
-      <p class="text-xs text-zinc-400 mt-1 mb-5">กรอกรหัสผ่านแอดมินเพื่อจัดการสินค้าและสต็อกร้าน</p>
-      
-      <form onsubmit="handleLogin(event)" class="space-y-3">
-        <input id="admin-pass-input" type="password" placeholder="รหัสผ่านแอดมิน..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white text-center focus:outline-none focus:border-red-500" />
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 text-center border border-emerald-500/30 shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+      </div>
+      <h1 class="text-xl font-bold text-white">หลังบ้าน FIGHTKY<span class="text-emerald-400">SHOP</span></h1>
+      <p class="text-xs text-zinc-400 mt-1 mb-5">กรอกรหัสผ่านแอดมินเพื่อจัดการร้านค้า</p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input id="admin-pass-input" type="password" required placeholder="รหัสผ่านแอดมิน" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white text-center focus:outline-none focus:border-emerald-500" />
         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition">
-          เข้าสู่ระบบ
+          เข้าสู่ระบบหลังบ้าน
         </button>
       </form>
-      <a href="./index.html" class="inline-block mt-4 text-xs text-zinc-500 hover:text-zinc-300 transition">← กลับไปหน้าหน้าร้านค้า</a>
+      <p id="login-error" class="text-xs text-red-400 mt-2.5 hidden">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</p>
     </div>
   </div>
 
@@ -95,190 +64,133 @@
   <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-11 h-11 rounded-xl object-cover border border-red-500/50 shadow-[0_0_12px_rgba(239,68,68,0.3)]" />
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400 neon-brand">SHOP</span></span>
-            <span class="neon-admin-badge px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider">ADMIN</span>
-          </div>
-          <span class="block text-[10px] text-zinc-400 -mt-1">ระบบจัดการสินค้า · สต็อก · คำขอลูกค้า</span>
+          <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400">ADMIN</span></span>
+          <span class="block text-[10px] text-zinc-400 -mt-1">ระบบจัดการสต็อก · โค้ดส่วนลด · คำขอลูกค้า</span>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <a href="./index.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition border border-zinc-700/60">
-          <i data-lucide="external-link" class="w-3.5 h-3.5 text-emerald-400"></i>
-          ดูหน้าร้าน
+        <a href="./index.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 border border-zinc-700 transition">
+          <i data-lucide="store" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>ดูหน้าร้าน</span>
         </a>
-        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-medium text-red-400 border border-red-500/30 transition">
-          ออก
+        <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-medium text-red-400 border border-red-500/40 transition">
+          ออกจากระบบ
         </button>
-      </div>
-    </div>
-
-    <!-- LED Banner -->
-    <div class="led-board py-1.5">
-      <div class="led-track text-xs font-medium">
-        <span class="led-text px-6">🛡️ FIGHTKYSHOP ADMIN CONTROL · ระบบจัดการฐานข้อมูลสินค้าและคำขอเพิ่มเติมจากลูกค้าแบบเรียลไทม์ 🛡️</span>
-        <span class="led-text px-6">🛡️ FIGHTKYSHOP ADMIN CONTROL · ระบบจัดการฐานข้อมูลสินค้าและคำขอเพิ่มเติมจากลูกค้าแบบเรียลไทม์ 🛡️</span>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
-    
-    <!-- Stats Summary -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="glass-card rounded-2xl p-4">
-        <p class="text-xs text-zinc-400">สินค้าทั้งหมด</p>
-        <p id="stat-total" class="text-2xl font-bold text-white mt-1">0</p>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <p class="text-xs text-zinc-400">พร้อมขาย (มีสต็อก)</p>
-        <p id="stat-instock" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <p class="text-xs text-zinc-400">สินค้าหมดสต็อก</p>
-        <p id="stat-outstock" class="text-2xl font-bold text-red-400 mt-1">0</p>
-      </div>
-      <div class="glass-card rounded-2xl p-4 border border-amber-500/25">
-        <p class="text-xs text-amber-300">คำขอของเพิ่ม (รอเช็ก)</p>
-        <p id="stat-requests" class="text-2xl font-bold text-amber-400 mt-1">0</p>
-      </div>
-    </div>
+  <!-- Main Dashboard -->
+  <main id="admin-dashboard" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- Customer Item Requests Box -->
-    <div class="glass-card rounded-2xl p-5 border border-amber-500/30">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="inbox" class="w-5 h-5 text-amber-400"></i>
-          ข้อความจากลูกค้า (อยากได้ของอะไรเพิ่ม)
-        </h2>
-        <button onclick="loadCustomerRequests()" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300 flex items-center gap-1 transition">
-          <i data-lucide="refresh-cw" class="w-3 h-3 text-amber-400"></i>
-          รีเฟรชคำขอ
-        </button>
-      </div>
-
-      <div id="requests-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="col-span-full text-center py-6 text-zinc-400 text-xs">กำลังโหลดคำขอจากลูกค้า...</div>
-      </div>
-    </div>
-
-    <!-- Add / Edit Item Form -->
-    <div class="glass-card rounded-2xl p-5 border border-emerald-500/20">
-      <div class="flex items-center justify-between mb-4">
-        <h2 id="form-title" class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i>
-          เพิ่มสินค้าใหม่เข้าหน้าร้าน
-        </h2>
-        <button id="cancel-edit-btn" onclick="resetForm()" class="hidden px-3 py-1 rounded-lg bg-zinc-800 text-xs text-zinc-300 hover:text-white">
-          ยกเลิกการแก้ไข
-        </button>
-      </div>
-
-      <form onsubmit="saveItem(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <input type="hidden" id="edit-item-id" />
-
-        <div class="md:col-span-4">
-          <label class="block text-xs text-zinc-400 mb-1">ชื่อสินค้า *</label>
-          <input id="item-name" type="text" required placeholder="เช่น ผลปีศาจ Kitsune / ตั๋วสุ่มทั่วไป" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+    <!-- แถวบน: จัดการโค้ดส่วนลด + คำขอสินค้าจากลูกค้า -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- 1. กล่องจัดการโค้ดส่วนลด (Promo Codes) -->
+      <div class="glass-card rounded-2xl p-5 border border-amber-500/25">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="ticket" class="w-5 h-5 text-amber-400"></i>
+            <span>จัดการโค้ดส่วนลดหน้าร้าน</span>
+          </h2>
+          <span class="text-[11px] text-zinc-400">ใช้งานได้ทันทีในตะกร้า</span>
         </div>
 
-        <div class="md:col-span-3">
-          <label class="block text-xs text-zinc-400 mb-1">หมวดหมู่ *</label>
-          <select id="item-category" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500">
-            <option value="character">ตัวลับ / ตัวละคร (character)</option>
-            <option value="item">ไอเทมทั่วไป / ของปกติ (item)</option>
-            <option value="weapon">อาวุธ (weapon)</option>
-            <option value="pet">สัตว์เลี้ยง (pet)</option>
-            <option value="gamepass">เกมพาซ / บริการ (gamepass)</option>
-          </select>
-        </div>
-
-        <div class="md:col-span-2">
-          <label class="block text-xs text-zinc-400 mb-1">ราคา (บาท) *</label>
-          <input id="item-price" type="number" min="0" required placeholder="150" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
-        </div>
-
-        <div class="md:col-span-2">
-          <label class="block text-xs text-zinc-400 mb-1">จำนวนสต็อก *</label>
-          <input id="item-stock" type="number" min="0" required placeholder="5" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
-        </div>
-
-        <div class="md:col-span-1">
-          <label class="block text-xs text-zinc-400 mb-1">อีโมจิ</label>
-          <input id="item-emoji" type="text" placeholder="🔥" class="w-full px-2 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white text-center focus:outline-none focus:border-emerald-500" />
-        </div>
-
-        <div class="md:col-span-9">
-          <label class="block text-xs text-zinc-400 mb-1">ลิงก์รูปภาพสินค้า (Direct URL ลงท้ายด้วย .jpg / .png)</label>
-          <input id="item-image" type="url" oninput="previewImage(this.value)" placeholder="https://i.ibb.co/... หรือ https://fightkyshop.vercel.app/ชื่อรูป.png" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
-        </div>
-
-        <div class="md:col-span-3 flex items-end">
-          <button id="save-btn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-1.5">
-            <i data-lucide="save" class="w-4 h-4"></i>
-            <span id="save-btn-text">บันทึกสินค้า</span>
+        <form onsubmit="addAdminPromoCode(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="admin-promo-code" type="text" required placeholder="ชื่อโค้ด เช่น FIGHTKY50" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm uppercase text-white focus:outline-none focus:border-amber-400" />
+          <input id="admin-promo-discount" type="number" required min="1" placeholder="ลดกี่บาท (เช่น 10)" class="sm:w-36 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm transition shrink-0">
+            + สร้างโค้ด
           </button>
+        </form>
+
+        <div id="admin-promo-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+          <p class="text-zinc-400 text-xs">กำลังโหลดโค้ดส่วนลด...</p>
+        </div>
+      </div>
+
+      <!-- 2. กล่องคำขอสินค้าเพิ่มเติมจากลูกค้า -->
+      <div class="glass-card rounded-2xl p-5 border border-sky-500/25">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="message-square-plus" class="w-5 h-5 text-sky-400"></i>
+            <span>คำขอสินค้าเพิ่มเติมจากลูกค้า</span>
+          </h2>
+          <button type="button" onclick="loadAdminRequests()" class="text-xs text-sky-400 hover:underline">รีเฟรช</button>
         </div>
 
-        <!-- Live Image Preview -->
-        <div id="image-preview-box" class="hidden md:col-span-12 bg-zinc-900/80 border border-zinc-800 rounded-xl p-3 flex items-center gap-3">
-          <img id="image-preview-el" src="" alt="Preview" class="w-16 h-16 rounded-lg object-cover bg-zinc-800" />
-          <div>
-            <p class="text-xs font-semibold text-emerald-400">พรีวิวรูปภาพสินค้า</p>
-            <p class="text-[11px] text-zinc-400">หากรูปแสดงผลตรงนี้ แปลว่าลิงก์รูปภาพใช้งานได้ถูกต้องครับ</p>
-          </div>
+        <div id="admin-requests-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+          <p class="text-zinc-400 text-xs">กำลังโหลดคำขอลูกค้า...</p>
         </div>
-      </form>
+      </div>
+
     </div>
 
-    <!-- Product List Management -->
-    <div>
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-bold text-white">รายการสินค้าในร้านทั้งหมด</h2>
-        <button onclick="loadAdminItems()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 flex items-center gap-1.5 transition">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i>
-          รีเฟรชสินค้า
+    <!-- 3. กล่องเพิ่มสินค้าใหม่ & จัดการสต็อกสินค้าหน้าร้าน -->
+    <div class="glass-card rounded-2xl p-5 border border-emerald-500/25">
+      <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+        <i data-lucide="package-plus" class="w-5 h-5 text-emerald-400"></i>
+        <span>เพิ่มสินค้าใหม่ลงหน้าร้าน</span>
+      </h2>
+
+      <form onsubmit="addAdminItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 mb-6 pb-6 border-b border-zinc-800">
+        <input id="item-name" type="text" required placeholder="ชื่อสินค้า / ตัวละคร" class="lg:col-span-2 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        
+        <select id="item-category" class="px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+          <option value="character">ตัวละคร (Character)</option>
+          <option value="item">ไอเทมทั่วไป (Item)</option>
+          <option value="weapon">อาวุธ (Weapon)</option>
+          <option value="pet">สัตว์เลี้ยง (Pet)</option>
+          <option value="gamepass">เกมพาซ (Gamepass)</option>
+        </select>
+
+        <input id="item-price" type="number" required min="1" placeholder="ราคา (บาท)" class="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        <input id="item-stock" type="number" required min="0" placeholder="จำนวนสต็อก" class="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        <input id="item-emoji" type="text" placeholder="อีโมจิ เช่น 🔥 หรือ ลิงก์รูป" class="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+
+        <button type="submit" class="sm:col-span-2 lg:col-span-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition">
+          + เพิ่มสินค้าลงหน้าร้านทันที
         </button>
+      </form>
+
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-zinc-200">รายการสินค้าทั้งหมดในร้าน (<span id="admin-items-count">0</span> รายการ)</h3>
+        <button type="button" onclick="loadAdminItems()" class="text-xs text-emerald-400 hover:underline">รีเฟรชรายการ</button>
       </div>
 
-      <div id="admin-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="col-span-full text-center py-12 text-zinc-400 text-sm">กำลังโหลดรายการสินค้า...</div>
+      <div id="admin-items-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <p class="text-zinc-400 text-xs">กำลังโหลดรายการสินค้า...</p>
       </div>
     </div>
+
   </main>
 
   <script>
     lucide.createIcons();
     const db = window.supabase.createClient(ADMIN_CONFIG.SUPABASE_URL, ADMIN_CONFIG.SUPABASE_ANON_KEY);
-    let adminItems = [];
 
-    const CATEGORY_LABELS = {
-      character: 'ตัวละคร',
-      item: 'ไอเทมทั่วไป',
-      weapon: 'อาวุธ',
-      pet: 'สัตว์เลี้ยง',
-      gamepass: 'เกมพาซ'
-    };
-
-    if (sessionStorage.getItem('fightky_admin_auth') === 'true') {
-      document.getElementById('login-screen').classList.add('hidden');
-      loadAdminItems();
-      loadCustomerRequests();
+    // ===== ระบบล็อกอินแอดมิน =====
+    function checkAdminSession() {
+      if (sessionStorage.getItem('fightky_admin_auth') === 'true') {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        loadAllAdminData();
+      }
     }
 
-    function handleLogin(e) {
+    function handleAdminLogin(e) {
       e.preventDefault();
       const pass = document.getElementById('admin-pass-input').value;
       if (pass === ADMIN_CONFIG.ADMIN_PASSWORD) {
         sessionStorage.setItem('fightky_admin_auth', 'true');
-        document.getElementById('login-screen').classList.add('hidden');
-        loadAdminItems();
-        loadCustomerRequests();
+        document.getElementById('login-error').classList.add('hidden');
+        checkAdminSession();
       } else {
-        alert('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่ครับ');
+        document.getElementById('login-error').classList.remove('hidden');
       }
     }
 
@@ -287,241 +199,219 @@
       location.reload();
     }
 
-    function previewImage(url) {
-      const box = document.getElementById('image-preview-box');
-      const img = document.getElementById('image-preview-el');
-      if (url && url.trim().startsWith('http')) {
-        img.src = url.trim();
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-      }
+    function loadAllAdminData() {
+      loadAdminPromoCodes();
+      loadAdminRequests();
+      loadAdminItems();
     }
 
-    // ==================== จัดการคำขอของเพิ่มเติมจากลูกค้า ====================
-    async function loadCustomerRequests() {
-      const list = document.getElementById('requests-list');
-      const { data, error } = await db.from('item_requests').select('*').order('created_at', { ascending: false });
+    // ===== 1. จัดการโค้ดส่วนลด =====
+    async function loadAdminPromoCodes() {
+      const listEl = document.getElementById('admin-promo-list');
+      const { data, error } = await db
+        .from('promo_codes')
+        .select('*')
+        .order('id', { ascending: false });
+
       if (error) {
-        list.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-red-400">ยังไม่ได้สร้างตาราง item_requests หรือโหลดไม่สำเร็จ: ${error.message}</div>`;
+        listEl.innerHTML = `<p class="text-red-400 text-xs">โหลดโค้ดไม่สำเร็จ: ${error.message}</p>`;
         return;
       }
 
-      const requests = data || [];
-      const pendingCount = requests.filter(r => r.status !== 'done').length;
-      document.getElementById('stat-requests').textContent = pendingCount;
-
-      if (!requests.length) {
-        list.innerHTML = `<div class="col-span-full text-center py-6 text-zinc-500 text-xs">ยังไม่มีข้อความขอสินค้าเพิ่มเติมจากลูกค้า</div>`;
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<p class="text-zinc-500 text-xs text-center py-4">ยังไม่มีโค้ดส่วนลด กดสร้างด้านบนได้เลย</p>`;
         return;
       }
 
-      list.innerHTML = requests.map(req => {
-        const isDone = req.status === 'done';
-        const timeText = req.created_at ? new Date(req.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '';
-        const safeItemName = (req.requested_item || '').replace(/'/g, "\\'");
-
-        return `
-          <div class="bg-zinc-900/90 border ${isDone ? 'border-zinc-800 opacity-60' : 'border-amber-500/30'} rounded-xl p-3.5 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-xs font-semibold text-amber-300">👤 ${req.customer_name || 'ลูกค้าหน้าร้าน'}</span>
-                <span class="text-[10px] text-zinc-500">${timeText}</span>
-              </div>
-              <p class="text-sm text-white font-medium">${req.requested_item}</p>
-            </div>
-            <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-zinc-800/80">
-              <button onclick="useRequestToAdd('${safeItemName}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-semibold text-emerald-400 transition">
-                + นำไปลงขาย
-              </button>
-              ${!isDone ? `<button onclick="markRequestDone(${req.id})" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-200 transition">✓ จัดการแล้ว</button>` : `<span class="text-[11px] text-emerald-400 px-2">เรียบร้อยแล้ว</span>`}
-              <button onclick="deleteRequest(${req.id})" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-[11px] text-red-400 transition">ลบ</button>
-            </div>
+      listEl.innerHTML = data.map(item => `
+        <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+          <div class="min-w-0">
+            <span class="font-bold text-amber-300 tracking-wider text-sm">${item.code}</span>
+            <span class="text-zinc-300 text-xs ml-2">ลด ฿${item.discount}</span>
+            <span class="ml-2 px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.is_active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">
+              ${item.is_active ? 'เปิดใช้งาน' : 'ปิดอยู่'}
+            </span>
           </div>
-        `;
-      }).join('');
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="toggleAdminPromoCode(${item.id}, ${!item.is_active})" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 transition">
+              ${item.is_active ? 'ปิดโค้ด' : 'เปิดโค้ด'}
+            </button>
+            <button type="button" onclick="deleteAdminPromoCode(${item.id})" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs text-red-400 transition">
+              ลบ
+            </button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function useRequestToAdd(itemName) {
-      resetForm();
-      document.getElementById('item-name').value = itemName;
-      document.getElementById('item-name').focus();
-      window.scrollTo({ top: document.getElementById('form-title').offsetTop - 90, behavior: 'smooth' });
+    async function addAdminPromoCode(e) {
+      e.preventDefault();
+      const codeInput = document.getElementById('admin-promo-code');
+      const discountInput = document.getElementById('admin-promo-discount');
+      const code = codeInput.value.trim().toUpperCase();
+      const discount = Number(discountInput.value);
+
+      if (!code || discount <= 0) return;
+
+      const { error } = await db
+        .from('promo_codes')
+        .insert([{ code, discount, is_active: true }]);
+
+      if (error) {
+        alert('เพิ่มโค้ดไม่สำเร็จ (อาจมีชื่อโค้ดนี้ซ้ำแล้ว): ' + error.message);
+        return;
+      }
+
+      codeInput.value = '';
+      discountInput.value = '';
+      loadAdminPromoCodes();
     }
 
-    async function markRequestDone(id) {
-      await db.from('item_requests').update({ status: 'done' }).eq('id', id);
-      loadCustomerRequests();
+    async function toggleAdminPromoCode(id, nextState) {
+      await db.from('promo_codes').update({ is_active: nextState }).eq('id', id);
+      loadAdminPromoCodes();
     }
 
-    async function deleteRequest(id) {
-      if (!confirm('ลบคำขอนี้?')) return;
+    async function deleteAdminPromoCode(id) {
+      if (!confirm('ยืนยันการลบโค้ดส่วนลดนี้?')) return;
+      await db.from('promo_codes').delete().eq('id', id);
+      loadAdminPromoCodes();
+    }
+
+    // ===== 2. จัดการคำขอสินค้าจากลูกค้า =====
+    async function loadAdminRequests() {
+      const listEl = document.getElementById('admin-requests-list');
+      const { data, error } = await db
+        .from('item_requests')
+        .select('*')
+        .order('id', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<p class="text-red-400 text-xs">โหลดคำขอไม่สำเร็จ: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<p class="text-zinc-500 text-xs text-center py-6">ยังไม่มีคำขอสินค้าเพิ่มเติมจากลูกค้า</p>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(req => `
+        <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-white truncate">${req.requested_item}</p>
+            <p class="text-[11px] text-zinc-400">ผู้ขอ: <span class="text-sky-300">${req.customer_name || 'ลูกค้าหน้าร้าน'}</span></p>
+          </div>
+          <button type="button" onclick="deleteAdminRequest(${req.id})" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-xs text-zinc-300 hover:text-red-400 transition shrink-0">
+            ลบออก
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function deleteAdminRequest(id) {
       await db.from('item_requests').delete().eq('id', id);
-      loadCustomerRequests();
+      loadAdminRequests();
     }
 
-    // ==================== จัดการสินค้าในร้าน ====================
+    // ===== 3. จัดการสินค้าและสต็อก =====
     async function loadAdminItems() {
-      const grid = document.getElementById('admin-items-grid');
-      const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
+      const listEl = document.getElementById('admin-items-list');
+      const { data, error } = await db
+        .from('items')
+        .select('*')
+        .order('id', { ascending: true });
+
       if (error) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-400 text-sm">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
-        return;
-      }
-      adminItems = data || [];
-      updateStats(adminItems);
-      renderAdminItems(adminItems);
-    }
-
-    function updateStats(items) {
-      document.getElementById('stat-total').textContent = items.length;
-      document.getElementById('stat-instock').textContent = items.filter(i => (i.stock ?? 0) > 0).length;
-      document.getElementById('stat-outstock').textContent = items.filter(i => (i.stock ?? 0) <= 0).length;
-    }
-
-    function renderAdminItems(items) {
-      const grid = document.getElementById('admin-items-grid');
-      if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-zinc-400 text-sm">ยังไม่มีสินค้าในระบบ เพิ่มสินค้าแรกด้านบนได้เลยครับ</div>`;
+        listEl.innerHTML = `<p class="text-red-400 text-xs">โหลดสินค้าไม่สำเร็จ: ${error.message}</p>`;
         return;
       }
 
-      grid.innerHTML = items.map(item => {
-        const outOfStock = (item.stock ?? 0) <= 0;
-        const catKey = (item.category || 'item').toLowerCase();
-        const catText = CATEGORY_LABELS[catKey] || item.category || 'ทั่วไป';
-        const thumb = item.image_url
-          ? `<img src="${item.image_url}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-zinc-800 shrink-0" />`
-          : `<div class="w-16 h-16 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-3xl shrink-0">${item.emoji || '📦'}</div>`;
+      document.getElementById('admin-items-count').textContent = (data || []).length;
 
-        return `
-          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border ${outOfStock ? 'border-red-500/30' : 'border-zinc-800'}">
-            <div class="flex items-start gap-3">
-              ${thumb}
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">${catText}</span>
-                  <span class="text-xs font-bold text-emerald-400">฿${item.price}</span>
-                </div>
-                <h3 class="font-semibold text-sm text-white truncate mt-1">${item.name}</h3>
-                <p class="text-xs mt-1 ${outOfStock ? 'text-red-400 font-semibold' : 'text-zinc-300'}">
-                  สต็อกคงเหลือ: <span class="font-bold">${item.stock ?? 0}</span> ชิ้น
-                </p>
-              </div>
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<p class="text-zinc-500 text-xs col-span-full text-center py-6">ยังไม่มีสินค้าในระบบ</p>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(item => `
+        <div class="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 uppercase">${item.category || 'item'}</span>
+              <h4 class="text-sm font-bold text-white mt-1 truncate">${item.emoji || '📦'} ${item.name}</h4>
+              <p class="text-xs text-emerald-400 font-semibold">ราคา: ฿${item.price}</p>
             </div>
+            <button type="button" onclick="deleteAdminItem(${item.id}, '${item.name.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 transition shrink-0" title="ลบสินค้า">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
 
-            <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1 bg-zinc-900 rounded-lg p-1 border border-zinc-800">
-                <button onclick="quickStock(${item.id}, -1)" class="w-7 h-7 rounded-md bg-zinc-800 hover:bg-red-500/20 hover:text-red-400 text-zinc-300 font-bold text-sm transition">-1</button>
-                <button onclick="quickStock(${item.id}, 1)" class="w-7 h-7 rounded-md bg-zinc-800 hover:bg-emerald-500/20 hover:text-emerald-400 text-zinc-300 font-bold text-sm transition">+1</button>
-              </div>
-
-              <div class="flex items-center gap-1.5">
-                <button onclick="startEdit(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 flex items-center gap-1 transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5 text-amber-400"></i>
-                  แก้ไข
-                </button>
-                <button onclick="deleteItem(${item.id}, '${item.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs text-red-400 flex items-center gap-1 transition">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
+          <div class="flex items-center justify-between pt-2 border-t border-zinc-800/80">
+            <span class="text-xs ${item.stock > 0 ? 'text-zinc-300' : 'text-red-400 font-semibold'}">
+              สต็อกคงเหลือ: <strong>${item.stock ?? 0}</strong>
+            </span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="updateAdminStock(${item.id}, ${(item.stock ?? 0) - 1})" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">-1</button>
+              <button type="button" onclick="updateAdminStock(${item.id}, ${(item.stock ?? 0) + 1})" class="w-7 h-7 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 font-bold text-xs">+1</button>
+              <button type="button" onclick="promptSetStock(${item.id}, ${item.stock ?? 0})" class="px-2 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px]">แก้ไข</button>
             </div>
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
       lucide.createIcons();
     }
 
-    async function saveItem(e) {
+    async function addAdminItem(e) {
       e.preventDefault();
-      const id = document.getElementById('edit-item-id').value;
+      const name = document.getElementById('item-name').value.trim();
+      const category = document.getElementById('item-category').value;
+      const price = Number(document.getElementById('item-price').value);
+      const stock = Number(document.getElementById('item-stock').value);
+      const emojiOrUrl = document.getElementById('item-emoji').value.trim();
+
+      const isUrl = emojiOrUrl.startsWith('http://') || emojiOrUrl.startsWith('https://');
       const payload = {
-        name: document.getElementById('item-name').value.trim(),
-        category: document.getElementById('item-category').value,
-        price: Number(document.getElementById('item-price').value),
-        stock: Number(document.getElementById('item-stock').value),
-        emoji: document.getElementById('item-emoji').value.trim() || '📦',
-        image_url: document.getElementById('item-image').value.trim() || null
+        name,
+        category,
+        price,
+        stock,
+        emoji: isUrl ? '📦' : (emojiOrUrl || '📦'),
+        image_url: isUrl ? emojiOrUrl : null
       };
 
-      const btn = document.getElementById('save-btn');
-      btn.disabled = true;
-
-      try {
-        if (id) {
-          const { error } = await db.from('items').update(payload).eq('id', id);
-          if (error) throw error;
-          alert('อัปเดตข้อมูลสินค้าเรียบร้อย!');
-        } else {
-          const { error } = await db.from('items').insert([payload]);
-          if (error) throw error;
-          alert('เพิ่มสินค้าใหม่เข้าหน้าร้านเรียบร้อย!');
-        }
-        resetForm();
-        loadAdminItems();
-      } catch (err) {
-        alert('บันทึกไม่สำเร็จ: ' + err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function startEdit(id) {
-      const item = adminItems.find(i => i.id === id);
-      if (!item) return;
-      document.getElementById('edit-item-id').value = item.id;
-      document.getElementById('item-name').value = item.name || '';
-      document.getElementById('item-category').value = item.category || 'item';
-      document.getElementById('item-price').value = item.price ?? 0;
-      document.getElementById('item-stock').value = item.stock ?? 0;
-      document.getElementById('item-emoji').value = item.emoji || '';
-      document.getElementById('item-image').value = item.image_url || '';
-      previewImage(item.image_url || '');
-
-      document.getElementById('form-title').innerHTML = `<i data-lucide="pencil" class="w-5 h-5 text-amber-400"></i> กำลังแก้ไขสินค้า: ${item.name}`;
-      document.getElementById('save-btn-text').textContent = 'อัปเดตสินค้า';
-      document.getElementById('cancel-edit-btn').classList.remove('hidden');
-      lucide.createIcons();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetForm() {
-      document.getElementById('edit-item-id').value = '';
-      document.getElementById('item-name').value = '';
-      document.getElementById('item-category').value = 'character';
-      document.getElementById('item-price').value = '';
-      document.getElementById('item-stock').value = '';
-      document.getElementById('item-emoji').value = '';
-      document.getElementById('item-image').value = '';
-      document.getElementById('image-preview-box').classList.add('hidden');
-
-      document.getElementById('form-title').innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i> เพิ่มสินค้าใหม่เข้าหน้าร้าน`;
-      document.getElementById('save-btn-text').textContent = 'บันทึกสินค้า';
-      document.getElementById('cancel-edit-btn').classList.add('hidden');
-      lucide.createIcons();
-    }
-
-    async function quickStock(id, delta) {
-      const item = adminItems.find(i => i.id === id);
-      if (!item) return;
-      const newStock = Math.max(0, (Number(item.stock) || 0) + delta);
-      const { error } = await db.from('items').update({ stock: newStock }).eq('id', id);
+      const { error } = await db.from('items').insert([payload]);
       if (error) {
-        alert('อัปเดตสต็อกไม่สำเร็จ: ' + error.message);
+        alert('เพิ่มสินค้าไม่สำเร็จ: ' + error.message);
         return;
       }
+
+      e.target.reset();
       loadAdminItems();
     }
 
-    async function deleteItem(id, name) {
-      if (!confirm(`ยืนยันการลบสินค้า "${name}" ออกจากร้าน?`)) return;
-      const { error } = await db.from('items').delete().eq('id', id);
-      if (error) {
-        alert('ลบสินค้าไม่สำเร็จ: ' + error.message);
-        return;
-      }
+    async function updateAdminStock(id, newStock) {
+      const safeStock = Math.max(0, newStock);
+      await db.from('items').update({ stock: safeStock }).eq('id', id);
       loadAdminItems();
     }
+
+    async function promptSetStock(id, currentStock) {
+      const val = prompt('ระบุจำนวนสต็อกใหม่:', currentStock);
+      if (val === null) return;
+      const num = parseInt(val, 10);
+      if (!isNaN(num) && num >= 0) {
+        updateAdminStock(id, num);
+      }
+    }
+
+    async function deleteAdminItem(id, name) {
+      if (!confirm(`ต้องการลบสินค้า "${name}" ออกจากร้านใช่ไหมครับ?`)) return;
+      await db.from('items').delete().eq('id', id);
+      loadAdminItems();
+    }
+
+    checkAdminSession();
   </script>
 </body>
 </html>
