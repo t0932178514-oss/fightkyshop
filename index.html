@@ -171,24 +171,31 @@
       </div>
     </div>
 
-    <!-- กล่องข้อความทักหาแอดมิน / ขอไอเทมเพิ่มเติม -->
-    <div class="glass-card rounded-2xl p-4 mb-5 border border-emerald-500/25 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+    <!-- กล่องส่งคำขอไอเทมเพิ่มเติมเข้าหลังบ้านแอดมิน + ติดต่อแอดมิน -->
+    <div class="glass-card rounded-2xl p-4 mb-5 border border-emerald-500/25 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
       <div class="flex items-center gap-3 shrink-0">
         <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
         <div>
-          <h2 class="text-sm font-bold text-white">หาไอเทมไม่เจอ หรืออยากได้อะไรเพิ่ม?</h2>
-          <p class="text-[11px] text-zinc-400">พิมพ์ชื่อไอเทม/ตัวละครที่ต้องการ แล้วกดทักหาแอดมินได้ทันที</p>
+          <h2 class="text-sm font-bold text-white">อยากได้ของอะไรเพิ่ม? ส่งเข้าหลังบ้านแอดมินได้เลย</h2>
+          <p class="text-[11px] text-zinc-400">พิมพ์ชื่อไอเทม/ตัวละครที่อยากให้เอามาลงขาย หรือกดทักแชทแอดมินโดยตรง</p>
         </div>
       </div>
 
-      <form onsubmit="requestCustomItem(event)" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-xl">
-        <input id="custom-request-input" type="text" placeholder="พิมพ์สิ่งที่อยากได้เพิ่ม เช่น เกียร์ , ตัวลับ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shrink-0">
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>ส่งข้อความ / ติดต่อแอดมิน</span>
-        </button>
+      <form onsubmit="submitCustomRequest(event)" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:max-w-2xl">
+        <input id="custom-contact-input" type="text" placeholder="ชื่อ Roblox หรือ Discord ของคุณ (ไม่บังคับ)" class="sm:w-44 px-3 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <input id="custom-request-input" type="text" required placeholder="พิมพ์ของที่อยากได้เพิ่ม เช่น ผลมังกร, ตัวลับ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="send-req-btn" type="submit" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>ส่งให้แอดมิน</span>
+          </button>
+          <a id="box-contact-link" href="#" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>ทักแชท</span>
+          </a>
+        </div>
       </form>
     </div>
 
@@ -292,6 +299,7 @@
   <script>
     lucide.createIcons();
     document.getElementById('nav-contact').href = SHOP_CONFIG.CONTACT_URL;
+    document.getElementById('box-contact-link').href = SHOP_CONFIG.CONTACT_URL;
     document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
     document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
 
@@ -309,18 +317,44 @@
       gamepass: 'เกมพาซ'
     };
 
-    function requestCustomItem(e) {
+    async function submitCustomRequest(e) {
       e.preventDefault();
-      const input = document.getElementById('custom-request-input');
-      const msg = input.value.trim();
-      if (msg) {
-        const textToCopy = `สวัสดีแอดมิน FIGHTKYSHOP สนใจสอบถาม/ขอไอเทมเพิ่มเติม: ${msg}`;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(textToCopy).catch(() => {});
+      const contactInput = document.getElementById('custom-contact-input');
+      const reqInput = document.getElementById('custom-request-input');
+      const customerName = contactInput.value.trim() || 'ลูกค้าหน้าร้าน';
+      const requestedItem = reqInput.value.trim();
+
+      if (!requestedItem) return;
+
+      const btn = document.getElementById('send-req-btn');
+      btn.disabled = true;
+
+      try {
+        const { error } = await db.from('item_requests').insert([{
+          customer_name: customerName,
+          requested_item: requestedItem,
+          status: 'pending'
+        }]);
+        if (error) throw error;
+
+        if (SHOP_CONFIG.DISCORD_WEBHOOK) {
+          await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              content: `📩 **คำขอสินค้าเพิ่มเติม (FIGHTKYSHOP)**\n• ผู้ขอ: \`${customerName}\`\n• สิ่งที่อยากได้เพิ่ม: **${requestedItem}**`
+            })
+          });
         }
-        alert(`คัดลอกข้อความ "${msg}" เรียบร้อย! กำลังพาไปหน้าติดต่อแอดมิน กดวางในแชทได้เลยครับ`);
+
+        alert('ส่งคำขอเข้าหลังบ้านแอดมินเรียบร้อยแล้ว! ขอบคุณที่แนะนำครับ');
+        reqInput.value = '';
+        contactInput.value = '';
+      } catch (err) {
+        alert('ส่งคำขอไม่สำเร็จ: ' + err.message);
+      } finally {
+        btn.disabled = false;
       }
-      window.open(SHOP_CONFIG.CONTACT_URL, '_blank');
     }
 
     async function loadItems() {
