@@ -80,6 +80,33 @@
     </div>
   </div>
 
+  <!-- Custom Edit Price Modal (UI ใหม่แทน prompt เดิม) -->
+  <div id="edit-price-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card animate-pop-in rounded-3xl max-w-xs sm:max-w-sm w-full p-5 text-center border border-amber-400/40 shadow-[0_0_40px_rgba(251,191,36,0.22)]">
+      <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/35 text-amber-300 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="tag" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-bold text-white">แก้ไขราคาสินค้า</h3>
+      <p id="edit-price-item-name" class="text-xs text-amber-300 font-medium mt-1 truncate">ชื่อสินค้า</p>
+
+      <form onsubmit="submitEditPriceModal(event)" class="mt-4 space-y-4">
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-extrabold text-base">฿</span>
+          <input id="edit-price-input" type="number" min="1" required placeholder="กรอกราคาใหม่" class="w-full pl-9 pr-4 py-3 rounded-2xl bg-zinc-950/90 border border-zinc-700 focus:border-amber-400 text-center text-lg font-extrabold text-white focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeEditPriceModal()" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-semibold text-xs sm:text-sm transition">
+            ยกเลิก
+          </button>
+          <button type="submit" class="py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-zinc-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-400/25 transition">
+            บันทึกราคา
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- หน้าล็อกอินปลอดภัยผ่าน Supabase Auth (Email + Password) -->
   <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#070709]/95 backdrop-blur-xl p-4">
     <div class="glass-card animate-pop-in rounded-3xl max-w-sm w-full p-6 border border-emerald-500/30 shadow-[0_0_50px_rgba(16,185,129,0.18)] text-center">
@@ -326,6 +353,7 @@
     let adminRequests = [];
     let isShopClosed = false;
     let confirmResolver = null;
+    let editingPriceItemId = null;
 
     const CATEGORY_LABELS = {
       character: 'ตัวละคร',
@@ -375,6 +403,46 @@
         confirmResolver(result);
         confirmResolver = null;
       }
+    }
+
+    // ==================== Pop-up แก้ไขราคาแบบ Custom UI ====================
+    function openEditPriceModal(id, oldPrice) {
+      const item = adminItems.find(i => i.id === id);
+      editingPriceItemId = id;
+      document.getElementById('edit-price-item-name').textContent = item ? item.name : '';
+      const input = document.getElementById('edit-price-input');
+      input.value = oldPrice;
+
+      const modal = document.getElementById('edit-price-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      setTimeout(() => { input.focus(); input.select(); }, 50);
+    }
+
+    function closeEditPriceModal() {
+      const modal = document.getElementById('edit-price-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingPriceItemId = null;
+    }
+
+    async function submitEditPriceModal(e) {
+      e.preventDefault();
+      if (!editingPriceItemId) return;
+      const newPrice = Number(document.getElementById('edit-price-input').value);
+      if (isNaN(newPrice) || newPrice <= 0) {
+        showToast('กรุณากรอกราคาที่ถูกต้อง', 'warning');
+        return;
+      }
+
+      const targetId = editingPriceItemId;
+      closeEditPriceModal();
+
+      const { error } = await db.from('items').update({ price: newPrice }).eq('id', targetId);
+      if (error) return showToast('แก้ไขราคาไม่สำเร็จ: ' + error.message, 'error');
+      showToast(`อัปเดตราคาเป็น ฿${newPrice} เรียบร้อยแล้ว`, 'success');
+      await loadAdminItems();
     }
 
     // ==================== ระบบยืนยันตัวตน Supabase Auth ====================
@@ -653,7 +721,7 @@
               </div>
 
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="editItemPrice(${item.id}, ${item.price})" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-amber-300 font-semibold transition">
+                <button type="button" onclick="openEditPriceModal(${item.id}, ${item.price})" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-amber-300 font-semibold transition">
                   แก้ราคา
                 </button>
                 <button type="button" onclick="deleteItem(${item.id}, '${item.name}')" class="p-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 transition">
@@ -694,18 +762,6 @@
       item.stock = nextStock;
       renderAdminItems();
       updateDashboardStats();
-    }
-
-    async function editItemPrice(id, oldPrice) {
-      const newPriceStr = prompt('กรอกราคาใหม่ (บาท):', oldPrice);
-      if (newPriceStr === null) return;
-      const newPrice = Number(newPriceStr);
-      if (isNaN(newPrice) || newPrice <= 0) return showToast('กรุณากรอกราคาที่ถูกต้อง', 'warning');
-
-      const { error } = await db.from('items').update({ price: newPrice }).eq('id', id);
-      if (error) return showToast('แก้ไขราคาไม่สำเร็จ', 'error');
-      showToast('อัปเดตราคาเรียบร้อยแล้ว', 'success');
-      await loadAdminItems();
     }
 
     async function deleteItem(id, name) {
