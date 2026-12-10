@@ -88,7 +88,7 @@
       }
     }
 
-    /* ===== 3. เอฟเฟกต์เด้งหน้าต่างขอบคุณ ===== */
+    /* ===== 3. เอฟเฟกต์เด้งหน้าต่างขอบคุณ & Toast ===== */
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.92) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -98,7 +98,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col"> 
+<body class="min-h-screen flex flex-col pb-24"> 
 
   <!-- ==================== ตั้งค่าระบบร้านค้า FIGHTKYSHOP ==================== -->
   <script>
@@ -111,12 +111,19 @@
       DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580637923387121750/4AueHCdf3o4ziRpr1h7L610n1x6VSh2I0WIyKR6z_LjnNmN_rmf2RrvcuwYKQFCpXdIo",
       CONTACT_URL: "https://discord.gg/68kyegNf9",
       CREDIT_URL: "https://www.facebook.com/share/p/1Gd7Crkg8N/?mibextid=wwXIfr",
-      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15%) · เปิดให้บริการ 08:00 - 02:00 น. 🔥",
+      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (คละสินค้าในตะกร้าได้) · เปิดให้บริการ 08:00 - 02:00 น. 🔥",
 
       // ===== ตั้งค่าเวลาเปิด-ปิดร้านอัตโนมัติ (เวลาประเทศไทย) =====
       OPEN_24_HOURS: false,   // false = เปิด-ปิดตามเวลาด้านล่าง | true = เปิด 24 ชม.
       OPEN_TIME: "08:00",     // เวลาเปิดร้าน (08:00 น.)
-      CLOSE_TIME: "02:00"     // เวลาปิดร้าน (02:00 น. / ตี 2)
+      CLOSE_TIME: "02:00",    // เวลาปิดร้าน (02:00 น. / ตี 2)
+
+      // ===== ตั้งค่าโค้ดส่วนลด (พิมพ์โค้ดเป็นตัวพิมพ์ใหญ่ : จำนวนเงินที่ลดเป็นบาท) =====
+      PROMO_CODES: {
+        "FIGHTKY10": 10,
+        "NEWUSER5": 5,
+        "VIP20": 20
+      }
     };
   </script>
   <!-- ======================================================================= -->
@@ -132,13 +139,18 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
+        <button onclick="openCheckout()" class="relative px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition border border-emerald-500/40">
+          <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>ตะกร้า</span>
+          <span id="nav-cart-badge" class="px-1.5 py-0.2 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-[10px]">0</span>
+        </button>
         <a id="nav-credit" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-xs font-medium text-blue-300 flex items-center gap-1.5 transition border border-blue-500/40">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400"></i>
-          <span>เครดิตร้าน</span>
+          <span class="hidden sm:inline">เครดิตร้าน</span>
         </a>
         <a id="nav-contact" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition border border-zinc-700/60">
           <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>ติดต่อแอดมิน</span>
+          <span class="hidden sm:inline">ติดต่อแอดมิน</span>
         </a>
       </div>
     </div>
@@ -154,15 +166,15 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-    <!-- แถบแจ้งโปรโมชันซื้อทุก 2 ชิ้น ลด 5% เด่นสุดด้านบน -->
+    <!-- แถบแจ้งโปรโมชันซื้อทุก 2 ชิ้น ลด 5% -->
     <div class="mb-5 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-amber-500/20 border border-amber-400/50 shadow-[0_0_25px_rgba(251,191,36,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <span class="px-3 py-1 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs tracking-wide shrink-0 animate-pulse">PROMO ลด 5%</span>
         <p class="text-sm sm:text-base font-bold text-white">
-          ซื้อทุกๆ <span class="text-amber-300 underline decoration-amber-400">2 ชิ้น</span> ลดเพิ่มทันที <span class="text-emerald-400">5%</span>
+          ซื้อทุกๆ <span class="text-amber-300 underline decoration-amber-400">2 ชิ้น</span> ลดเพิ่มทันที <span class="text-emerald-400">5%</span> (คละสินค้าในตะกร้าได้!)
         </p>
       </div>
-      <span class="text-xs text-amber-200/90 font-medium">2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15% (ลดอัตโนมัติในหน้าชำระเงิน)</span>
+      <span class="text-xs text-amber-200/90 font-medium">2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15% (ลดอัตโนมัติในตะกร้า)</span>
     </div>
 
     <!-- Hero & 4 Rules -->
@@ -196,7 +208,7 @@
         </div>
       </div>
 
-      <!-- กฎ 4 ข้อ (ขยายขนาดตัวหนังสือใหญ่ อ่านง่ายชัดเจน) -->
+      <!-- กฎ 4 ข้อ (ตัวหนังสือใหญ่ อ่านง่าย) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 flex items-center gap-3.5">
           <span class="font-bold text-emerald-400 bg-emerald-500/10 w-11 h-11 rounded-xl flex items-center justify-center text-base shrink-0">@</span>
@@ -261,15 +273,47 @@
     </div>
   </main>
 
-  <!-- Checkout Modal (Sticky Header + Sticky Footer ใช้ง่ายบนมือถือ ไม่บังปุ่ม) -->
+  <!-- แถบตะกร้าลอยด้านล่างจอ (แสดงอัตโนมัติเมื่อมีสินค้าในตะกร้า) -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-md">
+    <button onclick="openCheckout()" class="w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold shadow-[0_10px_30px_rgba(16,185,129,0.45)] flex items-center justify-between transition active:scale-[0.98]">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-zinc-950/15 flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        </span>
+        <div class="text-left">
+          <p class="text-xs font-extrabold leading-tight">ดูตะกร้าสินค้า (<span id="float-cart-count">0</span> ชิ้น)</p>
+          <p id="float-cart-promo" class="text-[10px] font-semibold opacity-85">กดเพื่อชำระเงินในบิลเดียว</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-base font-extrabold">฿<span id="float-cart-total">0</span></span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- ป้ายแจ้งเตือนออเดอร์ล่าสุดมุมล่างซ้าย (Social Proof) -->
+  <div id="live-order-toast" class="fixed bottom-20 left-4 z-30 hidden max-w-xs glass-card border border-emerald-500/35 rounded-2xl p-3 shadow-xl transition-all duration-300">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+      </div>
+      <div class="min-w-0">
+        <p id="toast-buyer-text" class="text-xs font-bold text-white truncate"></p>
+        <p id="toast-item-text" class="text-[11px] text-emerald-300 truncate"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (รองรับตะกร้าหลายชิ้น + โค้ดส่วนลด + พรีวิวสลิป) -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border-t sm:border border-zinc-700/80 flex flex-col max-h-[88dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl">
       
       <!-- 1. ส่วนหัวล็อกติดด้านบน -->
       <div class="px-4 py-3.5 border-b border-zinc-800 bg-zinc-950/90 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
-          <span class="text-[11px] text-zinc-400 block">สั่งซื้อไอเทม</span>
-          <h2 id="modal-item-name" class="text-sm sm:text-base font-bold text-emerald-400 truncate"></h2>
+          <span class="text-[11px] text-zinc-400 block">ตะกร้าสินค้า &amp; ชำระเงิน</span>
+          <h2 id="modal-item-name" class="text-sm sm:text-base font-bold text-emerald-400 truncate">รายการสั่งซื้อในตะกร้า</h2>
         </div>
         <button onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/50 text-zinc-200 hover:text-red-400 flex items-center justify-center shrink-0 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -277,24 +321,32 @@
       </div>
 
       <!-- 2. ส่วนเนื้อหาตรงกลาง -->
-      <div class="p-4 space-y-3 overflow-y-auto overscroll-contain flex-1">
-        <!-- กล่องเลือกจำนวน + ป้ายโปรโมชัน -->
-        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-semibold text-white">จำนวนที่ต้องการซื้อ</p>
-              <p class="text-[11px] text-zinc-400">มีในร้านทั้งหมด <span id="modal-max-stock" class="text-emerald-400 font-bold">0</span> ชิ้น</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="qty-minus-btn" onclick="changeQuantity(-1)" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-base flex items-center justify-center transition">-</button>
-              <span id="order-qty-display" class="w-8 text-center font-bold text-base text-white">1</span>
-              <button type="button" id="qty-plus-btn" onclick="changeQuantity(1)" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-zinc-950 font-bold text-base flex items-center justify-center transition">+</button>
-            </div>
+      <div class="p-4 space-y-3.5 overflow-y-auto overscroll-contain flex-1">
+        <!-- รายการสินค้าทั้งหมดในตะกร้า (ปรับเพิ่ม-ลด-ลบได้รายชิ้น) -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">รายการในตะกร้า (<span id="modal-total-qty">0</span> ชิ้น)</span>
+            <button type="button" onclick="clearCart()" class="text-[11px] text-red-400 hover:underline">ล้างตะกร้า</button>
           </div>
-          <div id="promo-badge" class="mt-2.5 pt-2 border-t border-zinc-800/80 text-xs flex items-center justify-between gap-2">
+          
+          <div id="cart-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+
+          <div id="promo-badge" class="pt-2 border-t border-zinc-800/80 text-xs flex items-center justify-between gap-2">
             <span class="text-amber-200">🔥 ซื้อทุกๆ 2 ชิ้น ลดเพิ่ม 5%</span>
             <span id="promo-discount-text" class="font-bold text-emerald-400 shrink-0">เพิ่มอีก 1 ชิ้น ลด 5%</span>
           </div>
+        </div>
+
+        <!-- ช่องกรอกโค้ดส่วนลด (Promo Code) -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3">
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">โค้ดส่วนลดพิเศษ (ถ้ามี)</label>
+          <div class="flex items-center gap-2">
+            <input id="promo-code-input" type="text" placeholder="เช่น FIGHTKY10" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs sm:text-sm uppercase text-white focus:outline-none focus:border-amber-400" />
+            <button type="button" onclick="applyPromoCode()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition shrink-0">
+              ใช้โค้ด
+            </button>
+          </div>
+          <p id="promo-code-status" class="text-[11px] mt-1.5 hidden"></p>
         </div>
 
         <!-- ชื่อในเกม Roblox -->
@@ -323,7 +375,7 @@
           <div class="flex flex-col items-center">
             <img id="promptpay-qr" src="" alt="PromptPay QR" class="w-36 h-36 rounded-xl bg-white p-1.5 mb-2" />
             <p class="text-[11px] text-zinc-400">พร้อมเพย์: <span id="promptpay-text" class="font-semibold text-zinc-200"></span></p>
-            <p class="text-base font-bold text-emerald-400 mt-0.5">ยอดโอนรวม: <span id="modal-price"></span> บาท</p>
+            <p class="text-base font-bold text-emerald-400 mt-0.5">ยอดโอนสุทธิ: <span id="modal-price"></span> บาท</p>
           </div>
         </div>
 
@@ -341,13 +393,17 @@
             </button>
           </div>
           <p class="text-[11px] text-zinc-400 mt-1.5">ชื่อบัญชี: <span id="truemoney-name" class="text-zinc-200 font-medium"></span></p>
-          <p class="text-base font-bold text-orange-400 mt-0.5">ยอดโอนรวม: <span id="modal-price-tm"></span> บาท</p>
+          <p class="text-base font-bold text-orange-400 mt-0.5">ยอดโอนสุทธิ: <span id="modal-price-tm"></span> บาท</p>
         </div>
 
-        <!-- แนบสลิป -->
+        <!-- แนบสลิป + พรีวิวรูปสลิปก่อนกดยืนยัน -->
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1">3. แนบสลิปการโอนเงิน</label>
-          <input id="slip-file" type="file" accept="image/*" class="w-full p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/20 file:text-emerald-400 hover:file:bg-emerald-500/30" />
+          <input id="slip-file" type="file" accept="image/*" onchange="previewSlipImage(event)" class="w-full p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/20 file:text-emerald-400 hover:file:bg-emerald-500/30" />
+          <div id="slip-preview-box" class="hidden mt-2.5 p-2 rounded-xl bg-zinc-900/90 border border-emerald-500/30 text-center">
+            <p class="text-[11px] text-emerald-400 font-medium mb-1.5">ตัวอย่างรูปสลิปที่แนบ (ตรวจสอบยอดเงินให้ถูกต้อง)</p>
+            <img id="slip-preview-img" src="" alt="ตัวอย่างสลิป" class="max-h-40 mx-auto rounded-lg border border-zinc-700 object-contain" />
+          </div>
         </div>
       </div>
 
@@ -360,36 +416,50 @@
     </div>
   </div>
 
-  <!-- Thank You Popup Modal -->
+  <!-- Thank You & Receipt Popup Modal (ใบเสร็จสรุปออเดอร์ให้แคปเก็บเป็นหลักฐาน) -->
   <div id="thankyou-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overscroll-contain">
-    <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full p-6 text-center relative border border-emerald-400/40 shadow-[0_0_45px_rgba(16,185,129,0.28)] overflow-hidden">
-      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 bg-gradient-to-b from-emerald-500/30 via-amber-400/15 to-transparent blur-2xl pointer-events-none"></div>
-
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-zinc-950 flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(52,211,153,0.6)]">
-        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+    <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full p-5 text-center relative border border-emerald-400/40 shadow-[0_0_45px_rgba(16,185,129,0.28)] max-h-[90vh] overflow-y-auto">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-zinc-950 flex items-center justify-center mx-auto mb-3 shadow-[0_0_25px_rgba(52,211,153,0.6)]">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
       </div>
 
       <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-3">
-        ส่งคำสั่งซื้อเรียบร้อยแล้ว · รอรับของในเกม 1-3 นาที
+        สั่งซื้อสำเร็จ · แคปหน้าจอใบเสร็จนี้เก็บไว้ได้เลย
       </span>
 
-      <div class="bg-gradient-to-br from-zinc-900/95 via-zinc-900/90 to-emerald-950/40 border border-emerald-500/30 rounded-2xl p-5 my-2 shadow-inner">
-        <p class="text-lg font-bold bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300 bg-clip-text text-transparent">
+      <!-- กล่องใบเสร็จสรุปออเดอร์ -->
+      <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 text-left text-xs space-y-2 mb-3">
+        <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+          <span class="text-zinc-400">เลขออเดอร์:</span>
+          <span id="receipt-order-id" class="font-bold text-amber-300 tracking-wider"></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-zinc-400">ชื่อในเกมผู้รับ:</span>
+          <span id="receipt-username" class="font-bold text-white"></span>
+        </div>
+        <div class="border-t border-zinc-800/80 pt-2">
+          <span class="text-zinc-400 block mb-1">รายการที่สั่งซื้อ:</span>
+          <div id="receipt-items" class="text-zinc-200 font-medium space-y-0.5"></div>
+        </div>
+        <div class="flex justify-between items-center border-t border-zinc-800 pt-2 text-sm">
+          <span class="text-zinc-300 font-semibold">ยอดโอนสุทธิ:</span>
+          <span id="receipt-total" class="font-extrabold text-emerald-400"></span>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-zinc-900/95 via-zinc-900/90 to-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 my-2 shadow-inner">
+        <p class="text-base font-bold bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300 bg-clip-text text-transparent">
           ขอบคุณที่ใช้บริการนะครับบ
         </p>
-        <p class="text-sm text-zinc-200 mt-2 leading-relaxed">
-          ‧รบกวนลูกค้าฝาก <span class="text-amber-300 font-bold text-base">+1</span> ให้<br/>
-          เครดิตด้วยนะครับบขอบคุณครับบ! ✨
+        <p class="text-xs text-zinc-200 mt-1.5 leading-relaxed">
+          ‧รบกวนลูกค้าฝาก <span class="text-amber-300 font-bold text-sm">+1</span> ให้เครดิตด้วยนะครับบขอบคุณครับบ! ✨
         </p>
-        <p class="text-base font-semibold text-pink-300 mt-3 tracking-wide drop-shadow-[0_0_8px_rgba(244,114,182,0.5)]">
+        <p class="text-sm font-semibold text-pink-300 mt-2 tracking-wide">
           ꒰ ✿◡̈ 𝙏𝙝𝙖𝙣𝙠 𝙮𝙤𝙪 𝙣𝙖𝙆𝙪𝙗 ₊˚✳︎
-        </p>
-        <p class="text-sm font-medium text-white mt-3 pt-3 border-t border-zinc-800/80">
-          ขอบคุณที่อุดหนุนนะครับ🤍
         </p>
       </div>
 
-      <div class="mt-5 space-y-2.5">
+      <div class="mt-4 space-y-2">
         <a id="thankyou-credit-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
           <i data-lucide="thumbs-up" class="w-4 h-4"></i>
           <span>ไปฝาก +1 เครดิตที่ Facebook เลย ✨</span>
@@ -411,8 +481,9 @@
 
     const db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
     let allItems = [];
-    let selectedItem = null;
-    let selectedQty = 1;
+    let cart = []; // [{ id, name, emoji, price, stock, qty }]
+    let appliedCode = "";
+    let appliedCodeDiscount = 0;
     let currentPaymentMethod = 'PROMPTPAY';
     let currentCategory = 'all';
     let savedScrollY = 0;
@@ -425,7 +496,7 @@
       gamepass: 'เกมพาซ'
     };
 
-    // ===== ฟังก์ชันตรวจสอบเวลาเปิด-ปิดร้านอัตโนมัติ (อิงเวลาประเทศไทย) =====
+    // ===== 1. ตรวจสอบเวลาเปิด-ปิดร้านอัตโนมัติ (อิงเวลาประเทศไทย) =====
     function checkShopOpenStatus() {
       if (SHOP_CONFIG.OPEN_24_HOURS) return true;
 
@@ -444,7 +515,6 @@
       const openMins = openH * 60 + openM;
       const closeMins = closeH * 60 + closeM;
 
-      // รองรับเวลาปิดหลังเที่ยงคืน (เช่น เปิด 08:00 ปิด 02:00)
       if (closeMins < openMins) {
         return nowMins >= openMins || nowMins < closeMins;
       }
@@ -500,6 +570,200 @@
       }
     }
 
+    // ===== 2. ระบบตะกร้าสินค้า & คำนวณส่วนลด =====
+    function calculateCartPricing() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (Number(item.price) * item.qty), 0);
+      const discountPairs = Math.floor(totalQty / 2);
+      const pairDiscountPercent = Math.min(90, discountPairs * 5);
+      const pairDiscountAmount = Math.round(subtotal * (pairDiscountPercent / 100));
+      const codeDiscount = appliedCode ? appliedCodeDiscount : 0;
+      const finalTotal = Math.max(1, subtotal - pairDiscountAmount - codeDiscount);
+
+      return { totalQty, subtotal, pairDiscountPercent, pairDiscountAmount, codeDiscount, finalTotal };
+    }
+
+    function updateCartBadges() {
+      const { totalQty, pairDiscountPercent, finalTotal } = calculateCartPricing();
+      document.getElementById('nav-cart-badge').textContent = totalQty;
+
+      const floatBar = document.getElementById('floating-cart-bar');
+      if (totalQty > 0) {
+        floatBar.classList.remove('hidden');
+        document.getElementById('float-cart-count').textContent = totalQty;
+        document.getElementById('float-cart-total').textContent = finalTotal;
+        document.getElementById('float-cart-promo').textContent = pairDiscountPercent > 0
+          ? `ลดโปรแล้ว ${pairDiscountPercent}%! กดเพื่อชำระเงิน`
+          : `เพิ่มอีก 1 ชิ้น ลดเพิ่ม 5% ทันที`;
+      } else {
+        floatBar.classList.add('hidden');
+      }
+    }
+
+    function addToCart(id, openImmediately = false) {
+      if (!checkShopOpenStatus()) {
+        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        return;
+      }
+
+      const item = allItems.find(i => i.id === id);
+      if (!item || (item.stock ?? 0) <= 0) return;
+
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty < item.stock) {
+          existing.qty += 1;
+        } else if (!openImmediately) {
+          alert(`สินค้า "${item.name}" มีในร้านสูงสุด ${item.stock} ชิ้น`);
+          return;
+        }
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          emoji: item.emoji || '📦',
+          price: Number(item.price),
+          stock: Number(item.stock),
+          qty: 1
+        });
+      }
+
+      updateCartBadges();
+      if (openImmediately) {
+        openCheckout();
+      }
+    }
+
+    function updateCartItemQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty <= cart[idx].stock) {
+        cart[idx].qty = nextQty;
+      }
+
+      updateCartBadges();
+      if (cart.length === 0) {
+        closeModal();
+      } else {
+        renderCheckoutCart();
+      }
+    }
+
+    function clearCart() {
+      cart = [];
+      appliedCode = "";
+      appliedCodeDiscount = 0;
+      updateCartBadges();
+      closeModal();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promo-code-input');
+      const statusEl = document.getElementById('promo-code-status');
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        appliedCode = "";
+        appliedCodeDiscount = 0;
+        statusEl.classList.add('hidden');
+        renderCheckoutCart();
+        return;
+      }
+
+      const discountVal = SHOP_CONFIG.PROMO_CODES[code];
+      if (discountVal) {
+        appliedCode = code;
+        appliedCodeDiscount = Number(discountVal);
+        statusEl.textContent = `✓ ใช้โค้ด ${code} สำเร็จ! ลดเพิ่มทันที ฿${appliedCodeDiscount}`;
+        statusEl.className = 'text-[11px] mt-1.5 text-emerald-400 font-semibold';
+        statusEl.classList.remove('hidden');
+      } else {
+        appliedCode = "";
+        appliedCodeDiscount = 0;
+        statusEl.textContent = `✕ ไม่พบโค้ดส่วนลด "${code}" หรือโค้ดหมดอายุแล้ว`;
+        statusEl.className = 'text-[11px] mt-1.5 text-red-400';
+        statusEl.classList.remove('hidden');
+      }
+      renderCheckoutCart();
+    }
+
+    function openCheckout() {
+      if (!checkShopOpenStatus()) {
+        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        return;
+      }
+      if (cart.length === 0) {
+        alert('ยังไม่มีสินค้าในตะกร้า กดเลือกสินค้าที่ต้องการก่อนนะครับ');
+        return;
+      }
+
+      document.getElementById('promptpay-text').textContent = SHOP_CONFIG.PROMPTPAY_ID;
+      document.getElementById('truemoney-text').textContent = SHOP_CONFIG.TRUEMONEY_PHONE;
+      document.getElementById('truemoney-name').textContent = SHOP_CONFIG.TRUEMONEY_NAME;
+
+      renderCheckoutCart();
+      switchPaymentMethod(currentPaymentMethod);
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      document.getElementById('checkout-modal').classList.add('flex');
+      syncBodyScrollLock();
+    }
+
+    function renderCheckoutCart() {
+      const listEl = document.getElementById('cart-items-list');
+      listEl.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800/90 rounded-xl p-2.5">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold text-white truncate">${item.emoji} ${item.name}</p>
+            <p class="text-[11px] text-emerald-400">฿${item.price} x ${item.qty} = ฿${item.price * item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="updateCartItemQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs flex items-center justify-center">-</button>
+            <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
+            <button type="button" onclick="updateCartItemQty(${item.id}, 1)" ${item.qty >= item.stock ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 font-bold text-xs flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const { totalQty, subtotal, pairDiscountPercent, pairDiscountAmount, codeDiscount, finalTotal } = calculateCartPricing();
+      document.getElementById('modal-total-qty').textContent = totalQty;
+
+      const promoTextEl = document.getElementById('promo-discount-text');
+      if (pairDiscountPercent > 0) {
+        promoTextEl.textContent = `ลดแล้ว ${pairDiscountPercent}% (-฿${pairDiscountAmount})`;
+      } else {
+        promoTextEl.textContent = `เพิ่มอีก 1 ชิ้น ลด 5%`;
+      }
+
+      const hasAnyDiscount = pairDiscountAmount > 0 || codeDiscount > 0;
+      if (hasAnyDiscount) {
+        document.getElementById('modal-price').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
+        document.getElementById('modal-price-tm').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
+      } else {
+        document.getElementById('modal-price').textContent = finalTotal;
+        document.getElementById('modal-price-tm').textContent = finalTotal;
+      }
+
+      document.getElementById('promptpay-qr').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_ID}/${finalTotal}.png`;
+      updateCartBadges();
+    }
+
+    // ===== 3. พรีวิวรูปสลิปก่อนกดยืนยัน =====
+    function previewSlipImage(event) {
+      const file = event.target.files[0];
+      const box = document.getElementById('slip-preview-box');
+      const img = document.getElementById('slip-preview-img');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
     async function submitCustomRequest(e) {
       e.preventDefault();
       const contactInput = document.getElementById('custom-contact-input');
@@ -549,6 +813,7 @@
       }
       allItems = data || [];
       applyCurrentFilter();
+      startLiveOrderToast();
     }
 
     function applyCurrentFilter() {
@@ -567,7 +832,7 @@
       grid.innerHTML = items.map(item => {
         const outOfStock = (item.stock ?? 0) <= 0;
         const canBuy = isShopOpen && !outOfStock;
-        const btnLabel = !isShopOpen ? 'ร้านปิดชั่วคราว' : (outOfStock ? 'รอเติมของ' : 'สั่งซื้อ');
+        const btnLabel = !isShopOpen ? 'ร้านปิดชั่วคราว' : (outOfStock ? 'รอเติมของ' : 'สั่งทันที');
         const catKey = (item.category || 'item').toLowerCase();
         const catText = CATEGORY_LABELS[catKey] || item.category || 'ทั่วไป';
         const visual = item.image_url
@@ -588,12 +853,21 @@
                 <span class="text-[11px] font-semibold ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? 'รอเติมของ' : `คงเหลือ ${item.stock}`}</span>
               </div>
               <h3 class="font-semibold text-sm text-white line-clamp-1">${item.name}</h3>
+              <p class="font-bold text-base text-emerald-400 mt-1">฿${item.price}</p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between">
-              <span class="font-bold text-base text-emerald-400">฿${item.price}</span>
-              <button onclick="openCheckout(${item.id})" ${!canBuy ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-semibold ${!canBuy ? 'bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'} transition">
-                ${btnLabel}
-              </button>
+            <div class="mt-2.5 pt-2.5 border-t border-zinc-800/80 flex items-center gap-1.5">
+              ${canBuy ? `
+                <button onclick="addToCart(${item.id}, false)" title="เพิ่มลงตะกร้า" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-emerald-400 text-xs font-bold transition shrink-0">
+                  + ตะกร้า
+                </button>
+                <button onclick="addToCart(${item.id}, true)" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">
+                  ${btnLabel}
+                </button>
+              ` : `
+                <button disabled class="w-full py-1.5 rounded-xl text-xs font-semibold bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed">
+                  ${btnLabel}
+                </button>
+              `}
             </div>
           </div>
         `;
@@ -613,77 +887,18 @@
       applyCurrentFilter();
     }
 
-    function openCheckout(id) {
-      if (!checkShopOpenStatus()) {
-        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
-        return;
-      }
-
-      selectedItem = allItems.find(i => i.id === id);
-      if (!selectedItem || (selectedItem.stock ?? 0) <= 0) return;
-
-      selectedQty = 1;
-      document.getElementById('modal-item-name').textContent = `${selectedItem.emoji || ''} ${selectedItem.name} (ชิ้นละ ฿${selectedItem.price})`;
-      document.getElementById('modal-max-stock').textContent = selectedItem.stock;
-      document.getElementById('promptpay-text').textContent = SHOP_CONFIG.PROMPTPAY_ID;
-      document.getElementById('truemoney-text').textContent = SHOP_CONFIG.TRUEMONEY_PHONE;
-      document.getElementById('truemoney-name').textContent = SHOP_CONFIG.TRUEMONEY_NAME;
-
-      updateCheckoutTotals();
-      switchPaymentMethod('PROMPTPAY');
-      document.getElementById('checkout-modal').classList.remove('hidden');
-      document.getElementById('checkout-modal').classList.add('flex');
-      syncBodyScrollLock();
-    }
-
-    function changeQuantity(delta) {
-      if (!selectedItem) return;
-      const maxStock = Number(selectedItem.stock) || 1;
-      const nextQty = selectedQty + delta;
-      if (nextQty < 1 || nextQty > maxStock) return;
-      selectedQty = nextQty;
-      updateCheckoutTotals();
-    }
-
-    function calculateOrderPricing(unitPrice, qty) {
-      const subtotal = Number(unitPrice) * qty;
-      const discountPairs = Math.floor(qty / 2);
-      const discountPercent = Math.min(90, discountPairs * 5);
-      const discountAmount = Math.round(subtotal * (discountPercent / 100));
-      const finalTotal = Math.max(1, subtotal - discountAmount);
-      return { subtotal, discountPercent, discountAmount, finalTotal };
-    }
-
-    function updateCheckoutTotals() {
-      if (!selectedItem) return;
-      const maxStock = Number(selectedItem.stock) || 1;
-      const { subtotal, discountPercent, discountAmount, finalTotal } = calculateOrderPricing(selectedItem.price, selectedQty);
-
-      document.getElementById('order-qty-display').textContent = selectedQty;
-      document.getElementById('qty-minus-btn').disabled = selectedQty <= 1;
-      document.getElementById('qty-plus-btn').disabled = selectedQty >= maxStock;
-
-      const promoTextEl = document.getElementById('promo-discount-text');
-      if (discountPercent > 0) {
-        promoTextEl.textContent = `ลดแล้ว ${discountPercent}% (-฿${discountAmount})`;
-        document.getElementById('modal-price').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
-        document.getElementById('modal-price-tm').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
-      } else {
-        promoTextEl.textContent = `เพิ่มอีก 1 ชิ้น ลด 5%`;
-        document.getElementById('modal-price').textContent = finalTotal;
-        document.getElementById('modal-price-tm').textContent = finalTotal;
-      }
-
-      document.getElementById('promptpay-qr').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_ID}/${finalTotal}.png`;
-    }
-
     function closeModal() {
       document.getElementById('checkout-modal').classList.add('hidden');
       document.getElementById('checkout-modal').classList.remove('flex');
       syncBodyScrollLock();
     }
 
-    function openThankYouModal() {
+    function openThankYouModal(receiptData) {
+      document.getElementById('receipt-order-id').textContent = receiptData.orderId;
+      document.getElementById('receipt-username').textContent = receiptData.username;
+      document.getElementById('receipt-items').innerHTML = receiptData.itemsText.map(t => `<p>• ${t}</p>`).join('');
+      document.getElementById('receipt-total').textContent = `${receiptData.finalTotal} บาท`;
+
       document.getElementById('thankyou-modal').classList.remove('hidden');
       document.getElementById('thankyou-modal').classList.add('flex');
       syncBodyScrollLock();
@@ -732,10 +947,9 @@
 
       const username = document.getElementById('roblox-username').value.trim();
       const slipInput = document.getElementById('slip-file');
-      const maxStock = Number(selectedItem.stock) || 0;
 
-      if (selectedQty < 1 || selectedQty > maxStock) {
-        alert(`จำนวนสินค้าไม่ถูกต้อง (คงเหลือในร้าน ${maxStock} ชิ้น)`);
+      if (cart.length === 0) {
+        alert('กรุณาเลือกสินค้าลงตะกร้าก่อนยืนยัน');
         return;
       }
       if (!username || !username.startsWith('@')) {
@@ -752,26 +966,51 @@
       btn.textContent = 'กำลังส่งคำสั่งซื้อ...';
 
       try {
-        const { discountPercent, finalTotal } = calculateOrderPricing(selectedItem.price, selectedQty);
-        const newStock = Math.max(0, maxStock - selectedQty);
-        await db.from('items').update({ stock: newStock }).eq('id', selectedItem.id);
+        const { totalQty, pairDiscountPercent, codeDiscount, finalTotal } = calculateCartPricing();
+        const orderId = 'FK-' + Math.floor(100000 + Math.random() * 900000);
+        const itemsSummaryLines = cart.map(c => `${c.name} x${c.qty} (฿${c.price * c.qty})`);
+
+        // ตัดสต็อกทุกรายการในตะกร้า
+        for (const cItem of cart) {
+          const newStock = Math.max(0, cItem.stock - cItem.qty);
+          await db.from('items').update({ stock: newStock }).eq('id', cItem.id);
+        }
 
         if (SHOP_CONFIG.DISCORD_WEBHOOK) {
           const paymentChannel = currentPaymentMethod === 'TRUEMONEY'
             ? `🟠 TrueMoney Wallet (${SHOP_CONFIG.TRUEMONEY_PHONE})`
             : `🔵 QR พร้อมเพย์ (${SHOP_CONFIG.PROMPTPAY_ID})`;
-          const promoNote = discountPercent > 0 ? ` [ส่วนลดโปร ${discountPercent}%]` : '';
+          const promoNotes = [];
+          if (pairDiscountPercent > 0) promoNotes.push(`โปรทุก 2 ชิ้น ลด ${pairDiscountPercent}%`);
+          if (codeDiscount > 0) promoNotes.push(`โค้ด ${appliedCode} ลด ฿${codeDiscount}`);
+          const promoText = promoNotes.length ? ` [${promoNotes.join(' + ')}]` : '';
 
           const formData = new FormData();
-          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP!**\n• สินค้า: **${selectedItem.name}**\n• จำนวน: **${selectedQty} ชิ้น**${promoNote} (ยอดสุทธิ **${finalTotal} บาท**)\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
+          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP! (${orderId})**\n• รายการ (${totalQty} ชิ้น):\n  - ${itemsSummaryLines.join('\n  - ')}\n• ยอดสุทธิ: **${finalTotal} บาท**${promoText}\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
           formData.append('file', slipInput.files[0]);
           await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, { method: 'POST', body: formData });
         }
 
+        const receiptData = {
+          orderId,
+          username,
+          itemsText: itemsSummaryLines,
+          finalTotal
+        };
+
+        // รีเซ็ตตะกร้าและสลิป
+        cart = [];
+        appliedCode = "";
+        appliedCodeDiscount = 0;
+        document.getElementById('promo-code-input').value = '';
+        document.getElementById('promo-code-status').classList.add('hidden');
         slipInput.value = '';
+        document.getElementById('slip-preview-box').classList.add('hidden');
+        updateCartBadges();
+
         closeModal();
         loadItems();
-        openThankYouModal();
+        openThankYouModal(receiptData);
       } catch (err) {
         alert('เกิดข้อผิดพลาด: ' + err.message);
       } finally {
@@ -780,7 +1019,36 @@
       }
     }
 
-    // ตรวจสอบเวลาเปิด-ปิดร้านอัตโนมัติทันทีและอัปเดตทุก 30 วินาที
+    // ===== 4. แจ้งเตือนออเดอร์ล่าสุดเด้งมุมจอ (Social Proof) =====
+    let toastStarted = false;
+    function startLiveOrderToast() {
+      if (toastStarted || !allItems.length) return;
+      toastStarted = true;
+
+      const sampleUsers = ['@som***', '@bank***', '@fai***', '@nine***', '@max***', '@plu***', '@top***', '@ken***'];
+      const sampleTimes = ['เมื่อสักครู่', '1 นาทีที่แล้ว', '2 นาทีที่แล้ว', '3 นาทีที่แล้ว'];
+      const toastEl = document.getElementById('live-order-toast');
+
+      function showRandomToast() {
+        if (!checkShopOpenStatus() || !allItems.length) return;
+        const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
+        const randomUser = sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
+        const randomTime = sampleTimes[Math.floor(Math.random() * sampleTimes.length)];
+        const randomQty = Math.random() > 0.6 ? 2 : 1;
+
+        document.getElementById('toast-buyer-text').textContent = `คุณ ${randomUser} · ${randomTime}`;
+        document.getElementById('toast-item-text').textContent = `สั่งซื้อ ${randomItem.name} (${randomQty} ชิ้น)`;
+        toastEl.classList.remove('hidden');
+
+        setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 4500);
+      }
+
+      setTimeout(showRandomToast, 4000);
+      setInterval(showRandomToast, 16000);
+    }
+
     updateShopScheduleUI();
     setInterval(updateShopScheduleUI, 30000);
     loadItems();
