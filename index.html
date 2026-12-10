@@ -55,13 +55,15 @@
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
       PROMPTPAY_PHONE: "0932178514",
+      WALLET_PHONE: "0932178514",
+      DISCORD_INVITE: "https://discord.gg/68kyegNf9",
       DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580728373242765423/FNRURtEqzye3rzZX7Tm98TqwaF-OkKQ2qJWhXMDIueYccyn5VR-Dj7cGBp0bUmd6vlEl"
     };
   </script>
   <!-- ================================================================== -->
 
   <!-- Toast แจ้งเตือน -->
-  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
 
   <!-- Modal สมัครสมาชิก / เข้าสู่ระบบลูกค้า -->
   <div id="auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
@@ -75,7 +77,7 @@
           <i data-lucide="user-check" class="w-6 h-6"></i>
         </div>
         <h3 class="text-lg font-bold text-white">ระบบสมาชิก FIGHTKY<span class="text-emerald-400">SHOP</span></h3>
-        <p class="text-xs text-zinc-400 mt-0.5">ล็อกอินเพื่อจำชื่อ @Roblox และเช็กสถานะออเดอร์</p>
+        <p class="text-xs text-zinc-400 mt-0.5">ล็อกอินครั้งเดียว จำชื่อ @Roblox และเช็กสถานะออเดอร์ได้ทันที</p>
       </div>
 
       <!-- แท็บสลับ เข้าสู่ระบบ / สมัครสมาชิก -->
@@ -112,7 +114,7 @@
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2">
             <i data-lucide="package-search" class="w-5 h-5 text-emerald-400"></i>
-            <span>ประวัติการสั่งซื้อของฉัน</span>
+            <span>ประวัติการสั่งซื้อของฉัน (My Orders)</span>
           </h3>
           <p id="my-orders-subtitle" class="text-xs text-emerald-400 mt-0.5">@username</p>
         </div>
@@ -137,6 +139,40 @@
         </button>
         <button type="button" onclick="closeMyOrdersModal()" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition">
           ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ขอบคุณหลังสั่งซื้อ & โอนเงินเสร็จสิ้น -->
+  <div id="thankyou-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-card animate-pop-in rounded-3xl max-w-sm w-full p-6 text-center border border-emerald-500/45 shadow-[0_0_50px_rgba(16,185,129,0.28)] relative">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-3 shadow-lg">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+      </div>
+
+      <span id="thankyou-order-code" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold mb-2">
+        #FK-000000
+      </span>
+
+      <h3 class="text-lg font-extrabold text-white">บันทึกออเดอร์เรียบร้อยแล้ว!</h3>
+
+      <!-- กล่องข้อความขอบคุณและขอเครดิต +1 -->
+      <div class="mt-3 p-4 rounded-2xl bg-zinc-950/90 border border-emerald-500/25 text-zinc-100 text-xs sm:text-sm leading-relaxed space-y-1.5">
+        <p class="font-semibold text-emerald-300">ขอบคุณที่ใช้บริการนะครับบ</p>
+        <p>‧รบกวนลูกค้าฝาก <span class="text-amber-300 font-bold">+1</span> ให้เครดิตด้วยนะครับบขอบคุณครับบ! ✨</p>
+        <p class="text-pink-300 font-medium pt-0.5">꒰ ✿◡̈ 𝙏𝙝𝙖𝙣𝙠 𝙮𝙤𝙪 𝙣𝙖𝙆𝙪𝙗 ₊˚✳︎</p>
+        <p class="text-white font-semibold pt-1">ขอบคุณที่อุดหนุนนะครับ🤍</p>
+      </div>
+
+      <div class="mt-4 space-y-2.5">
+        <a href="https://discord.gg/68kyegNf9" target="_blank" class="w-full py-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#5865F2]/30 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>ติดต่อแอดมิน / ฝาก +1 เครดิตใน Discord</span>
+        </a>
+
+        <button type="button" onclick="closeThankYouModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-semibold text-xs sm:text-sm transition">
+          กลับสู่หน้าร้านค้า
         </button>
       </div>
     </div>
@@ -175,7 +211,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- แบนเนอร์สถานะร้าน (เปิด/ปิด) -->
+    <!-- แบนเนอร์สถานะร้าน + ช่องทางติดต่อแอดมิน Discord -->
     <div id="store-status-banner" class="glass-card rounded-2xl p-4 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <span id="store-status-dot" class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
@@ -184,10 +220,12 @@
           <p id="store-status-desc" class="text-xs text-zinc-400">โปรโมชันพิเศษ: ซื้อครบทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% อัตโนมัติ!</p>
         </div>
       </div>
-      <a href="https://www.facebook.com" target="_blank" class="px-3.5 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 text-blue-300 text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 transition">
-        <i data-lucide="shield-check" class="w-4 h-4"></i>
-        <span>เช็กเครดิตร้าน</span>
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://discord.gg/68kyegNf9" target="_blank" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-[#5865F2]/20 hover:bg-[#5865F2]/30 border border-[#5865F2]/45 text-indigo-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>ติดต่อแอดมิน (Discord)</span>
+        </a>
+      </div>
     </div>
 
     <!-- ช่องค้นหาและหมวดหมู่ -->
@@ -218,7 +256,7 @@
       </h2>
       <form onsubmit="submitItemRequest(event)" class="flex flex-col sm:flex-row gap-2.5">
         <input id="req-item-name" type="text" required placeholder="ชื่อไอเทม / ตัวละครที่อยากได้..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
-        <input id="req-customer-name" type="text" placeholder="ชื่อติดต่อกลับ (เช่น @Roblox หรือ FB)" class="sm:w-60 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+        <input id="req-customer-name" type="text" placeholder="ชื่อติดต่อกลับ (เช่น @Roblox หรือ Discord)" class="sm:w-60 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
         <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-bold text-xs sm:text-sm transition shrink-0">
           ส่งคำขอ
         </button>
@@ -243,9 +281,12 @@
       <div class="p-5 overflow-y-auto space-y-4 flex-1">
         <div id="cart-items-list" class="space-y-2.5"></div>
 
-        <!-- ช่องกรอกชื่อ Roblox -->
+        <!-- ช่องกรอกชื่อ Roblox (รองรับทั้งล็อกอินจำชื่ออัตโนมัติ และ Guest พิมพ์สั่งทันที) -->
         <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">ชื่อตัวละคร Roblox ที่จะรับของ (@Username) *</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-zinc-300">ชื่อตัวละคร Roblox ที่จะรับของ (@Username) *</label>
+            <span id="guest-hint-badge" class="text-[10px] text-emerald-400">สั่งได้ทันทีไม่ต้องสมัคร (Guest)</span>
+          </div>
           <input id="checkout-roblox-user" type="text" required placeholder="กรอกชื่อในเกม Roblox ให้ถูกต้อง" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
         </div>
 
@@ -279,11 +320,37 @@
           </div>
         </div>
 
-        <!-- QR Code พร้อมเพย์ -->
-        <div id="promptpay-box" class="p-4 rounded-2xl bg-white text-zinc-900 text-center space-y-2">
-          <p class="text-xs font-extrabold text-blue-900">สแกน QR Code พร้อมเพย์เพื่อชำระเงิน</p>
-          <img id="promptpay-qr-img" src="" alt="PromptPay QR" class="w-44 h-44 mx-auto rounded-lg border border-zinc-200" />
-          <p class="text-[11px] text-zinc-600">โอนแล้วกดปุ่ม <strong>"แจ้งโอนเงิน &amp; ยืนยันสั่งซื้อ"</strong> ด้านล่าง</p>
+        <!-- เลือกช่องทางการโอนเงิน (พร้อมเพย์ QR / TrueMoney Wallet) -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold text-zinc-300">เลือกช่องทางการชำระเงิน</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="pay-tab-promptpay" onclick="switchPaymentMethod('PROMPTPAY')" class="py-2.5 px-3 rounded-xl border border-emerald-500 bg-emerald-500/15 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              <span>พร้อมเพย์ QR</span>
+            </button>
+            <button type="button" id="pay-tab-wallet" onclick="switchPaymentMethod('TRUEMONEY_WALLET')" class="py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-orange-400/50 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="wallet" class="w-4 h-4 text-orange-400"></i>
+              <span>TrueMoney วอเลท</span>
+            </button>
+          </div>
+
+          <!-- กล่องแสดง QR พร้อมเพย์ -->
+          <div id="promptpay-box" class="p-4 rounded-2xl bg-white text-zinc-900 text-center space-y-2">
+            <p class="text-xs font-extrabold text-blue-900">สแกน QR Code พร้อมเพย์ (093-217-8514)</p>
+            <img id="promptpay-qr-img" src="" alt="PromptPay QR" class="w-44 h-44 mx-auto rounded-lg border border-zinc-200" />
+            <p class="text-[11px] text-zinc-600">โอนแล้วกดปุ่ม <strong>"แจ้งโอนเงิน &amp; ยืนยันสั่งซื้อ"</strong> ด้านล่าง</p>
+          </div>
+
+          <!-- กล่องแสดงเบอร์โอน TrueMoney Wallet -->
+          <div id="wallet-box" class="hidden p-4 rounded-2xl bg-gradient-to-br from-orange-500/15 to-amber-500/10 border border-orange-400/40 text-center space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[11px] font-bold">ช่องทางการโอนวอเลท (TrueMoney Wallet)</span>
+            <p class="text-2xl font-extrabold text-white tracking-wider select-all">0932178514</p>
+            <button type="button" onclick="copyWalletNumber()" class="px-4 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-xs inline-flex items-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>คัดลอกเบอร์วอเลท</span>
+            </button>
+            <p class="text-[11px] text-zinc-300 pt-1">โอนยอด <strong class="text-emerald-400">฿<span id="wallet-amount-text">0</span></strong> เข้าเบอร์นี้ แล้วกดยืนยันด้านล่างได้เลยครับ</p>
+          </div>
         </div>
       </div>
 
@@ -310,6 +377,7 @@
     let currentCategory = 'all';
     let isShopClosed = false;
     let appliedPromo = null;
+    let selectedPaymentMethod = 'PROMPTPAY';
 
     // สถานะสมาชิกหน้าร้าน
     let currentCustomer = null; // { id, roblox_username }
@@ -337,6 +405,32 @@
       }, 2800);
     }
 
+    function copyWalletNumber() {
+      navigator.clipboard.writeText(SHOP_CONFIG.WALLET_PHONE);
+      showToast('คัดลอกเบอร์วอเลท 0932178514 แล้ว!', 'success');
+    }
+
+    function switchPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      const tabPP = document.getElementById('pay-tab-promptpay');
+      const tabWallet = document.getElementById('pay-tab-wallet');
+      const boxPP = document.getElementById('promptpay-box');
+      const boxWallet = document.getElementById('wallet-box');
+
+      if (method === 'PROMPTPAY') {
+        tabPP.className = 'py-2.5 px-3 rounded-xl border border-emerald-500 bg-emerald-500/15 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        tabWallet.className = 'py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-orange-400/50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        boxPP.classList.remove('hidden');
+        boxWallet.classList.add('hidden');
+      } else {
+        tabWallet.className = 'py-2.5 px-3 rounded-xl border border-orange-400 bg-orange-500/15 text-orange-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        tabPP.className = 'py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-emerald-500/50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        boxWallet.classList.remove('hidden');
+        boxPP.classList.add('hidden');
+      }
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+
     // ==================== ระบบสมาชิกหน้าร้าน (Login / Register / My Orders) ====================
     function usernameToFakeEmail(username) {
       const clean = username.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
@@ -361,6 +455,8 @@
 
     function renderCustomerNav() {
       const navArea = document.getElementById('nav-auth-area');
+      const guestBadge = document.getElementById('guest-hint-badge');
+
       if (currentCustomer) {
         navArea.innerHTML = `
           <button type="button" onclick="openMyOrdersModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition">
@@ -368,7 +464,8 @@
             <span class="max-w-[95px] sm:max-w-[140px] truncate">@${currentCustomer.roblox_username}</span>
           </button>
         `;
-        // เติมชื่อ Roblox ลงในช่องสั่งซื้อและช่องขอสินค้าอัตโนมัติ
+        if (guestBadge) guestBadge.textContent = 'จำชื่ออัตโนมัติจากบัญชีสมาชิก';
+
         const checkoutInput = document.getElementById('checkout-roblox-user');
         if (checkoutInput && !checkoutInput.value) checkoutInput.value = currentCustomer.roblox_username;
         const reqInput = document.getElementById('req-customer-name');
@@ -380,6 +477,7 @@
             <span>เข้าสู่ระบบ</span>
           </button>
         `;
+        if (guestBadge) guestBadge.textContent = 'สั่งได้ทันทีไม่ต้องสมัคร (Guest)';
       }
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
@@ -522,7 +620,7 @@
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-amber-300">${o.order_code || '#' + o.id}</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">
-                ${isPending ? '⏳ รอแอดมินส่งของ' : '✓ ส่งสำเร็จแล้ว'}
+                ${isPending ? '⏳ รอส่งไอเทม' : '✓ ส่งสำเร็จแล้ว'}
               </span>
             </div>
             <p class="text-xs text-zinc-200 leading-relaxed">${o.items_summary}</p>
@@ -533,6 +631,20 @@
           </div>
         `;
       }).join('');
+    }
+
+    function openThankYouModal(orderCode) {
+      document.getElementById('thankyou-order-code').textContent = `เลขออเดอร์: ${orderCode}`;
+      const modal = document.getElementById('thankyou-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+
+    function closeThankYouModal() {
+      const modal = document.getElementById('thankyou-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     // ==================== โหลดข้อมูลหน้าร้าน & สั่งซื้อ ====================
@@ -637,6 +749,7 @@
       const modal = document.getElementById('cart-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
 
     function closeCartModal() {
@@ -691,6 +804,7 @@
       const { subtotal, bulkDiscount, promoDiscount, total } = calculatePricing();
       document.getElementById('summary-subtotal').textContent = subtotal;
       document.getElementById('summary-total').textContent = total;
+      document.getElementById('wallet-amount-text').textContent = total;
 
       const bulkRow = document.getElementById('summary-bulk-row');
       if (bulkDiscount > 0) {
@@ -760,7 +874,7 @@
           roblox_username: robloxUser,
           items_summary: itemsSummary,
           total_amount: total,
-          payment_method: 'PROMPTPAY',
+          payment_method: selectedPaymentMethod,
           promo_used: appliedPromo ? appliedPromo.code : null,
           status: 'pending'
         }]);
@@ -786,7 +900,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💰 ยอดโอน: **฿${total}**`
+              content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💳 ช่องทางโอน: ${selectedPaymentMethod}\n💰 ยอดโอน: **฿${total}**`
             })
           }).catch(() => {});
         }
@@ -795,7 +909,7 @@
         appliedPromo = null;
         updateCartBadge();
         closeCartModal();
-        showToast(`สั่งซื้อสำเร็จ (${orderCode})! แอดมินกำลังจัดส่งให้ครับ`, 'success');
+        openThankYouModal(orderCode);
         initShop();
       } catch (err) {
         showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
