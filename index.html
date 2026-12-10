@@ -139,10 +139,10 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openCheckout()" class="relative px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition border border-emerald-500/40">
+        <button type="button" onclick="openCheckout()" class="relative px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition border border-emerald-500/40">
           <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span>ตะกร้า</span>
-          <span id="nav-cart-badge" class="px-1.5 py-0.2 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-[10px]">0</span>
+          <span id="nav-cart-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-[10px] leading-none">0</span>
         </button>
         <a id="nav-credit" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-xs font-medium text-blue-300 flex items-center gap-1.5 transition border border-blue-500/40">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400"></i>
@@ -275,7 +275,7 @@
 
   <!-- แถบตะกร้าลอยด้านล่างจอ (แสดงอัตโนมัติเมื่อมีสินค้าในตะกร้า) -->
   <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-md">
-    <button onclick="openCheckout()" class="w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold shadow-[0_10px_30px_rgba(16,185,129,0.45)] flex items-center justify-between transition active:scale-[0.98]">
+    <button type="button" onclick="openCheckout()" class="w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold shadow-[0_10px_30px_rgba(16,185,129,0.45)] flex items-center justify-between transition active:scale-[0.98]">
       <div class="flex items-center gap-2.5">
         <span class="w-8 h-8 rounded-xl bg-zinc-950/15 flex items-center justify-center">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -292,8 +292,8 @@
     </button>
   </div>
 
-  <!-- ป้ายแจ้งเตือนออเดอร์ล่าสุดมุมล่างซ้าย (Social Proof) -->
-  <div id="live-order-toast" class="fixed bottom-20 left-4 z-30 hidden max-w-xs glass-card border border-emerald-500/35 rounded-2xl p-3 shadow-xl transition-all duration-300">
+  <!-- ป้ายแจ้งเตือนออเดอร์ล่าสุดมุมล่างซ้าย (Social Proof - ตำแหน่งหลบแถบตะกร้า) -->
+  <div id="live-order-toast" class="fixed bottom-24 left-4 z-30 hidden max-w-xs glass-card border border-emerald-500/35 rounded-2xl p-3 shadow-xl transition-all duration-300 pointer-events-none">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
         <i data-lucide="zap" class="w-4 h-4"></i>
@@ -305,7 +305,7 @@
     </div>
   </div>
 
-  <!-- Checkout Modal (รองรับตะกร้าหลายชิ้น + โค้ดส่วนลด + พรีวิวสลิป) -->
+  <!-- Checkout Modal (Sticky Header + Sticky Footer + ตะกร้าหลายชิ้น + โค้ดส่วนลด + พรีวิวสลิป) -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border-t sm:border border-zinc-700/80 flex flex-col max-h-[88dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl">
       
@@ -315,7 +315,7 @@
           <span class="text-[11px] text-zinc-400 block">ตะกร้าสินค้า &amp; ชำระเงิน</span>
           <h2 id="modal-item-name" class="text-sm sm:text-base font-bold text-emerald-400 truncate">รายการสั่งซื้อในตะกร้า</h2>
         </div>
-        <button onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/50 text-zinc-200 hover:text-red-400 flex items-center justify-center shrink-0 transition">
+        <button type="button" onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/50 text-zinc-200 hover:text-red-400 flex items-center justify-center shrink-0 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -409,7 +409,7 @@
 
       <!-- 3. ส่วนปุ่มกดยืนยันล็อกติดด้านล่าง -->
       <div class="p-3.5 border-t border-zinc-800 bg-zinc-950/95 shrink-0">
-        <button id="submit-order-btn" onclick="submitOrder()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
+        <button type="button" id="submit-order-btn" onclick="submitOrder()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
           ยืนยันการสั่งซื้อ
         </button>
       </div>
@@ -464,7 +464,7 @@
           <i data-lucide="thumbs-up" class="w-4 h-4"></i>
           <span>ไปฝาก +1 เครดิตที่ Facebook เลย ✨</span>
         </a>
-        <button onclick="closeThankYouModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium text-xs transition">
+        <button type="button" onclick="closeThankYouModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium text-xs transition">
           ปิดหน้าต่างนี้
         </button>
       </div>
@@ -487,6 +487,7 @@
     let currentPaymentMethod = 'PROMPTPAY';
     let currentCategory = 'all';
     let savedScrollY = 0;
+    let currentSlipPreviewUrl = null;
 
     const CATEGORY_LABELS = {
       character: 'ตัวละคร',
@@ -657,6 +658,8 @@
       cart = [];
       appliedCode = "";
       appliedCodeDiscount = 0;
+      document.getElementById('promo-code-input').value = '';
+      document.getElementById('promo-code-status').classList.add('hidden');
       updateCartBadges();
       closeModal();
     }
@@ -752,12 +755,28 @@
     }
 
     // ===== 3. พรีวิวรูปสลิปก่อนกดยืนยัน =====
+    function clearSlipPreview() {
+      const box = document.getElementById('slip-preview-box');
+      const img = document.getElementById('slip-preview-img');
+      if (currentSlipPreviewUrl) {
+        URL.revokeObjectURL(currentSlipPreviewUrl);
+        currentSlipPreviewUrl = null;
+      }
+      img.src = '';
+      box.classList.add('hidden');
+    }
+
     function previewSlipImage(event) {
       const file = event.target.files[0];
       const box = document.getElementById('slip-preview-box');
       const img = document.getElementById('slip-preview-img');
+      if (currentSlipPreviewUrl) {
+        URL.revokeObjectURL(currentSlipPreviewUrl);
+        currentSlipPreviewUrl = null;
+      }
       if (file) {
-        img.src = URL.createObjectURL(file);
+        currentSlipPreviewUrl = URL.createObjectURL(file);
+        img.src = currentSlipPreviewUrl;
         box.classList.remove('hidden');
       } else {
         box.classList.add('hidden');
@@ -857,14 +876,14 @@
             </div>
             <div class="mt-2.5 pt-2.5 border-t border-zinc-800/80 flex items-center gap-1.5">
               ${canBuy ? `
-                <button onclick="addToCart(${item.id}, false)" title="เพิ่มลงตะกร้า" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-emerald-400 text-xs font-bold transition shrink-0">
+                <button type="button" onclick="addToCart(${item.id}, false)" title="เพิ่มลงตะกร้า" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-emerald-400 text-xs font-bold transition shrink-0">
                   + ตะกร้า
                 </button>
-                <button onclick="addToCart(${item.id}, true)" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">
+                <button type="button" onclick="addToCart(${item.id}, true)" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">
                   ${btnLabel}
                 </button>
               ` : `
-                <button disabled class="w-full py-1.5 rounded-xl text-xs font-semibold bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed">
+                <button type="button" disabled class="w-full py-1.5 rounded-xl text-xs font-semibold bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed">
                   ${btnLabel}
                 </button>
               `}
@@ -998,14 +1017,14 @@
           finalTotal
         };
 
-        // รีเซ็ตตะกร้าและสลิป
+        // รีเซ็ตตะกร้า โค้ดส่วนลด และรูปสลิป
         cart = [];
         appliedCode = "";
         appliedCodeDiscount = 0;
         document.getElementById('promo-code-input').value = '';
         document.getElementById('promo-code-status').classList.add('hidden');
         slipInput.value = '';
-        document.getElementById('slip-preview-box').classList.add('hidden');
+        clearSlipPreview();
         updateCartBadges();
 
         closeModal();
