@@ -29,6 +29,13 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* ===== ล็อกหน้าจอไม่ให้เลื่อนเมื่อเปิด Modal ===== */
+    body.modal-open {
+      overflow: hidden !important;
+      height: 100vh;
+      touch-action: none;
+    }
+
     /* ===== 1. ป้ายไฟ LED ตัวหนังสือวิ่ง (สีแดง Neon Red) ===== */
     .led-board {
       background-color: #090505;
@@ -208,7 +215,7 @@
 
       <form onsubmit="submitCustomRequest(event)" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:max-w-2xl">
         <input id="custom-contact-input" type="text" placeholder="ชื่อ Roblox หรือ Discord ของคุณ (ไม่บังคับ)" class="sm:w-44 px-3 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <input id="custom-request-input" type="text" required placeholder="พิมพ์ของที่อยากได้เพิ่ม เช่น เกียร์, ตัวลับ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <input id="custom-request-input" type="text" required placeholder="พิมพ์ของที่อยากได้เพิ่ม เช่น เกียร์, ตัวลับ, อื่นๆ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
         <div class="flex items-center gap-2 shrink-0">
           <button id="send-req-btn" type="submit" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -239,8 +246,8 @@
   </main>
 
   <!-- Checkout Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-5 relative max-h-[92vh] overflow-y-auto">
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overscroll-contain">
+    <div class="glass-card rounded-2xl max-w-md w-full p-5 relative max-h-[92vh] overflow-y-auto overscroll-contain">
       <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
@@ -320,7 +327,7 @@
   </div>
 
   <!-- Thank You Popup Modal (หลังสั่งซื้อและโอนเงินสำเร็จ) -->
-  <div id="thankyou-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+  <div id="thankyou-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overscroll-contain">
     <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full p-6 text-center relative border border-emerald-400/40 shadow-[0_0_45px_rgba(16,185,129,0.28)] overflow-hidden">
       <!-- แสงออร่าตกแต่งด้านบน -->
       <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 bg-gradient-to-b from-emerald-500/30 via-amber-400/15 to-transparent blur-2xl pointer-events-none"></div>
@@ -385,6 +392,17 @@
       pet: 'สัตว์เลี้ยง',
       gamepass: 'เกมพาซ'
     };
+
+    // ฟังก์ชันควบคุมการล็อก/ปลดล็อกการเลื่อนหน้าจอหลัก
+    function syncBodyScrollLock() {
+      const checkoutOpen = !document.getElementById('checkout-modal').classList.contains('hidden');
+      const thankYouOpen = !document.getElementById('thankyou-modal').classList.contains('hidden');
+      if (checkoutOpen || thankYouOpen) {
+        document.body.classList.add('modal-open');
+      } else {
+        document.body.classList.remove('modal-open');
+      }
+    }
 
     async function submitCustomRequest(e) {
       e.preventDefault();
@@ -499,6 +517,7 @@
       switchPaymentMethod('PROMPTPAY');
       document.getElementById('checkout-modal').classList.remove('hidden');
       document.getElementById('checkout-modal').classList.add('flex');
+      syncBodyScrollLock();
     }
 
     function changeQuantity(delta) {
@@ -527,17 +546,20 @@
     function closeModal() {
       document.getElementById('checkout-modal').classList.add('hidden');
       document.getElementById('checkout-modal').classList.remove('flex');
+      syncBodyScrollLock();
     }
 
     function openThankYouModal() {
       document.getElementById('thankyou-modal').classList.remove('hidden');
       document.getElementById('thankyou-modal').classList.add('flex');
+      syncBodyScrollLock();
       lucide.createIcons();
     }
 
     function closeThankYouModal() {
       document.getElementById('thankyou-modal').classList.add('hidden');
       document.getElementById('thankyou-modal').classList.remove('flex');
+      syncBodyScrollLock();
     }
 
     function switchPaymentMethod(method) {
