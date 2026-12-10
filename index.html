@@ -1,3 +1,11 @@
+จัดให้ครบชุดฉบับสมบูรณ์ครับ! นี่คือโค้ดไฟล์ index.html ฉบับเต็มที่อัปเดตทุกฟีเจอร์ล่าสุดไว้ครบถ้วนแล้ว:
+ * ปุ่มปิด (X) มุมขวาบนของหน้าต่างสั่งซื้อขนาดใหญ่ขึ้น (40x40px) กดง่ายบนมือถือ
+ * ล็อกหน้าจอไม่ให้เลื่อนเมื่อเปิดหน้าต่างสั่งซื้อและหน้าต่างขอบคุณ
+ * ตัวเลือกจำนวนชิ้น (- / +) จำกัดไม่ให้เกินสต็อกที่มีในร้าน พร้อมคำนวณยอด QR พร้อมเพย์และวอเลตอัตโนมัติ
+ * กล่องส่งคำขอสินค้าเพิ่มเติมเข้าหลังบ้านแอดมิน (item_requests) + ปุ่มทักแชทแอดมิน
+ * ปุ่มเช็กเครดิตร้านบน Facebook ทั้งบนแถบเมนู หน้าร้าน และป๊อปอัปขอบคุณหลังโอนเงิน
+ * ป้ายไฟ LED สีแดงตัวหนังสือวิ่ง + ป้ายไฟนีออน OPEN 24/7 สีแดง
+คัดลอกโค้ดทั้งหมดด้านล่างนี้ไปวางทับในไฟล์ index.html บน GitHub แล้วกด Commit changes ได้เลยครับ:
 <!DOCTYPE html>
 <html lang="th" class="dark">
 <head>
@@ -248,11 +256,11 @@
   <!-- Checkout Modal -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overscroll-contain">
     <div class="glass-card rounded-2xl max-w-md w-full p-5 relative max-h-[92vh] overflow-y-auto overscroll-contain">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="absolute top-3.5 right-3.5 w-10 h-10 rounded-xl bg-zinc-800/90 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/50 text-zinc-300 hover:text-red-400 flex items-center justify-center transition">
+        <i data-lucide="x" class="w-6 h-6"></i>
       </button>
-      <h2 class="text-lg font-bold text-white mb-1">สั่งซื้อไอเทม</h2>
-      <p id="modal-item-name" class="text-sm text-emerald-400 font-medium mb-4"></p>
+      <h2 class="text-lg font-bold text-white mb-1 pr-10">สั่งซื้อไอเทม</h2>
+      <p id="modal-item-name" class="text-sm text-emerald-400 font-medium mb-4 pr-10"></p>
 
       <div class="space-y-3">
         <!-- Quantity Selector (ไม่เกินสต็อกที่มีในร้าน) -->
@@ -644,3 +652,4 @@
   </script>
 </body>
 </html>
+
