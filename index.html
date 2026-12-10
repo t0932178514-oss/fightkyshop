@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FIGHTKYSHOP · ส่งไอเทม Roblox อัตโนมัติ 24 ชม.</title>
+  <title>FIGHTKYSHOP · ส่งไอเทม Roblox อัตโนมัติ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -111,7 +111,12 @@
       DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580637923387121750/4AueHCdf3o4ziRpr1h7L610n1x6VSh2I0WIyKR6z_LjnNmN_rmf2RrvcuwYKQFCpXdIo",
       CONTACT_URL: "https://discord.gg/68kyegNf9",
       CREDIT_URL: "https://www.facebook.com/share/p/1Gd7Crkg8N/?mibextid=wwXIfr",
-      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15%) · ส่งไอเทม Roblox อัตโนมัติ 24 ชม. 🔥"
+      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15%) · เปิดให้บริการ 08:00 - 02:00 น. 🔥",
+
+      // ===== ตั้งค่าเวลาเปิด-ปิดร้านอัตโนมัติ (เวลาประเทศไทย) =====
+      OPEN_24_HOURS: false,   // false = เปิด-ปิดตามเวลาด้านล่าง | true = เปิด 24 ชม.
+      OPEN_TIME: "08:00",     // เวลาเปิดร้าน (08:00 น.)
+      CLOSE_TIME: "02:00"     // เวลาปิดร้าน (02:00 น. / ตี 2)
     };
   </script>
   <!-- ======================================================================= -->
@@ -164,9 +169,9 @@
     <div class="glass-card rounded-2xl p-6 mb-5 relative overflow-hidden">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
         <div>
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            ระบบพร้อมส่ง 24 ชม.
+          <span id="hero-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
+            <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hero-status-text">ร้านเปิดให้บริการ (08:00 - 02:00 น.)</span>
           </span>
           <h1 class="text-2xl md:text-3xl font-bold text-white">
             ร้านค้าไอเทม &amp; ตัวลับ <span class="text-emerald-400 neon-brand">Roblox</span>
@@ -182,11 +187,11 @@
           </div>
         </div>
 
-        <!-- ป้ายไฟนีออนสีแดง OPEN 24/7 -->
+        <!-- ป้ายไฟนีออนสีแดง แสดงเวลาเปิด-ปิดร้านอัตโนมัติ -->
         <div class="self-start md:self-center shrink-0">
           <div class="neon-sign-box px-4 py-2 rounded-xl bg-zinc-950/90 text-center">
-            <span class="neon-sign-text font-bold text-sm sm:text-base tracking-widest block">OPEN 24/7</span>
-            <span class="text-[10px] text-red-300/80 tracking-wider uppercase block -mt-0.5">AUTO DELIVERY</span>
+            <span id="neon-status-title" class="neon-sign-text font-bold text-sm sm:text-base tracking-widest block">SHOP OPEN</span>
+            <span id="neon-status-sub" class="text-[10px] text-red-300/80 tracking-wider uppercase block -mt-0.5">08:00 - 02:00 น.</span>
           </div>
         </div>
       </div>
@@ -255,11 +260,11 @@
     </div>
   </main>
 
-  <!-- Checkout Modal (ออกแบบใหม่แบบ Sticky Header + Sticky Footer ใช้ง่ายบนมือถือ ไม่บังปุ่ม) -->
+  <!-- Checkout Modal (Sticky Header + Sticky Footer ใช้ง่ายบนมือถือ ไม่บังปุ่ม) -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border-t sm:border border-zinc-700/80 flex flex-col max-h-[88dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl">
       
-      <!-- 1. ส่วนหัวล็อกติดด้านบน (ไม่เลื่อนหาย ปุ่ม X กดง่าย) -->
+      <!-- 1. ส่วนหัวล็อกติดด้านบน -->
       <div class="px-4 py-3.5 border-b border-zinc-800 bg-zinc-950/90 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <span class="text-[11px] text-zinc-400 block">สั่งซื้อไอเทม</span>
@@ -270,9 +275,9 @@
         </button>
       </div>
 
-      <!-- 2. ส่วนเนื้อหาตรงกลาง (เลื่อนขึ้นลงได้ลื่นๆ) -->
+      <!-- 2. ส่วนเนื้อหาตรงกลาง -->
       <div class="p-4 space-y-3 overflow-y-auto overscroll-contain flex-1">
-        <!-- กล่องเลือกจำนวน + ป้ายโปรโมชันรวมเป็นชิ้นเดียว -->
+        <!-- กล่องเลือกจำนวน + ป้ายโปรโมชัน -->
         <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -312,7 +317,7 @@
           </div>
         </div>
 
-        <!-- PromptPay Box (ปรับขนาด QR ให้กระชับพอดีจอมือถือ) -->
+        <!-- PromptPay Box -->
         <div id="box-promptpay" class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 text-center">
           <div class="flex flex-col items-center">
             <img id="promptpay-qr" src="" alt="PromptPay QR" class="w-36 h-36 rounded-xl bg-white p-1.5 mb-2" />
@@ -345,7 +350,7 @@
         </div>
       </div>
 
-      <!-- 3. ส่วนปุ่มกดยืนยันล็อกติดด้านล่าง (เห็นชัดตลอดเวลา ไม่โดนแถบเบราว์เซอร์บัง) -->
+      <!-- 3. ส่วนปุ่มกดยืนยันล็อกติดด้านล่าง -->
       <div class="p-3.5 border-t border-zinc-800 bg-zinc-950/95 shrink-0">
         <button id="submit-order-btn" onclick="submitOrder()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
           ยืนยันการสั่งซื้อ
@@ -402,14 +407,13 @@
     document.getElementById('nav-credit').href = SHOP_CONFIG.CREDIT_URL;
     document.getElementById('hero-credit-btn').href = SHOP_CONFIG.CREDIT_URL;
     document.getElementById('thankyou-credit-btn').href = SHOP_CONFIG.CREDIT_URL;
-    document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
-    document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
 
     const db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
     let allItems = [];
     let selectedItem = null;
     let selectedQty = 1;
     let currentPaymentMethod = 'PROMPTPAY';
+    let currentCategory = 'all';
     let savedScrollY = 0;
 
     const CATEGORY_LABELS = {
@@ -419,6 +423,63 @@
       pet: 'สัตว์เลี้ยง',
       gamepass: 'เกมพาซ'
     };
+
+    // ===== ฟังก์ชันตรวจสอบเวลาเปิด-ปิดร้านอัตโนมัติ (อิงเวลาประเทศไทย) =====
+    function checkShopOpenStatus() {
+      if (SHOP_CONFIG.OPEN_24_HOURS) return true;
+
+      const nowStr = new Date().toLocaleTimeString('en-GB', {
+        timeZone: 'Asia/Bangkok',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+
+      const [nowH, nowM] = nowStr.split(':').map(Number);
+      const [openH, openM] = SHOP_CONFIG.OPEN_TIME.split(':').map(Number);
+      const [closeH, closeM] = SHOP_CONFIG.CLOSE_TIME.split(':').map(Number);
+
+      const nowMins = nowH * 60 + nowM;
+      const openMins = openH * 60 + openM;
+      const closeMins = closeH * 60 + closeM;
+
+      // รองรับเวลาปิดหลังเที่ยงคืน (เช่น เปิด 08:00 ปิด 02:00)
+      if (closeMins < openMins) {
+        return nowMins >= openMins || nowMins < closeMins;
+      }
+      return nowMins >= openMins && nowMins < closeMins;
+    }
+
+    function updateShopScheduleUI() {
+      const isOpen = checkShopOpenStatus();
+      const badge = document.getElementById('hero-status-badge');
+      const dot = document.getElementById('hero-status-dot');
+      const statusText = document.getElementById('hero-status-text');
+      const neonTitle = document.getElementById('neon-status-title');
+      const neonSub = document.getElementById('neon-status-sub');
+      const scheduleText = SHOP_CONFIG.OPEN_24_HOURS ? '24/7' : `${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.`;
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        statusText.textContent = SHOP_CONFIG.OPEN_24_HOURS ? 'ระบบพร้อมส่ง 24 ชม.' : `ร้านเปิดให้บริการ (${scheduleText})`;
+        neonTitle.textContent = SHOP_CONFIG.OPEN_24_HOURS ? 'OPEN 24/7' : 'SHOP OPEN';
+        neonSub.textContent = scheduleText;
+        document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
+        document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-medium mb-2';
+        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+        statusText.textContent = `ร้านปิดชั่วคราว · เปิดอีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น.`;
+        neonTitle.textContent = 'CLOSED';
+        neonSub.textContent = `เปิด ${SHOP_CONFIG.OPEN_TIME} น.`;
+        const closedMsg = `⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดให้บริการชั่วคราว (เปิดทำการ ${scheduleText}) · เปิดรับออเดอร์อีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น. ⛔`;
+        document.getElementById('led-msg-1').textContent = closedMsg;
+        document.getElementById('led-msg-2').textContent = closedMsg;
+      }
+
+      if (allItems.length) applyCurrentFilter();
+    }
 
     function syncBodyScrollLock() {
       const checkoutOpen = !document.getElementById('checkout-modal').classList.contains('hidden');
@@ -486,7 +547,12 @@
         return;
       }
       allItems = data || [];
-      renderItems(allItems);
+      applyCurrentFilter();
+    }
+
+    function applyCurrentFilter() {
+      if (currentCategory === 'all') renderItems(allItems);
+      else renderItems(allItems.filter(i => (i.category || '').toLowerCase() === currentCategory));
     }
 
     function renderItems(items) {
@@ -495,8 +561,12 @@
         grid.innerHTML = `<div class="col-span-full text-center py-10 text-zinc-400 text-sm">ยังไม่มีสินค้าในหมวดหมู่นี้</div>`;
         return;
       }
+      const isShopOpen = checkShopOpenStatus();
+
       grid.innerHTML = items.map(item => {
         const outOfStock = (item.stock ?? 0) <= 0;
+        const canBuy = isShopOpen && !outOfStock;
+        const btnLabel = !isShopOpen ? 'ร้านปิดชั่วคราว' : (outOfStock ? 'รอเติมของ' : 'สั่งซื้อ');
         const catKey = (item.category || 'item').toLowerCase();
         const catText = CATEGORY_LABELS[catKey] || item.category || 'ทั่วไป';
         const visual = item.image_url
@@ -520,8 +590,8 @@
             </div>
             <div class="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between">
               <span class="font-bold text-base text-emerald-400">฿${item.price}</span>
-              <button onclick="openCheckout(${item.id})" ${outOfStock ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-semibold ${outOfStock ? 'bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'} transition">
-                ${outOfStock ? 'รอเติมของ' : 'สั่งซื้อ'}
+              <button onclick="openCheckout(${item.id})" ${!canBuy ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-semibold ${!canBuy ? 'bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'} transition">
+                ${btnLabel}
               </button>
             </div>
           </div>
@@ -530,6 +600,7 @@
     }
 
     function filterCategory(cat, e) {
+      currentCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.classList.remove('bg-emerald-500', 'text-zinc-950');
         btn.classList.add('bg-zinc-900', 'text-zinc-300');
@@ -538,12 +609,15 @@
         e.target.classList.remove('bg-zinc-900', 'text-zinc-300');
         e.target.classList.add('bg-emerald-500', 'text-zinc-950');
       }
-
-      if (cat === 'all') renderItems(allItems);
-      else renderItems(allItems.filter(i => (i.category || '').toLowerCase() === cat));
+      applyCurrentFilter();
     }
 
     function openCheckout(id) {
+      if (!checkShopOpenStatus()) {
+        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        return;
+      }
+
       selectedItem = allItems.find(i => i.id === id);
       if (!selectedItem || (selectedItem.stock ?? 0) <= 0) return;
 
@@ -650,6 +724,11 @@
     }
 
     async function submitOrder() {
+      if (!checkShopOpenStatus()) {
+        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        return;
+      }
+
       const username = document.getElementById('roblox-username').value.trim();
       const slipInput = document.getElementById('slip-file');
       const maxStock = Number(selectedItem.stock) || 0;
@@ -700,6 +779,9 @@
       }
     }
 
+    // ตรวจสอบเวลาเปิด-ปิดร้านอัตโนมัติทันทีและอัปเดตทุก 30 วินาที
+    updateShopScheduleUI();
+    setInterval(updateShopScheduleUI, 30000);
     loadItems();
   </script>
 </body>
