@@ -36,7 +36,7 @@
     const ADMIN_CONFIG = {
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
-      ADMIN_PASSWORD: "150751" // เปลี่ยนรหัสผ่านเข้าหน้าแอดมินตรงนี้ได้
+      ADMIN_PASSWORD: "fightky1234" // เปลี่ยนรหัสผ่านเข้าหน้าแอดมินตรงนี้ได้
     };
   </script>
   <!-- ======================================================================= -->
@@ -69,7 +69,7 @@
         </div>
         <div>
           <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400">ADMIN</span></span>
-          <span class="block text-[10px] text-zinc-400 -mt-1">ระบบจัดการสต็อก · โค้ดส่วนลด · คำขอลูกค้า</span>
+          <span class="block text-[10px] text-zinc-400 -mt-1">ระบบจัดการราคา · สต็อก · โค้ดส่วนลด · คำขอลูกค้า</span>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -130,7 +130,7 @@
 
     </div>
 
-    <!-- 3. กล่องเพิ่มสินค้าใหม่ & จัดการสต็อกสินค้าหน้าร้าน -->
+    <!-- 3. กล่องเพิ่มสินค้าใหม่ & จัดการราคา/สต็อกสินค้าหน้าร้าน -->
     <div class="glass-card rounded-2xl p-5 border border-emerald-500/25">
       <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
         <i data-lucide="package-plus" class="w-5 h-5 text-emerald-400"></i>
@@ -314,7 +314,7 @@
       loadAdminRequests();
     }
 
-    // ===== 3. จัดการสินค้าและสต็อก =====
+    // ===== 3. จัดการสินค้า ราคา และสต็อก =====
     async function loadAdminItems() {
       const listEl = document.getElementById('admin-items-list');
       const { data, error } = await db
@@ -337,10 +337,15 @@
       listEl.innerHTML = data.map(item => `
         <div class="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 flex flex-col justify-between gap-3">
           <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 uppercase">${item.category || 'item'}</span>
               <h4 class="text-sm font-bold text-white mt-1 truncate">${item.emoji || '📦'} ${item.name}</h4>
-              <p class="text-xs text-emerald-400 font-semibold">ราคา: ฿${item.price}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <p class="text-xs text-emerald-400 font-semibold">ราคา: ฿${item.price}</p>
+                <button type="button" onclick="promptSetPrice(${item.id}, ${item.price})" class="px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[11px] font-medium transition">
+                  แก้ไขราคา
+                </button>
+              </div>
             </div>
             <button type="button" onclick="deleteAdminItem(${item.id}, '${item.name.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 transition shrink-0" title="ลบสินค้า">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -349,12 +354,12 @@
 
           <div class="flex items-center justify-between pt-2 border-t border-zinc-800/80">
             <span class="text-xs ${item.stock > 0 ? 'text-zinc-300' : 'text-red-400 font-semibold'}">
-              สต็อกคงเหลือ: <strong>${item.stock ?? 0}</strong>
+              สต็อก: <strong>${item.stock ?? 0}</strong>
             </span>
             <div class="flex items-center gap-1">
               <button type="button" onclick="updateAdminStock(${item.id}, ${(item.stock ?? 0) - 1})" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">-1</button>
               <button type="button" onclick="updateAdminStock(${item.id}, ${(item.stock ?? 0) + 1})" class="w-7 h-7 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 font-bold text-xs">+1</button>
-              <button type="button" onclick="promptSetStock(${item.id}, ${item.stock ?? 0})" class="px-2 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px]">แก้ไข</button>
+              <button type="button" onclick="promptSetStock(${item.id}, ${item.stock ?? 0})" class="px-2 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px]">แก้ไขสต็อก</button>
             </div>
           </div>
         </div>
@@ -388,6 +393,22 @@
 
       e.target.reset();
       loadAdminItems();
+    }
+
+    async function promptSetPrice(id, currentPrice) {
+      const val = prompt('ระบุราคาใหม่ (บาท):', currentPrice);
+      if (val === null) return;
+      const num = Number(val);
+      if (!isNaN(num) && num > 0) {
+        const { error } = await db.from('items').update({ price: num }).eq('id', id);
+        if (error) {
+          alert('แก้ไขราคาไม่สำเร็จ: ' + error.message);
+          return;
+        }
+        loadAdminItems();
+      } else {
+        alert('กรุณากรอกตัวเลขราคาที่มากกว่า 0 บาท');
+      }
     }
 
     async function updateAdminStock(id, newStock) {
