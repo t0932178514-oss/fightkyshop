@@ -257,7 +257,7 @@
     </div>
   </main>
 
-  <!-- แถบตะกร้าลอยด้านล่างจอ (มีปุ่มยกเลิกตะกร้า + ปุ่มชำระเงิน) -->
+  <!-- แถบตะกร้าลอยด้านล่างจอ -->
   <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-md">
     <div class="flex items-stretch gap-2">
       <button type="button" onclick="clearCart(true)" title="ยกเลิกตะกร้า" class="px-3.5 py-3 rounded-2xl bg-zinc-900/95 hover:bg-red-500/20 border border-red-500/50 text-red-400 font-bold text-xs shadow-xl flex flex-col items-center justify-center gap-0.5 shrink-0 transition active:scale-95">
@@ -287,7 +287,6 @@
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border-t sm:border border-zinc-700/80 flex flex-col max-h-[88dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl">
       
-      <!-- 1. ส่วนหัวล็อกติดด้านบน -->
       <div class="px-4 py-3.5 border-b border-zinc-800 bg-zinc-950/90 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <span class="text-[11px] text-zinc-400 block">ตะกร้าสินค้า &amp; ชำระเงิน</span>
@@ -298,9 +297,7 @@
         </button>
       </div>
 
-      <!-- 2. ส่วนเนื้อหาตรงกลาง -->
       <div class="p-4 space-y-3.5 overflow-y-auto overscroll-contain flex-1">
-        <!-- รายการสินค้าทั้งหมดในตะกร้า -->
         <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-white">รายการในตะกร้า (<span id="modal-total-qty">0</span> ชิ้น)</span>
@@ -330,13 +327,11 @@
           <p id="promo-code-status" class="text-[11px] mt-1.5 hidden"></p>
         </div>
 
-        <!-- ชื่อในเกม Roblox -->
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1">1. ชื่อในเกม Roblox (ใส่ @ ด้านหน้า เช่น @user123)</label>
           <input id="roblox-username" type="text" placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- ช่องทางการโอนเงิน -->
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1.5">2. เลือกช่องทางการโอนเงิน</label>
           <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
@@ -351,7 +346,6 @@
           </div>
         </div>
 
-        <!-- PromptPay Box -->
         <div id="box-promptpay" class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 text-center">
           <div class="flex flex-col items-center">
             <img id="promptpay-qr" src="" alt="PromptPay QR" class="w-36 h-36 rounded-xl bg-white p-1.5 mb-2" />
@@ -360,7 +354,6 @@
           </div>
         </div>
 
-        <!-- TrueMoney Wallet Box -->
         <div id="box-truemoney" class="hidden bg-gradient-to-br from-orange-500/15 to-amber-500/10 border border-orange-500/30 rounded-2xl p-3.5 text-center">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 text-[11px] font-semibold mb-1.5">
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
@@ -377,7 +370,6 @@
           <p class="text-base font-bold text-orange-400 mt-0.5">ยอดโอนสุทธิ: <span id="modal-price-tm"></span> บาท</p>
         </div>
 
-        <!-- แนบสลิป + พรีวิวรูปสลิป -->
         <div>
           <label class="block text-xs font-medium text-zinc-300 mb-1">3. แนบสลิปการโอนเงิน</label>
           <input id="slip-file" type="file" accept="image/*" onchange="previewSlipImage(event)" class="w-full p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/20 file:text-emerald-400 hover:file:bg-emerald-500/30" />
@@ -388,7 +380,6 @@
         </div>
       </div>
 
-      <!-- 3. ส่วนปุ่มกดยืนยัน & ยกเลิก ล็อกติดด้านล่าง -->
       <div class="p-3.5 border-t border-zinc-800 bg-zinc-950/95 shrink-0 flex items-center gap-2">
         <button type="button" onclick="clearCart(true)" class="px-4 py-3.5 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/40 text-red-400 font-bold text-xs sm:text-sm transition shrink-0">
           ยกเลิกตะกร้า
@@ -471,6 +462,7 @@
     let currentCategory = 'all';
     let savedScrollY = 0;
     let currentSlipPreviewUrl = null;
+    let adminForceClosed = false;
 
     const CATEGORY_LABELS = {
       character: 'ตัวละคร',
@@ -480,7 +472,17 @@
       gamepass: 'เกมพาซ'
     };
 
+    // ดึงสถานะสวิตช์เปิด/ปิดร้านฉุกเฉินจากหลังบ้าน
+    async function syncAdminForceClosed() {
+      const { data } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
+      if (data) {
+        adminForceClosed = Boolean(data.force_closed);
+      }
+      updateShopScheduleUI();
+    }
+
     function checkShopOpenStatus() {
+      if (adminForceClosed) return false;
       if (SHOP_CONFIG.OPEN_24_HOURS) return true;
 
       const nowStr = new Date().toLocaleTimeString('en-GB', {
@@ -524,10 +526,14 @@
       } else {
         badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-medium mb-2';
         dot.className = 'w-2 h-2 rounded-full bg-red-500';
-        statusText.textContent = `ร้านปิดชั่วคราว · เปิดอีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น.`;
+        statusText.textContent = adminForceClosed
+          ? 'ร้านปิดปรับปรุงชั่วคราวโดยแอดมิน'
+          : `ร้านปิดชั่วคราว · เปิดอีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น.`;
         neonTitle.textContent = 'CLOSED';
-        neonSub.textContent = `เปิด ${SHOP_CONFIG.OPEN_TIME} น.`;
-        const closedMsg = `⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดให้บริการชั่วคราว (เปิดทำการ ${scheduleText}) · เปิดรับออเดอร์อีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น. ⛔`;
+        neonSub.textContent = adminForceClosed ? 'ปิดชั่วคราว' : `เปิด ${SHOP_CONFIG.OPEN_TIME} น.`;
+        const closedMsg = adminForceClosed
+          ? '⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดรับออเดอร์ชั่วคราว (แอดมินกำลังปรับปรุงระบบ/เติมสต็อก) ขออภัยในความไม่สะดวกครับ ⛔'
+          : `⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดให้บริการชั่วคราว (เปิดทำการ ${scheduleText}) · เปิดรับออเดอร์อีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น. ⛔`;
         document.getElementById('led-msg-1').textContent = closedMsg;
         document.getElementById('led-msg-2').textContent = closedMsg;
       }
@@ -585,7 +591,7 @@
 
     function addToCart(id, openImmediately = false) {
       if (!checkShopOpenStatus()) {
-        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        alert('ขณะนี้ร้านปิดให้บริการชั่วคราว');
         return;
       }
 
@@ -649,7 +655,7 @@
       closeModal();
     }
 
-    // ===== เช็กโค้ดส่วนลดสดจาก Supabase ตาราง promo_codes =====
+    // เช็กโค้ดส่วนลด + ตรวจสอบโควตาการใช้งาน (max_uses)
     async function applyPromoCode() {
       const input = document.getElementById('promo-code-input');
       const statusEl = document.getElementById('promo-code-status');
@@ -674,15 +680,20 @@
         .eq('is_active', true)
         .maybeSingle();
 
-      if (!error && data) {
+      const isQuotaExceeded = data && data.max_uses !== null && (data.used_count ?? 0) >= data.max_uses;
+
+      if (!error && data && !isQuotaExceeded) {
         appliedCode = data.code;
         appliedCodeDiscount = Number(data.discount);
-        statusEl.textContent = `✓ ใช้โค้ด ${data.code} สำเร็จ! ลดเพิ่มทันที ฿${appliedCodeDiscount}`;
+        const remainText = data.max_uses !== null ? ` (เหลือสิทธิ์ ${data.max_uses - (data.used_count ?? 0)} ครั้ง)` : '';
+        statusEl.textContent = `✓ ใช้โค้ด ${data.code} สำเร็จ! ลดเพิ่มทันที ฿${appliedCodeDiscount}${remainText}`;
         statusEl.className = 'text-[11px] mt-1.5 text-emerald-400 font-semibold';
       } else {
         appliedCode = "";
         appliedCodeDiscount = 0;
-        statusEl.textContent = `✕ ไม่พบโค้ดส่วนลด "${code}" หรือโค้ดถูกปิดใช้งานแล้ว`;
+        statusEl.textContent = isQuotaExceeded
+          ? `✕ โค้ด "${code}" ถูกใช้ครบจำนวนสิทธิ์ที่กำหนดแล้ว`
+          : `✕ ไม่พบโค้ดส่วนลด "${code}" หรือโค้ดถูกปิดใช้งานแล้ว`;
         statusEl.className = 'text-[11px] mt-1.5 text-red-400';
       }
       renderCheckoutCart();
@@ -690,7 +701,7 @@
 
     function openCheckout() {
       if (!checkShopOpenStatus()) {
-        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        alert('ขณะนี้ร้านปิดให้บริการชั่วคราว');
         return;
       }
       if (cart.length === 0) {
@@ -952,7 +963,7 @@
 
     async function submitOrder() {
       if (!checkShopOpenStatus()) {
-        alert(`ขณะนี้ร้านปิดให้บริการชั่วคราว (เปิดทำการเวลา ${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.)`);
+        alert('ขณะนี้ร้านปิดให้บริการชั่วคราว');
         return;
       }
 
@@ -981,19 +992,36 @@
         const orderId = 'FK-' + Math.floor(100000 + Math.random() * 900000);
         const itemsSummaryLines = cart.map(c => `${c.name} x${c.qty} (฿${c.price * c.qty})`);
 
-        for (const cItem of cart) {
-          const newStock = Math.max(0, cItem.stock - cItem.qty);
-          await db.from('items').update({ stock: newStock }).eq('id', cItem.id);
-        }
+        const promoNotes = [];
+        if (pairDiscountPercent > 0) promoNotes.push(`โปรทุก 2 ชิ้น ลด ${pairDiscountPercent}%`);
+        if (codeDiscount > 0) promoNotes.push(`โค้ด ${appliedCode} ลด ฿${codeDiscount}`);
+        const promoSummary = promoNotes.join(' + ');
 
+        // 1. ตัดสต็อกและนับจำนวนการใช้โค้ดผ่านฟังก์ชันปลอดภัยใน Supabase
+        const stockPayload = cart.map(c => ({ id: c.id, qty: c.qty }));
+        const { error: rpcError } = await db.rpc('process_checkout_stock_and_promo', {
+          p_items: stockPayload,
+          p_promo_code: appliedCode || null
+        });
+        if (rpcError) throw rpcError;
+
+        // 2. บันทึกประวัติออเดอร์ลงตาราง orders ในหลังบ้านแอดมิน
+        await db.from('orders').insert([{
+          order_code: orderId,
+          roblox_username: username,
+          items_summary: itemsSummaryLines.join(', '),
+          total_amount: finalTotal,
+          payment_method: currentPaymentMethod,
+          promo_used: promoSummary || null,
+          status: 'pending'
+        }]);
+
+        // 3. ส่งแจ้งเตือนเข้า Discord พร้อมสลิป
         if (SHOP_CONFIG.DISCORD_WEBHOOK) {
           const paymentChannel = currentPaymentMethod === 'TRUEMONEY'
             ? `🟠 TrueMoney Wallet (${SHOP_CONFIG.TRUEMONEY_PHONE})`
             : `🔵 QR พร้อมเพย์ (${SHOP_CONFIG.PROMPTPAY_ID})`;
-          const promoNotes = [];
-          if (pairDiscountPercent > 0) promoNotes.push(`โปรทุก 2 ชิ้น ลด ${pairDiscountPercent}%`);
-          if (codeDiscount > 0) promoNotes.push(`โค้ด ${appliedCode} ลด ฿${codeDiscount}`);
-          const promoText = promoNotes.length ? ` [${promoNotes.join(' + ')}]` : '';
+          const promoText = promoSummary ? ` [${promoSummary}]` : '';
 
           const formData = new FormData();
           formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP! (${orderId})**\n• รายการ (${totalQty} ชิ้น):\n  - ${itemsSummaryLines.join('\n  - ')}\n• ยอดสุทธิ: **${finalTotal} บาท**${promoText}\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
@@ -1022,8 +1050,8 @@
       }
     }
 
-    updateShopScheduleUI();
-    setInterval(updateShopScheduleUI, 30000);
+    syncAdminForceClosed();
+    setInterval(syncAdminForceClosed, 30000);
     loadItems();
   </script>
 </body>
