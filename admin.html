@@ -380,12 +380,14 @@
     // ==================== ระบบยืนยันตัวตน Supabase Auth ====================
     async function checkAuthSession() {
       if (!db) return;
-      const { data: { session } } = await db.auth.getSession();
-      if (session && session.user) {
-        document.getElementById('admin-user-email').textContent = session.user.email;
-        document.getElementById('login-screen').classList.add('hidden');
-        refreshAllData();
-      }
+      try {
+        const { data: { session } } = await db.auth.getSession();
+        if (session && session.user) {
+          document.getElementById('admin-user-email').textContent = session.user.email;
+          document.getElementById('login-screen').classList.add('hidden');
+          refreshAllData();
+        }
+      } catch (e) {}
     }
 
     async function handleAdminLogin(e) {
@@ -505,7 +507,7 @@
       const pendingCount = adminOrders.filter(o => o.status === 'pending').length;
       const totalRevenue = adminOrders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
       const lowStockCount = adminItems.filter(i => (i.stock ?? 0) <= 1).length;
-      const pendingReqCount = adminRequests.filter(r => r.status === 'pending').length;
+      const pendingReqCount = adminRequests.filter(r => r.status === 'pending' || !r.status).length;
 
       document.getElementById('stat-pending-orders').textContent = pendingCount;
       document.getElementById('stat-total-revenue').textContent = totalRevenue.toLocaleString();
@@ -517,10 +519,17 @@
 
     // ==================== จัดการออเดอร์ ====================
     async function loadAdminOrders() {
-      const { data, error } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(60);
-      if (!error) {
+      const container = document.getElementById('orders-list');
+      try {
+        const { data, error } = await db.from('orders').select('*').order('id', { ascending: false }).limit(60);
+        if (error) {
+          container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-red-400 text-xs">โหลดออเดอร์ไม่สำเร็จ: ${error.message}</div>`;
+          return;
+        }
         adminOrders = data || [];
         renderOrders();
+      } catch (err) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-red-400 text-xs">เกิดข้อผิดพลาด: ${err.message}</div>`;
       }
     }
 
@@ -530,7 +539,7 @@
       const filtered = filter === 'all' ? adminOrders : adminOrders.filter(o => o.status === filter);
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-zinc-400 text-sm">ไม่มีรายการออเดอร์ในหมวดนี้</div>`;
+        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-zinc-400 text-sm">ยังไม่มีรายการออเดอร์ในหมวดนี้</div>`;
         return;
       }
 
@@ -541,11 +550,11 @@
           <div class="glass-card rounded-2xl p-4 border ${isPending ? 'border-amber-400/40' : 'border-zinc-800'} flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-zinc-800 text-amber-300 font-bold text-xs">${order.order_code}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-zinc-800 text-amber-300 font-bold text-xs">${order.order_code || '#' + order.id}</span>
                 <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">
                   ${isPending ? '⏳ รอส่งไอเทม' : '✓ ส่งสำเร็จแล้ว'}
                 </span>
-                <span class="text-[11px] text-zinc-500">${timeStr}</span>
+                ${timeStr ? `<span class="text-[11px] text-zinc-500">${timeStr}</span>` : ''}
               </div>
               <p class="text-sm font-bold text-white">ลูกค้า Roblox: <span class="text-emerald-400 select-all">${order.roblox_username}</span></p>
               <p class="text-xs text-zinc-300">${order.items_summary}</p>
@@ -599,11 +608,16 @@
 
     // ==================== จัดการสต็อกสินค้า ====================
     async function loadAdminItems() {
-      const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
-      if (!error) {
+      const grid = document.getElementById('admin-items-grid');
+      try {
+        const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
+        if (error) {
+          grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-6 text-center text-red-400 text-xs">โหลดสต็อกไม่สำเร็จ: ${error.message}</div>`;
+          return;
+        }
         adminItems = data || [];
         renderAdminItems();
-      }
+      } catch (err) {}
     }
 
     function renderAdminItems() {
@@ -705,11 +719,16 @@
 
     // ==================== จัดการโค้ดส่วนลด ====================
     async function loadAdminPromos() {
-      const { data, error } = await db.from('promo_codes').select('*').order('id', { ascending: false });
-      if (!error) {
+      const list = document.getElementById('promos-list');
+      try {
+        const { data, error } = await db.from('promo_codes').select('*').order('id', { ascending: false });
+        if (error) {
+          list.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-6 text-center text-red-400 text-xs">โหลดโค้ดส่วนลดไม่สำเร็จ: ${error.message}</div>`;
+          return;
+        }
         adminPromos = data || [];
         renderAdminPromos();
-      }
+      } catch (err) {}
     }
 
     function renderAdminPromos() {
@@ -775,11 +794,16 @@
 
     // ==================== จัดการคำขอสินค้าเพิ่มเติม ====================
     async function loadAdminRequests() {
-      const { data, error } = await db.from('item_requests').select('*').order('created_at', { ascending: false });
-      if (!error) {
+      const list = document.getElementById('requests-list');
+      try {
+        const { data, error } = await db.from('item_requests').select('*').order('id', { ascending: false });
+        if (error) {
+          list.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-red-400 text-xs">โหลดคำขอไม่สำเร็จ: ${error.message}</div>`;
+          return;
+        }
         adminRequests = data || [];
         renderAdminRequests();
-      }
+      } catch (err) {}
     }
 
     function renderAdminRequests() {
