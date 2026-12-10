@@ -111,7 +111,7 @@
       DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580637923387121750/4AueHCdf3o4ziRpr1h7L610n1x6VSh2I0WIyKR6z_LjnNmN_rmf2RrvcuwYKQFCpXdIo",
       CONTACT_URL: "https://discord.gg/68kyegNf9",
       CREDIT_URL: "https://www.facebook.com/share/p/1Gd7Crkg8N/?mibextid=wwXIfr",
-      LED_BANNER_TEXT: "⚡ ยินดีต้อนรับสู่ FIGHTKYSHOP · ส่งไอเทม Roblox อัตโนมัติ 24 ชม. · โปรโมชันซื้อทุกๆ 2 ชิ้น ลดทันที 3% · เช็กเครดิตร้านได้ที่หน้า Facebook ก่อนสั่งซื้อ ⚡"
+      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15%) · ส่งไอเทม Roblox อัตโนมัติ 24 ชม. 🔥"
     };
   </script>
   <!-- ======================================================================= -->
@@ -149,6 +149,17 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- แถบแจ้งโปรโมชันซื้อทุก 2 ชิ้น ลด 5% เด่นสุดด้านบน -->
+    <div class="mb-5 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-amber-500/20 border border-amber-400/50 shadow-[0_0_25px_rgba(251,191,36,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs tracking-wide shrink-0 animate-pulse">PROMO ลด 5%</span>
+        <p class="text-sm sm:text-base font-bold text-white">
+          ซื้อทุกๆ <span class="text-amber-300 underline decoration-amber-400">2 ชิ้น</span> ลดเพิ่มทันที <span class="text-emerald-400">5%</span>
+        </p>
+      </div>
+      <span class="text-xs text-amber-200/90 font-medium">2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15% (ลดอัตโนมัติในหน้าชำระเงิน)</span>
+    </div>
+
     <!-- Hero & 4 Rules -->
     <div class="glass-card rounded-2xl p-6 mb-5 relative overflow-hidden">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
@@ -229,25 +240,14 @@
       </form>
     </div>
 
-    <!-- แถบแจ้งโปรโมชันซื้อทุก 2 ชิ้น ลด 3% -->
-    <div class="mb-4 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-emerald-500/15 to-amber-500/15 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold text-xs shrink-0">PROMO</span>
-        <p class="text-xs sm:text-sm font-semibold text-white">
-          ซื้อทุกๆ <span class="text-amber-300 font-bold">2 ชิ้น</span> ลดเพิ่มทันที <span class="text-emerald-400 font-bold">3%</span>
-        </p>
-      </div>
-      <span class="text-[11px] text-zinc-300">2 ชิ้น ลด 3% · 4 ชิ้น ลด 6% · 6 ชิ้น ลด 9% (คำนวณอัตโนมัติ)</span>
-    </div>
-
     <!-- Category Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5" id="category-tabs">
-      <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-zinc-950 transition shrink-0">ทั้งหมด</button>
-      <button onclick="filterCategory('character')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ตัวลับ / ตัวละคร (Character)</button>
-      <button onclick="filterCategory('item')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ไอเทมทั่วไป / ของปกติ (Item)</button>
-      <button onclick="filterCategory('weapon')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">อาวุธ (Weapon)</button>
-      <button onclick="filterCategory('pet')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">สัตว์เลี้ยง (Pet)</button>
-      <button onclick="filterCategory('gamepass')" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">เกมพาซ / บริการ (Gamepass)</button>
+      <button onclick="filterCategory('all', event)" class="cat-btn active px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-zinc-950 transition shrink-0">ทั้งหมด</button>
+      <button onclick="filterCategory('character', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ตัวลับ / ตัวละคร (Character)</button>
+      <button onclick="filterCategory('item', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ไอเทมทั่วไป / ของปกติ (Item)</button>
+      <button onclick="filterCategory('weapon', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">อาวุธ (Weapon)</button>
+      <button onclick="filterCategory('pet', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">สัตว์เลี้ยง (Pet)</button>
+      <button onclick="filterCategory('gamepass', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">เกมพาซ / บริการ (Gamepass)</button>
     </div>
 
     <!-- Items Grid -->
@@ -266,7 +266,7 @@
       <p id="modal-item-name" class="text-sm text-emerald-400 font-medium mb-4 pr-10"></p>
 
       <div class="space-y-3">
-        <!-- Quantity Selector (ไม่เกินสต็อกที่มีในร้าน) -->
+        <!-- Quantity Selector -->
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center justify-between">
           <div>
             <p class="text-xs font-semibold text-white">จำนวนที่ต้องการซื้อ</p>
@@ -279,10 +279,10 @@
           </div>
         </div>
 
-        <!-- ป้ายแสดงสถานะโปรโมชันทุกๆ 2 ชิ้น ลด 3% -->
-        <div id="promo-badge" class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300 flex items-center justify-between gap-2">
-          <span>🔥 โปรโมชัน: ซื้อทุกๆ 2 ชิ้น ลดเพิ่ม 3%</span>
-          <span id="promo-discount-text" class="font-bold text-amber-300 shrink-0">เพิ่มอีก 1 ชิ้น ลด 3%</span>
+        <!-- ป้ายแสดงสถานะโปรโมชันทุกๆ 2 ชิ้น ลด 5% -->
+        <div id="promo-badge" class="px-3 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs text-amber-200 flex items-center justify-between gap-2">
+          <span>🔥 โปรซื้อทุกๆ 2 ชิ้น ลดเพิ่ม 5%</span>
+          <span id="promo-discount-text" class="font-bold text-emerald-400 shrink-0">เพิ่มอีก 1 ชิ้น ลด 5%</span>
         </div>
 
         <div>
@@ -343,7 +343,7 @@
     </div>
   </div>
 
-  <!-- Thank You Popup Modal (หลังสั่งซื้อและโอนเงินสำเร็จ) -->
+  <!-- Thank You Popup Modal -->
   <div id="thankyou-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overscroll-contain">
     <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full p-6 text-center relative border border-emerald-400/40 shadow-[0_0_45px_rgba(16,185,129,0.28)] overflow-hidden">
       <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 bg-gradient-to-b from-emerald-500/30 via-amber-400/15 to-transparent blur-2xl pointer-events-none"></div>
@@ -488,13 +488,13 @@
             <div>
               <div class="relative">
                 ${visual}
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-amber-400/95 text-zinc-950 font-bold text-[10px] shadow">
-                  ทุก 2 ชิ้น ลด 3%
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950 font-extrabold text-[10px] shadow">
+                  ทุก 2 ชิ้น ลด 5%
                 </span>
               </div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catText}</span>
-                <span class="text-[11px] font-medium ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? 'รอเติมของ' : `คงเหลือ ${item.stock}`}</span>
+                <span class="text-[11px] font-semibold ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? 'รอเติมของ' : `คงเหลือ ${item.stock}`}</span>
               </div>
               <h3 class="font-semibold text-sm text-white line-clamp-1">${item.name}</h3>
             </div>
@@ -509,13 +509,15 @@
       }).join('');
     }
 
-    function filterCategory(cat) {
+    function filterCategory(cat, e) {
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.classList.remove('bg-emerald-500', 'text-zinc-950');
         btn.classList.add('bg-zinc-900', 'text-zinc-300');
       });
-      event.target.classList.remove('bg-zinc-900', 'text-zinc-300');
-      event.target.classList.add('bg-emerald-500', 'text-zinc-950');
+      if (e && e.target) {
+        e.target.classList.remove('bg-zinc-900', 'text-zinc-300');
+        e.target.classList.add('bg-emerald-500', 'text-zinc-950');
+      }
 
       if (cat === 'all') renderItems(allItems);
       else renderItems(allItems.filter(i => (i.category || '').toLowerCase() === cat));
@@ -551,7 +553,7 @@
     function calculateOrderPricing(unitPrice, qty) {
       const subtotal = Number(unitPrice) * qty;
       const discountPairs = Math.floor(qty / 2);
-      const discountPercent = Math.min(90, discountPairs * 3);
+      const discountPercent = Math.min(90, discountPairs * 5);
       const discountAmount = Math.round(subtotal * (discountPercent / 100));
       const finalTotal = Math.max(1, subtotal - discountAmount);
       return { subtotal, discountPercent, discountAmount, finalTotal };
@@ -568,11 +570,11 @@
 
       const promoTextEl = document.getElementById('promo-discount-text');
       if (discountPercent > 0) {
-        promoTextEl.textContent = `ลด ${discountPercent}% (-฿${discountAmount})`;
+        promoTextEl.textContent = `ลดแล้ว ${discountPercent}% (-฿${discountAmount})`;
         document.getElementById('modal-price').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
         document.getElementById('modal-price-tm').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
       } else {
-        promoTextEl.textContent = `เพิ่มอีก 1 ชิ้น ลด 3%`;
+        promoTextEl.textContent = `เพิ่มอีก 1 ชิ้น ลด 5%`;
         document.getElementById('modal-price').textContent = finalTotal;
         document.getElementById('modal-price-tm').textContent = finalTotal;
       }
