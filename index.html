@@ -129,7 +129,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
     <!-- Hero & 4 Rules -->
-    <div class="glass-card rounded-2xl p-6 mb-6 relative overflow-hidden">
+    <div class="glass-card rounded-2xl p-6 mb-5 relative overflow-hidden">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
         <div>
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
@@ -171,6 +171,27 @@
       </div>
     </div>
 
+    <!-- กล่องข้อความทักหาแอดมิน / ขอไอเทมเพิ่มเติม -->
+    <div class="glass-card rounded-2xl p-4 mb-5 border border-emerald-500/25 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-white">หาไอเทมไม่เจอ หรืออยากได้อะไรเพิ่ม?</h2>
+          <p class="text-[11px] text-zinc-400">พิมพ์ชื่อไอเทม/ตัวละครที่ต้องการ แล้วกดทักหาแอดมินได้ทันที</p>
+        </div>
+      </div>
+
+      <form onsubmit="requestCustomItem(event)" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-xl">
+        <input id="custom-request-input" type="text" placeholder="พิมพ์สิ่งที่อยากได้เพิ่ม เช่น ผลมังกร, รับฟาร์ม, ตัวลับ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>ส่งข้อความ / ติดต่อแอดมิน</span>
+        </button>
+      </form>
+    </div>
+
     <!-- Category Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5" id="category-tabs">
       <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-zinc-950 transition shrink-0">ทั้งหมด</button>
@@ -197,6 +218,19 @@
       <p id="modal-item-name" class="text-sm text-emerald-400 font-medium mb-4"></p>
 
       <div class="space-y-3">
+        <!-- Quantity Selector (ไม่เกินสต็อกที่มีในร้าน) -->
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-white">จำนวนที่ต้องการซื้อ</p>
+            <p class="text-[11px] text-zinc-400">มีในร้านทั้งหมด <span id="modal-max-stock" class="text-emerald-400 font-bold">0</span> ชิ้น</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="qty-minus-btn" onclick="changeQuantity(-1)" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold flex items-center justify-center transition">-</button>
+            <span id="order-qty-display" class="w-8 text-center font-bold text-base text-white">1</span>
+            <button type="button" id="qty-plus-btn" onclick="changeQuantity(1)" class="w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-zinc-950 font-bold flex items-center justify-center transition">+</button>
+          </div>
+        </div>
+
         <div>
           <label class="block text-xs text-zinc-400 mb-1">ชื่อในเกม Roblox (ใส่ @ ด้านหน้า เช่น @user123)</label>
           <input id="roblox-username" type="text" placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
@@ -222,7 +256,7 @@
           <p class="text-xs text-zinc-400 mb-2">สแกน QR พร้อมเพย์เพื่อชำระเงิน</p>
           <img id="promptpay-qr" src="" alt="PromptPay QR" class="w-44 h-44 mx-auto rounded-xl bg-white p-2 mb-2" />
           <p class="text-xs text-zinc-300">พร้อมเพย์: <span id="promptpay-text" class="font-semibold text-white"></span></p>
-          <p class="text-base font-bold text-emerald-400 mt-1">ยอดโอน: <span id="modal-price"></span> บาท</p>
+          <p class="text-base font-bold text-emerald-400 mt-1">ยอดโอนรวม: <span id="modal-price"></span> บาท</p>
         </div>
 
         <!-- TrueMoney Wallet Box -->
@@ -240,7 +274,7 @@
             </button>
           </div>
           <p class="text-xs text-zinc-400 mt-2">ชื่อบัญชี: <span id="truemoney-name" class="text-zinc-200 font-medium"></span></p>
-          <p class="text-base font-bold text-orange-400 mt-1">ยอดโอน: <span id="modal-price-tm"></span> บาท</p>
+          <p class="text-base font-bold text-orange-400 mt-1">ยอดโอนรวม: <span id="modal-price-tm"></span> บาท</p>
         </div>
 
         <div>
@@ -264,6 +298,7 @@
     const db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
     let allItems = [];
     let selectedItem = null;
+    let selectedQty = 1;
     let currentPaymentMethod = 'PROMPTPAY';
 
     const CATEGORY_LABELS = {
@@ -273,6 +308,20 @@
       pet: 'สัตว์เลี้ยง',
       gamepass: 'เกมพาซ'
     };
+
+    function requestCustomItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('custom-request-input');
+      const msg = input.value.trim();
+      if (msg) {
+        const textToCopy = `สวัสดีแอดมิน FIGHTKYSHOP สนใจสอบถาม/ขอไอเทมเพิ่มเติม: ${msg}`;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(textToCopy).catch(() => {});
+        }
+        alert(`คัดลอกข้อความ "${msg}" เรียบร้อย! กำลังพาไปหน้าติดต่อแอดมิน กดวางในแชทได้เลยครับ`);
+      }
+      window.open(SHOP_CONFIG.CONTACT_URL, '_blank');
+    }
 
     async function loadItems() {
       const grid = document.getElementById('items-grid');
@@ -334,17 +383,42 @@
 
     function openCheckout(id) {
       selectedItem = allItems.find(i => i.id === id);
-      if (!selectedItem) return;
-      document.getElementById('modal-item-name').textContent = `${selectedItem.emoji || ''} ${selectedItem.name}`;
-      document.getElementById('modal-price').textContent = selectedItem.price;
-      document.getElementById('modal-price-tm').textContent = selectedItem.price;
+      if (!selectedItem || (selectedItem.stock ?? 0) <= 0) return;
+
+      selectedQty = 1;
+      document.getElementById('modal-item-name').textContent = `${selectedItem.emoji || ''} ${selectedItem.name} (ชิ้นละ ฿${selectedItem.price})`;
+      document.getElementById('modal-max-stock').textContent = selectedItem.stock;
       document.getElementById('promptpay-text').textContent = SHOP_CONFIG.PROMPTPAY_ID;
       document.getElementById('truemoney-text').textContent = SHOP_CONFIG.TRUEMONEY_PHONE;
       document.getElementById('truemoney-name').textContent = SHOP_CONFIG.TRUEMONEY_NAME;
-      document.getElementById('promptpay-qr').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_ID}/${selectedItem.price}.png`;
+
+      updateCheckoutTotals();
       switchPaymentMethod('PROMPTPAY');
       document.getElementById('checkout-modal').classList.remove('hidden');
       document.getElementById('checkout-modal').classList.add('flex');
+    }
+
+    function changeQuantity(delta) {
+      if (!selectedItem) return;
+      const maxStock = Number(selectedItem.stock) || 1;
+      const nextQty = selectedQty + delta;
+      if (nextQty < 1 || nextQty > maxStock) return;
+      selectedQty = nextQty;
+      updateCheckoutTotals();
+    }
+
+    function updateCheckoutTotals() {
+      if (!selectedItem) return;
+      const maxStock = Number(selectedItem.stock) || 1;
+      const totalPrice = Number(selectedItem.price) * selectedQty;
+
+      document.getElementById('order-qty-display').textContent = selectedQty;
+      document.getElementById('qty-minus-btn').disabled = selectedQty <= 1;
+      document.getElementById('qty-plus-btn').disabled = selectedQty >= maxStock;
+
+      document.getElementById('modal-price').textContent = totalPrice;
+      document.getElementById('modal-price-tm').textContent = totalPrice;
+      document.getElementById('promptpay-qr').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_ID}/${totalPrice}.png`;
     }
 
     function closeModal() {
@@ -383,6 +457,12 @@
     async function submitOrder() {
       const username = document.getElementById('roblox-username').value.trim();
       const slipInput = document.getElementById('slip-file');
+      const maxStock = Number(selectedItem.stock) || 0;
+
+      if (selectedQty < 1 || selectedQty > maxStock) {
+        alert(`จำนวนสินค้าไม่ถูกต้อง (คงเหลือในร้าน ${maxStock} ชิ้น)`);
+        return;
+      }
       if (!username || !username.startsWith('@')) {
         alert('กรุณากรอกชื่อในเกม Roblox ที่มี @ นำหน้า เช่น @player123');
         return;
@@ -397,7 +477,8 @@
       btn.textContent = 'กำลังส่งคำสั่งซื้อ...';
 
       try {
-        const newStock = Math.max(0, (selectedItem.stock || 1) - 1);
+        const totalPrice = Number(selectedItem.price) * selectedQty;
+        const newStock = Math.max(0, maxStock - selectedQty);
         await db.from('items').update({ stock: newStock }).eq('id', selectedItem.id);
 
         if (SHOP_CONFIG.DISCORD_WEBHOOK) {
@@ -406,7 +487,7 @@
             : `🔵 QR พร้อมเพย์ (${SHOP_CONFIG.PROMPTPAY_ID})`;
 
           const formData = new FormData();
-          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP!**\n• สินค้า: **${selectedItem.name}** (${selectedItem.price} บาท)\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
+          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP!**\n• สินค้า: **${selectedItem.name}**\n• จำนวน: **${selectedQty} ชิ้น** (รวม **${totalPrice} บาท**)\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
           formData.append('file', slipInput.files[0]);
           await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, { method: 'POST', body: formData });
         }
