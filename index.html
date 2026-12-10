@@ -14,7 +14,7 @@
       background-color: #070709;
       background-image: 
         radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.10) 0%, transparent 45%),
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
@@ -29,13 +29,13 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ===== 1. ป้ายไฟ LED ตัวหนังสือวิ่ง (LED Matrix Marquee) ===== */
+    /* ===== 1. ป้ายไฟ LED ตัวหนังสือวิ่ง (สีแดง Neon Red) ===== */
     .led-board {
-      background-color: #050807;
-      background-image: radial-gradient(rgba(16, 185, 129, 0.18) 1px, transparent 0);
+      background-color: #090505;
+      background-image: radial-gradient(rgba(239, 68, 68, 0.22) 1px, transparent 0);
       background-size: 4px 4px;
-      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 4px 15px rgba(16, 185, 129, 0.08);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 4px 15px rgba(239, 68, 68, 0.15);
       overflow: hidden;
       position: relative;
     }
@@ -48,8 +48,8 @@
       animation-play-state: paused;
     }
     .led-text {
-      color: #34d399;
-      text-shadow: 0 0 6px rgba(52, 211, 153, 0.85), 0 0 14px rgba(16, 185, 129, 0.5);
+      color: #f87171;
+      text-shadow: 0 0 6px rgba(239, 68, 68, 0.9), 0 0 16px rgba(220, 38, 38, 0.65);
       letter-spacing: 0.04em;
     }
     @keyframes ledScroll {
@@ -57,27 +57,27 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ===== 2. ป้ายไฟนีออนเรืองแสง (Neon LED Sign) ===== */
+    /* ===== 2. ป้ายไฟนีออนเรืองแสง (สีแดง Neon Red) ===== */
     .neon-brand {
       text-shadow: 0 0 8px rgba(52, 211, 153, 0.65), 0 0 18px rgba(16, 185, 129, 0.35);
     }
     .neon-sign-box {
-      border: 1.5px solid #34d399;
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.5), inset 0 0 10px rgba(52, 211, 153, 0.3);
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65), inset 0 0 12px rgba(239, 68, 68, 0.35);
       animation: neonFlicker 4s infinite alternate;
     }
     .neon-sign-text {
-      color: #a7f3d0;
-      text-shadow: 0 0 6px #10b981, 0 0 14px #10b981, 0 0 24px #059669;
+      color: #fecaca;
+      text-shadow: 0 0 6px #ef4444, 0 0 14px #ef4444, 0 0 26px #dc2626;
     }
     @keyframes neonFlicker {
       0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
         opacity: 1;
-        box-shadow: 0 0 12px rgba(52, 211, 153, 0.6), inset 0 0 10px rgba(52, 211, 153, 0.35);
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.7), inset 0 0 12px rgba(239, 68, 68, 0.4);
       }
       20%, 24%, 55% {
         opacity: 0.72;
-        box-shadow: 0 0 4px rgba(52, 211, 153, 0.2);
+        box-shadow: 0 0 4px rgba(239, 68, 68, 0.25);
       }
     }
   </style>
@@ -103,7 +103,7 @@
   <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-11 h-11 rounded-xl object-cover border border-emerald-400/50 shadow-[0_0_12px_rgba(16,185,129,0.3)]" />
+        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-11 h-11 rounded-xl object-cover border border-red-500/50 shadow-[0_0_12px_rgba(239,68,68,0.3)]" />
         <div>
           <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400 neon-brand">SHOP</span></span>
           <span class="block text-[10px] text-zinc-400 -mt-1">ส่งไอเทม Roblox · เทรดไวใน 1 นาที</span>
@@ -117,7 +117,7 @@
       </div>
     </div>
 
-    <!-- ป้ายไฟ LED วิ่งประกาศ -->
+    <!-- ป้ายไฟ LED วิ่งประกาศสีแดง -->
     <div class="led-board py-1.5">
       <div class="led-track text-xs font-medium">
         <span id="led-msg-1" class="led-text px-6"></span>
@@ -142,11 +142,11 @@
           <p class="text-sm text-zinc-400 mt-1">ไม่ต้องสุ่ม ไม่ขอรหัสผ่าน โอนปุ๊บทีมงาน/บอทเข้าเทรดให้ในเกมทันที</p>
         </div>
 
-        <!-- ป้ายไฟนีออน OPEN 24/7 -->
+        <!-- ป้ายไฟนีออนสีแดง OPEN 24/7 -->
         <div class="self-start md:self-center shrink-0">
           <div class="neon-sign-box px-4 py-2 rounded-xl bg-zinc-950/90 text-center">
             <span class="neon-sign-text font-bold text-sm sm:text-base tracking-widest block">OPEN 24/7</span>
-            <span class="text-[10px] text-emerald-300/80 tracking-wider uppercase block -mt-0.5">AUTO DELIVERY</span>
+            <span class="text-[10px] text-red-300/80 tracking-wider uppercase block -mt-0.5">AUTO DELIVERY</span>
           </div>
         </div>
       </div>
