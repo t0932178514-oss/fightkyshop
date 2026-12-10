@@ -89,8 +89,8 @@
       animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes slideDown {
-      0% { opacity: 0; transform: translate(-50%, -20px); }
-      100% { opacity: 1; transform: translate(-50%, 0); }
+      0% { opacity: 0; transform: translateY(-16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-toast {
       animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -116,7 +116,7 @@
   <!-- ======================================================================= -->
 
   <!-- Toast แจ้งเตือนสวยๆ ด้านบนจอ -->
-  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
 
   <!-- Custom Confirm Modal (หน้าต่างยืนยันสวยๆ แทน confirm เดิม) -->
   <div id="custom-confirm-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
@@ -520,8 +520,8 @@
       };
       const icons = { success: '✓', error: '✕', warning: '!', info: '✦' };
 
-      toast.className = `animate-toast px-4 py-3 rounded-2xl border backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2.5 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">${icons[type] || '✦'}</span><span>${message}</span>`;
+      toast.className = `animate-toast w-full px-4 py-3 rounded-2xl border backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2.5 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">${icons[type] || '✦'}</span><span class="leading-snug">${message}</span>`;
       container.appendChild(toast);
 
       setTimeout(() => {
