@@ -88,7 +88,7 @@
       }
     }
 
-    /* ===== 3. เอฟเฟกต์เด้งหน้าต่างขอบคุณ & Toast ===== */
+    /* ===== 3. เอฟเฟกต์เด้งหน้าต่างขอบคุณ ===== */
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.92) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -114,7 +114,7 @@
       LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (คละสินค้าในตะกร้าได้) · เปิดให้บริการ 08:00 - 02:00 น. 🔥",
 
       // ===== ตั้งค่าเวลาเปิด-ปิดร้านอัตโนมัติ (เวลาประเทศไทย) =====
-      OPEN_24_HOURS: true,   // false = เปิด-ปิดตามเวลาด้านล่าง | true = เปิด 24 ชม.
+      OPEN_24_HOURS: false,   // false = เปิด-ปิดตามเวลาด้านล่าง | true = เปิด 24 ชม.
       OPEN_TIME: "08:00",     // เวลาเปิดร้าน (08:00 น.)
       CLOSE_TIME: "02:00",    // เวลาปิดร้าน (02:00 น. / ตี 2)
 
@@ -273,39 +273,33 @@
     </div>
   </main>
 
-  <!-- แถบตะกร้าลอยด้านล่างจอ (แสดงอัตโนมัติเมื่อมีสินค้าในตะกร้า) -->
-  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-md">
-    <button type="button" onclick="openCheckout()" class="w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold shadow-[0_10px_30px_rgba(16,185,129,0.45)] flex items-center justify-between transition active:scale-[0.98]">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-xl bg-zinc-950/15 flex items-center justify-center">
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-        </span>
-        <div class="text-left">
-          <p class="text-xs font-extrabold leading-tight">ดูตะกร้าสินค้า (<span id="float-cart-count">0</span> ชิ้น)</p>
-          <p id="float-cart-promo" class="text-[10px] font-semibold opacity-85">กดเพื่อชำระเงินในบิลเดียว</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <span class="text-base font-extrabold">฿<span id="float-cart-total">0</span></span>
-        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-      </div>
-    </button>
-  </div>
+  <!-- แถบตะกร้าลอยด้านล่างจอ (มีปุ่มยกเลิกตะกร้า + ปุ่มชำระเงิน) -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-md">
+    <div class="flex items-stretch gap-2">
+      <button type="button" onclick="clearCart(true)" title="ยกเลิกตะกร้า" class="px-3.5 py-3 rounded-2xl bg-zinc-900/95 hover:bg-red-500/20 border border-red-500/50 text-red-400 font-bold text-xs shadow-xl flex flex-col items-center justify-center gap-0.5 shrink-0 transition active:scale-95">
+        <i data-lucide="trash-2" class="w-4 h-4"></i>
+        <span>ยกเลิก</span>
+      </button>
 
-  <!-- ป้ายแจ้งเตือนออเดอร์ล่าสุดมุมล่างซ้าย (Social Proof - ตำแหน่งหลบแถบตะกร้า) -->
-  <div id="live-order-toast" class="fixed bottom-24 left-4 z-30 hidden max-w-xs glass-card border border-emerald-500/35 rounded-2xl p-3 shadow-xl transition-all duration-300 pointer-events-none">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-        <i data-lucide="zap" class="w-4 h-4"></i>
-      </div>
-      <div class="min-w-0">
-        <p id="toast-buyer-text" class="text-xs font-bold text-white truncate"></p>
-        <p id="toast-item-text" class="text-[11px] text-emerald-300 truncate"></p>
-      </div>
+      <button type="button" onclick="openCheckout()" class="flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold shadow-[0_10px_30px_rgba(16,185,129,0.45)] flex items-center justify-between transition active:scale-[0.98]">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-zinc-950/15 flex items-center justify-center shrink-0">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          </span>
+          <div class="text-left min-w-0">
+            <p class="text-xs font-extrabold leading-tight truncate">ดูตะกร้า (<span id="float-cart-count">0</span> ชิ้น)</p>
+            <p id="float-cart-promo" class="text-[10px] font-semibold opacity-85 truncate">กดเพื่อชำระเงิน</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="text-base font-extrabold">฿<span id="float-cart-total">0</span></span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </div>
+      </button>
     </div>
   </div>
 
-  <!-- Checkout Modal (Sticky Header + Sticky Footer + ตะกร้าหลายชิ้น + โค้ดส่วนลด + พรีวิวสลิป) -->
+  <!-- Checkout Modal (Sticky Header + Sticky Footer + ตะกร้าหลายชิ้น + ปุ่มยกเลิกตะกร้า + โค้ดส่วนลด + พรีวิวสลิป) -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-4">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border-t sm:border border-zinc-700/80 flex flex-col max-h-[88dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl">
       
@@ -322,11 +316,14 @@
 
       <!-- 2. ส่วนเนื้อหาตรงกลาง -->
       <div class="p-4 space-y-3.5 overflow-y-auto overscroll-contain flex-1">
-        <!-- รายการสินค้าทั้งหมดในตะกร้า (ปรับเพิ่ม-ลด-ลบได้รายชิ้น) -->
+        <!-- รายการสินค้าทั้งหมดในตะกร้า (ปรับเพิ่ม-ลด-ลบได้รายชิ้น + ปุ่มยกเลิกตะกร้า) -->
         <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-white">รายการในตะกร้า (<span id="modal-total-qty">0</span> ชิ้น)</span>
-            <button type="button" onclick="clearCart()" class="text-[11px] text-red-400 hover:underline">ล้างตะกร้า</button>
+            <button type="button" onclick="clearCart(true)" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-semibold text-[11px] flex items-center gap-1 transition">
+              <i data-lucide="trash-2" class="w-3 h-3"></i>
+              <span>ยกเลิกตะกร้า</span>
+            </button>
           </div>
           
           <div id="cart-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
@@ -407,9 +404,12 @@
         </div>
       </div>
 
-      <!-- 3. ส่วนปุ่มกดยืนยันล็อกติดด้านล่าง -->
-      <div class="p-3.5 border-t border-zinc-800 bg-zinc-950/95 shrink-0">
-        <button type="button" id="submit-order-btn" onclick="submitOrder()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
+      <!-- 3. ส่วนปุ่มกดยืนยัน & ยกเลิก ล็อกติดด้านล่าง -->
+      <div class="p-3.5 border-t border-zinc-800 bg-zinc-950/95 shrink-0 flex items-center gap-2">
+        <button type="button" onclick="clearCart(true)" class="px-4 py-3.5 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/40 text-red-400 font-bold text-xs sm:text-sm transition shrink-0">
+          ยกเลิกตะกร้า
+        </button>
+        <button type="button" id="submit-order-btn" onclick="submitOrder()" class="flex-1 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
           ยืนยันการสั่งซื้อ
         </button>
       </div>
@@ -595,7 +595,8 @@
         document.getElementById('float-cart-total').textContent = finalTotal;
         document.getElementById('float-cart-promo').textContent = pairDiscountPercent > 0
           ? `ลดโปรแล้ว ${pairDiscountPercent}%! กดเพื่อชำระเงิน`
-          : `เพิ่มอีก 1 ชิ้น ลดเพิ่ม 5% ทันที`;
+          : `เพิ่มอีก 1 ชิ้น ลดเพิ่ม 5%`;
+        lucide.createIcons();
       } else {
         floatBar.classList.add('hidden');
       }
@@ -654,7 +655,10 @@
       }
     }
 
-    function clearCart() {
+    function clearCart(askConfirm = false) {
+      if (cart.length === 0) return;
+      if (askConfirm && !confirm('ต้องการยกเลิกและลบสินค้าทั้งหมดในตะกร้าใช่ไหมครับ?')) return;
+
       cart = [];
       appliedCode = "";
       appliedCodeDiscount = 0;
@@ -832,7 +836,6 @@
       }
       allItems = data || [];
       applyCurrentFilter();
-      startLiveOrderToast();
     }
 
     function applyCurrentFilter() {
@@ -1018,16 +1021,10 @@
         };
 
         // รีเซ็ตตะกร้า โค้ดส่วนลด และรูปสลิป
-        cart = [];
-        appliedCode = "";
-        appliedCodeDiscount = 0;
-        document.getElementById('promo-code-input').value = '';
-        document.getElementById('promo-code-status').classList.add('hidden');
+        clearCart(false);
         slipInput.value = '';
         clearSlipPreview();
-        updateCartBadges();
 
-        closeModal();
         loadItems();
         openThankYouModal(receiptData);
       } catch (err) {
@@ -1036,36 +1033,6 @@
         btn.disabled = false;
         btn.textContent = 'ยืนยันการสั่งซื้อ';
       }
-    }
-
-    // ===== 4. แจ้งเตือนออเดอร์ล่าสุดเด้งมุมจอ (Social Proof) =====
-    let toastStarted = false;
-    function startLiveOrderToast() {
-      if (toastStarted || !allItems.length) return;
-      toastStarted = true;
-
-      const sampleUsers = ['@som***', '@bank***', '@fai***', '@nine***', '@max***', '@plu***', '@top***', '@ken***'];
-      const sampleTimes = ['เมื่อสักครู่', '1 นาทีที่แล้ว', '2 นาทีที่แล้ว', '3 นาทีที่แล้ว'];
-      const toastEl = document.getElementById('live-order-toast');
-
-      function showRandomToast() {
-        if (!checkShopOpenStatus() || !allItems.length) return;
-        const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-        const randomUser = sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
-        const randomTime = sampleTimes[Math.floor(Math.random() * sampleTimes.length)];
-        const randomQty = Math.random() > 0.6 ? 2 : 1;
-
-        document.getElementById('toast-buyer-text').textContent = `คุณ ${randomUser} · ${randomTime}`;
-        document.getElementById('toast-item-text').textContent = `สั่งซื้อ ${randomItem.name} (${randomQty} ชิ้น)`;
-        toastEl.classList.remove('hidden');
-
-        setTimeout(() => {
-          toastEl.classList.add('hidden');
-        }, 4500);
-      }
-
-      setTimeout(showRandomToast, 4000);
-      setInterval(showRandomToast, 16000);
     }
 
     updateShopScheduleUI();
