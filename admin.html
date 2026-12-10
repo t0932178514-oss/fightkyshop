@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel · FIGHTKYSHOP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Kanit', sans-serif; background-color: #09090b; color: #f4f4f5; }</style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+  <!-- ================= ตั้งค่าระบบแอดมิน FIGHTKYSHOP ================= -->
+  <script>
+    const ADMIN_CONFIG = {
+      SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
+      ADMIN_PASSWORD: "0808020815FOFIGH0001"
+    };
+  </script>
+  <!-- ================================================================ -->
+
+  <!-- Login Box -->
+  <div id="login-screen" class="max-w-sm mx-auto mt-20 bg-zinc-900 border border-zinc-800 p-6 rounded-2xl text-center">
+    <h1 class="text-xl font-bold text-white mb-2">FIGHTKYSHOP Admin</h1>
+    <p class="text-xs text-zinc-400 mb-4">กรอกรหัสผ่านเพื่อเข้าจัดการร้านค้า</p>
+    <input id="admin-pass" type="password" placeholder="รหัสผ่านแอดมิน" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm mb-3 text-white">
+    <button onclick="loginAdmin()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-2.5 rounded-xl text-sm">เข้าสู่ระบบ</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden max-w-5xl mx-auto space-y-8">
+    <div class="flex justify-between items-center border-b border-zinc-800 pb-4">
+      <h1 class="text-2xl font-bold text-emerald-400">ระบบจัดการร้าน FIGHTKYSHOP</h1>
+      <button onclick="loadAllData()" class="bg-zinc-800 hover:bg-zinc-700 px-4 py-2 rounded-xl text-xs">รีเฟรชข้อมูล</button>
+    </div>
+
+    <!-- Section 1: Orders Queue -->
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+      <h2 class="text-lg font-bold text-white mb-4">📦 คิวคำสั่งซื้อล่าสุด</h2>
+      <div id="orders-list" class="space-y-3">กำลังโหลด...</div>
+    </div>
+
+    <!-- Section 2: Manage Stock -->
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+      <h2 class="text-lg font-bold text-white mb-4">🎁 จัดการคลังสินค้า & สต็อก</h2>
+      
+      <!-- Add Item Form -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-2 mb-6 bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+        <input id="new-name" placeholder="ชื่อไอเทม" class="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs">
+        <select id="new-cat" class="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs">
+          <option value="character">ตัวละครลับ</option>
+          <option value="weapon">อาวุธลับ</option>
+          <option value="pet">สัตว์เลี้ยงลับ</option>
+        </select>
+        <input id="new-price" type="number" placeholder="ราคา (บาท)" class="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs">
+        <input id="new-stock" type="number" placeholder="จำนวนสต็อก" class="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs">
+        <input id="new-img" placeholder="ลิงก์รูป (ถ้ามี)" class="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs">
+        <button onclick="addItem()" class="bg-emerald-500 text-zinc-950 font-bold rounded-lg py-2 text-xs">+ เพิ่มสินค้า</button>
+      </div>
+
+      <div id="admin-items-list" class="space-y-2">กำลังโหลด...</div>
+    </div>
+  </div>
+
+  <script>
+    const supabaseClient = supabase.createClient(ADMIN_CONFIG.SUPABASE_URL, ADMIN_CONFIG.SUPABASE_ANON_KEY);
+
+    function loginAdmin() {
+      const pass = document.getElementById('admin-pass').value;
+      if (pass === ADMIN_CONFIG.ADMIN_PASSWORD) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        loadAllData();
+      } else {
+        alert('รหัสผ่านไม่ถูกต้อง!');
+      }
+    }
+
+    async function loadAllData() {
+      const { data: orders } = await supabaseClient.from('orders').select('*').order('id', { ascending: false }).limit(20);
+      document.getElementById('orders-list').innerHTML = (orders || []).map(o => `
+        <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs bg-zinc-800 px-2 py-0.5 rounded">${o.order_code}</span>
+              <span class="font-bold text-emerald-400 text-base">${o.roblox_username}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${o.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
+                ${o.status === 'completed' ? 'ส่งของแล้ว' : 'รอจัดส่ง'}
+              </span>
+            </div>
+            <p class="text-sm text-zinc-300 mt-1">สั่งซื้อ: <b>${o.item_name}</b> จำนวน ${o.quantity} ชิ้น (ยอด ${o.total_price} ฿)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${o.slip_url ? `<a href="${o.slip_url}" target="_blank" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-2 rounded-lg text-xs">ดูสลิป</a>` : ''}
+            ${o.status !== 'completed' ? `<button onclick="markDone(${o.id})" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-3 py-2 rounded-lg text-xs">✓ ส่งของสำเร็จ</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const { data: items } = await supabaseClient.from('items').select('*').order('id', { ascending: true });
+      document.getElementById('admin-items-list').innerHTML = (items || []).map(i => `
+        <div class="bg-zinc-950 border border-zinc-800 p-3 rounded-xl flex items-center justify-between gap-2 text-sm">
+          <div>
+            <span class="font-bold text-white">${i.name}</span>
+            <span class="text-xs text-zinc-400 ml-2">(${i.price} ฿)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-zinc-400">สต็อก:</span>
+            <input type="number" value="${i.stock}" onchange="updateStock(${i.id}, this.value)" class="w-16 bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-center text-white">
+            <button onclick="deleteItem(${i.id})" class="bg-red-500/20 text-red-400 px-2.5 py-1 rounded text-xs">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function markDone(id) {
+      await supabaseClient.from('orders').update({ status: 'completed' }).eq('id', id);
+      loadAllData();
+    }
+
+    async function addItem() {
+      const name = document.getElementById('new-name').value.trim();
+      const category = document.getElementById('new-cat').value;
+      const price = Number(document.getElementById('new-price').value);
+      const stock = Number(document.getElementById('new-stock').value);
+      const image_url = document.getElementById('new-img').value.trim();
+      if (!name || !price) return alert('กรุณากรอกชื่อและราคาสินค้า');
+      await supabaseClient.from('items').insert([{ name, category, price, stock, image_url }]);
+      document.getElementById('new-name').value = '';
+      loadAllData();
+    }
+
+    async function updateStock(id, newStock) {
+      await supabaseClient.from('items').update({ stock: Number(newStock) }).eq('id', id);
+      alert('อัปเดตสต็อกเรียบร้อย');
+    }
+
+    async function deleteItem(id) {
+      if (confirm('ยืนยันการลบสินค้านี้?')) {
+        await supabaseClient.from('items').delete().eq('id', id);
+        loadAllData();
+      }
+    }
+  </script>
+</body>
+</html>
