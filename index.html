@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FIGHTKYSHOP · ส่งไอเทม Roblox อัตโนมัติ</title>
+  <title>FIGHTKYSHOP · ร้านขายไอเทมและตัวละคร Roblox</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -12,7 +12,7 @@
     body {
       font-family: 'Kanit', sans-serif;
       background-color: #070709;
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
         radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.10) 0%, transparent 45%),
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -28,58 +28,8 @@
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    body.modal-open {
-      overflow: hidden !important;
-      position: fixed;
-      width: 100%;
-    }
-    .led-board {
-      background-color: #090505;
-      background-image: radial-gradient(rgba(239, 68, 68, 0.22) 1px, transparent 0);
-      background-size: 4px 4px;
-      border-bottom: 1px solid rgba(239, 68, 68, 0.45);
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.95), 0 4px 15px rgba(239, 68, 68, 0.15);
-      overflow: hidden;
-      position: relative;
-    }
-    .led-track {
-      display: flex;
-      width: max-content;
-      animation: ledScroll 24s linear infinite;
-    }
-    .led-board:hover .led-track {
-      animation-play-state: paused;
-    }
-    .led-text {
-      color: #f87171;
-      text-shadow: 0 0 6px rgba(239, 68, 68, 0.9), 0 0 16px rgba(220, 38, 38, 0.65);
-      letter-spacing: 0.04em;
-    }
-    @keyframes ledScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
     .neon-brand {
       text-shadow: 0 0 8px rgba(52, 211, 153, 0.65), 0 0 18px rgba(16, 185, 129, 0.35);
-    }
-    .neon-sign-box {
-      border: 1.5px solid #ef4444;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65), inset 0 0 12px rgba(239, 68, 68, 0.35);
-      animation: neonFlicker 4s infinite alternate;
-    }
-    .neon-sign-text {
-      color: #fecaca;
-      text-shadow: 0 0 6px #ef4444, 0 0 14px #ef4444, 0 0 26px #dc2626;
-    }
-    @keyframes neonFlicker {
-      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-        opacity: 1;
-        box-shadow: 0 0 14px rgba(239, 68, 68, 0.7), inset 0 0 12px rgba(239, 68, 68, 0.4);
-      }
-      20%, 24%, 55% {
-        opacity: 0.72;
-        box-shadow: 0 0 4px rgba(239, 68, 68, 0.25);
-      }
     }
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.92) translateY(10px); }
@@ -97,42 +47,96 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24"> 
+<body class="min-h-screen flex flex-col pb-12">
 
-  <!-- ==================== ตั้งค่าระบบร้านค้า FIGHTKYSHOP ==================== -->
+  <!-- ==================== ตั้งค่าระบบร้าน FIGHTKYSHOP ==================== -->
   <script>
     const SHOP_CONFIG = {
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
-      PROMPTPAY_ID: "0932178514",
-      TRUEMONEY_PHONE: "0932178514",
-      TRUEMONEY_NAME: "FIGHTKYSHOP",
-      DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580637923387121750/4AueHCdf3o4ziRpr1h7L610n1x6VSh2I0WIyKR6z_LjnNmN_rmf2RrvcuwYKQFCpXdIo",
-      CONTACT_URL: "https://discord.gg/68kyegNf9",
-      CREDIT_URL: "https://www.facebook.com/share/p/1Gd7Crkg8N/?mibextid=wwXIfr",
-      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (คละสินค้าในตะกร้าได้) · โอนปุ๊บพร้อมเทรดทันที 🔥"
+      PROMPTPAY_PHONE: "0932178514",
+      DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580728373242765423/FNRURtEqzye3rzZX7Tm98TqwaF-OkKQ2qJWhXMDIueYccyn5VR-Dj7cGBp0bUmd6vlEl"
     };
   </script>
-  <!-- ======================================================================= -->
+  <!-- ================================================================== -->
 
-  <!-- Toast แจ้งเตือนสวยๆ ด้านบนจอ -->
-  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
 
-  <!-- Custom Confirm Modal (หน้าต่างยืนยันสวยๆ แทน confirm เดิม) -->
-  <div id="custom-confirm-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="glass-card animate-pop-in rounded-3xl max-w-xs sm:max-w-sm w-full p-5 text-center border border-red-500/40 shadow-[0_0_40px_rgba(239,68,68,0.22)]">
-      <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="trash-2" class="w-6 h-6"></i>
+  <!-- Modal สมัครสมาชิก / เข้าสู่ระบบลูกค้า -->
+  <div id="auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card animate-pop-in rounded-3xl max-w-sm w-full p-6 border border-emerald-500/35 shadow-[0_0_45px_rgba(16,185,129,0.2)] relative">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center mx-auto mb-2.5">
+          <i data-lucide="user-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">ระบบสมาชิก FIGHTKY<span class="text-emerald-400">SHOP</span></h3>
+        <p class="text-xs text-zinc-400 mt-0.5">ล็อกอินเพื่อจำชื่อ @Roblox และเช็กสถานะออเดอร์</p>
       </div>
-      <h3 id="confirm-modal-title" class="text-base font-bold text-white">ยืนยันการยกเลิกตะกร้า?</h3>
-      <p id="confirm-modal-desc" class="text-xs text-zinc-300 mt-1.5 leading-relaxed">ต้องการยกเลิกและลบสินค้าทั้งหมดในตะกร้าใช่ไหมครับ?</p>
-      
-      <div class="grid grid-cols-2 gap-2.5 mt-5">
-        <button type="button" onclick="closeConfirmModal(false)" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-semibold text-xs sm:text-sm transition">
-          เก็บไว้ก่อน
+
+      <!-- แท็บสลับ เข้าสู่ระบบ / สมัครสมาชิก -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-900 border border-zinc-800 mb-4">
+        <button type="button" id="tab-btn-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-zinc-950 transition">
+          เข้าสู่ระบบ
         </button>
-        <button type="button" onclick="closeConfirmModal(true)" class="py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-400 hover:to-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-500/25 transition">
-          ยืนยันลบทั้งหมด
+        <button type="button" id="tab-btn-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
+          สมัครสมาชิกใหม่
+        </button>
+      </div>
+
+      <form onsubmit="submitCustomerAuth(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">ชื่อในเกม Roblox (@Username)</label>
+          <input id="auth-roblox-input" type="text" required placeholder="กรอกชื่อตัวละคร Roblox ของคุณ" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+          <input id="auth-password-input" type="password" minlength="6" required placeholder="ตั้งรหัสผ่านสำหรับเข้าเว็บ" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition mt-1">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal ประวัติการสั่งซื้อของฉัน (My Orders) -->
+  <div id="my-orders-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-zinc-700 shadow-2xl">
+      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="package-search" class="w-5 h-5 text-emerald-400"></i>
+            <span>ประวัติการสั่งซื้อของฉัน</span>
+          </h3>
+          <p id="my-orders-subtitle" class="text-xs text-emerald-400 mt-0.5">@username</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="loadMyOrders()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-400 transition" title="รีเฟรชสถานะ">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="closeMyOrdersModal()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="my-orders-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+        <div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดรายการสั่งซื้อ...</div>
+      </div>
+
+      <div class="p-4 border-t border-zinc-800 flex items-center justify-between bg-zinc-950/50 rounded-b-3xl">
+        <button type="button" onclick="logoutCustomer()" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>ออกจากระบบ</span>
+        </button>
+        <button type="button" onclick="closeMyOrdersModal()" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition">
+          ปิดหน้าต่าง
         </button>
       </div>
     </div>
@@ -140,331 +144,152 @@
 
   <!-- Navbar -->
   <nav class="sticky top-0 z-40 glass-card border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-11 h-11 rounded-xl object-cover border border-red-500/50 shadow-[0_0_12px_rgba(239,68,68,0.3)]" />
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-10 h-10 rounded-xl object-cover border border-emerald-500/40" />
         <div>
-          <span class="font-bold text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400 neon-brand">SHOP</span></span>
-          <span class="block text-[10px] text-zinc-400 -mt-1">ส่งไอเทม Roblox · เทรดไวใน 1 นาที</span>
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white">FIGHTKY<span class="text-emerald-400 neon-brand">SHOP</span></span>
+          <span class="block text-[10px] text-zinc-400 -mt-1">ร้านขายไอเทม &amp; ตัวละคร Roblox</span>
         </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="openCheckout()" class="relative px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition border border-emerald-500/40">
-          <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>ตะกร้า</span>
-          <span id="nav-cart-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-[10px] leading-none">0</span>
-        </button>
-        <a id="nav-credit" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-xs font-medium text-blue-300 flex items-center gap-1.5 transition border border-blue-500/40">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400"></i>
-          <span class="hidden sm:inline">เครดิตร้าน</span>
-        </a>
-        <a id="nav-contact" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition border border-zinc-700/60">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span class="hidden sm:inline">ติดต่อแอดมิน</span>
-        </a>
-      </div>
-    </div>
+      </a>
 
-    <!-- ป้ายไฟ LED วิ่งประกาศสีแดง -->
-    <div class="led-board py-1.5">
-      <div class="led-track text-xs font-medium">
-        <span id="led-msg-1" class="led-text px-6"></span>
-        <span id="led-msg-2" class="led-text px-6"></span>
+      <div class="flex items-center gap-2">
+        <!-- ปุ่มสมาชิก (สลับอัตโนมัติระหว่าง "เข้าสู่ระบบ" กับ "@ชื่อลูกค้า") -->
+        <div id="nav-auth-area">
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </div>
+
+        <!-- ปุ่มตะกร้าสินค้า -->
+        <button type="button" onclick="openCartModal()" class="relative px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">ตะกร้า</span>
+          <span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-zinc-950 text-emerald-400 text-[11px] font-extrabold">0</span>
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-    <!-- แถบแจ้งโปรโมชันซื้อทุก 2 ชิ้น ลด 5% -->
-    <div class="mb-5 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-amber-500/20 border border-amber-400/50 shadow-[0_0_25px_rgba(251,191,36,0.15)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- แบนเนอร์สถานะร้าน (เปิด/ปิด) -->
+    <div id="store-status-banner" class="glass-card rounded-2xl p-4 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="px-3 py-1 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs tracking-wide shrink-0 animate-pulse">PROMO ลด 5%</span>
-        <p class="text-sm sm:text-base font-bold text-white">
-          ซื้อทุกๆ <span class="text-amber-300 underline decoration-amber-400">2 ชิ้น</span> ลดเพิ่มทันที <span class="text-emerald-400">5%</span> (คละสินค้าในตะกร้าได้!)
-        </p>
+        <span id="store-status-dot" class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <div>
+          <h1 id="store-status-title" class="text-sm sm:text-base font-bold text-white">ร้านเปิดให้บริการ (SHOP OPEN) · ส่งไวใน 5–15 นาที</h1>
+          <p id="store-status-desc" class="text-xs text-zinc-400">โปรโมชันพิเศษ: ซื้อครบทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% อัตโนมัติ!</p>
+        </div>
       </div>
-      <span class="text-xs text-amber-200/90 font-medium">2 ชิ้น ลด 5% · 4 ชิ้น ลด 10% · 6 ชิ้น ลด 15% (ลดอัตโนมัติในตะกร้า)</span>
+      <a href="https://www.facebook.com" target="_blank" class="px-3.5 py-2 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 text-blue-300 text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 transition">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>เช็กเครดิตร้าน</span>
+      </a>
     </div>
 
-    <!-- Hero & 4 Rules -->
-    <div class="glass-card rounded-2xl p-6 mb-5 relative overflow-hidden">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-        <div>
-          <span id="hero-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
-            <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="hero-status-text">ร้านเปิดให้บริการ · พร้อมส่งไอเทมทันที</span>
-          </span>
-          <h1 class="text-2xl md:text-3xl font-bold text-white">
-            ร้านค้าไอเทม &amp; ตัวลับ <span class="text-emerald-400 neon-brand">Roblox</span>
-          </h1>
-          <p class="text-sm text-zinc-400 mt-1">ไม่ต้องสุ่ม ไม่ขอรหัสผ่าน โอนปุ๊บทีมงาน/บอทเข้าเทรดให้ในเกมทันที</p>
-          
-          <div class="mt-3 flex flex-wrap items-center gap-2">
-            <a id="hero-credit-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-600/20 transition">
-              <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
-              <span>เช็กเครดิตร้านบน Facebook (รีวิวลูกค้าจริง)</span>
-              <i data-lucide="external-link" class="w-3 h-3 opacity-80"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- ป้ายไฟนีออนสีแดง แสดงสถานะเปิด-ปิดร้านตามปุ่มกดแอดมิน -->
-        <div class="self-start md:self-center shrink-0">
-          <div class="neon-sign-box px-4 py-2 rounded-xl bg-zinc-950/90 text-center">
-            <span id="neon-status-title" class="neon-sign-text font-bold text-sm sm:text-base tracking-widest block">SHOP OPEN</span>
-            <span id="neon-status-sub" class="text-[10px] text-red-300/80 tracking-wider uppercase block -mt-0.5">พร้อมให้บริการ</span>
-          </div>
-        </div>
+    <!-- ช่องค้นหาและหมวดหมู่ -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="search-input" type="text" oninput="renderShopItems()" placeholder="ค้นหาชื่อไอเทม หรือตัวละคร..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
       </div>
-
-      <!-- กฎ 4 ข้อ -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 flex items-center gap-3.5">
-          <span class="font-bold text-emerald-400 bg-emerald-500/10 w-11 h-11 rounded-xl flex items-center justify-center text-base shrink-0">@</span>
-          <div><p class="font-bold text-zinc-100 text-sm sm:text-base">ใช้ชื่อที่มี @ เท่านั้น</p><p class="text-xs sm:text-sm text-zinc-300 mt-0.5">ไม่ใช่ชื่อเล่นบรรทัดบน</p></div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 flex items-center gap-3.5">
-          <span class="font-bold text-amber-400 bg-amber-500/10 w-11 h-11 rounded-xl flex items-center justify-center text-sm shrink-0">&lt;24</span>
-          <div><p class="font-bold text-zinc-100 text-sm sm:text-base">ห้องสาธารณะไม่เต็ม</p><p class="text-xs sm:text-sm text-zinc-300 mt-0.5">งดใช้ห้อง VIP</p></div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 flex items-center gap-3.5">
-          <span class="font-bold text-sky-400 bg-sky-500/10 w-11 h-11 rounded-xl flex items-center justify-center text-sm shrink-0">LV</span>
-          <div><p class="font-bold text-zinc-100 text-sm sm:text-base">เลเวลถึงเกณฑ์เทรด</p><p class="text-xs sm:text-sm text-zinc-300 mt-0.5">ตัวละครต้องพร้อมรับของ</p></div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 flex items-center gap-3.5">
-          <span class="font-bold text-purple-400 bg-purple-500/10 w-11 h-11 rounded-xl flex items-center justify-center text-base shrink-0">✓</span>
-          <div><p class="font-bold text-zinc-100 text-sm sm:text-base">เปิด Join Everyone</p><p class="text-xs sm:text-sm text-zinc-300 mt-0.5">Settings &gt; Privacy</p></div>
-        </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" onclick="setCategoryFilter('all', this)" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950 shrink-0 transition">ทั้งหมด</button>
+        <button type="button" onclick="setCategoryFilter('character', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0 transition">ตัวละคร</button>
+        <button type="button" onclick="setCategoryFilter('weapon', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0 transition">อาวุธ</button>
+        <button type="button" onclick="setCategoryFilter('item', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0 transition">ไอเทมทั่วไป</button>
+        <button type="button" onclick="setCategoryFilter('gamepass', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0 transition">เกมพาซ</button>
       </div>
     </div>
 
-    <!-- กล่องส่งคำขอไอเทมเพิ่มเติมเข้าหลังบ้านแอดมิน -->
-    <div class="glass-card rounded-2xl p-4 mb-5 border border-emerald-500/25 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-      <div class="flex items-center gap-3 shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h2 class="text-sm font-bold text-white">อยากได้ของอะไรเพิ่ม? ส่งเข้าหลังบ้านแอดมินได้เลย</h2>
-          <p class="text-[11px] text-zinc-400">พิมพ์ชื่อไอเทม/ตัวละครที่อยากให้เอามาลงขาย หรือกดทักแชทแอดมินโดยตรง</p>
-        </div>
-      </div>
+    <!-- รายการสินค้า -->
+    <div id="items-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+      <div class="col-span-full glass-card rounded-2xl p-10 text-center text-zinc-400 text-sm">กำลังโหลดรายการสินค้า...</div>
+    </div>
 
-      <form onsubmit="submitCustomRequest(event)" class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:max-w-2xl">
-        <input id="custom-contact-input" type="text" placeholder="ชื่อ Roblox หรือ Discord ของคุณ (ไม่บังคับ)" class="sm:w-44 px-3 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <input id="custom-request-input" type="text" required placeholder="พิมพ์ของที่อยากได้เพิ่ม เช่น เกียร์, ตัวลับ, อื่นๆ..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="send-req-btn" type="submit" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
-            <i data-lucide="send" class="w-3.5 h-3.5"></i>
-            <span>ส่งให้แอดมิน</span>
-          </button>
-          <a id="box-contact-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>ทักแชท</span>
-          </a>
-        </div>
+    <!-- กล่องขอไอเทมเพิ่มเติม -->
+    <div class="glass-card rounded-2xl p-5 border border-sky-500/25">
+      <h2 class="text-sm sm:text-base font-bold text-sky-400 flex items-center gap-2 mb-2">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>หาของชิ้นไหนไม่เจอ? พิมพ์บอกแอดมินให้หามาลงได้!</span>
+      </h2>
+      <form onsubmit="submitItemRequest(event)" class="flex flex-col sm:flex-row gap-2.5">
+        <input id="req-item-name" type="text" required placeholder="ชื่อไอเทม / ตัวละครที่อยากได้..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+        <input id="req-customer-name" type="text" placeholder="ชื่อติดต่อกลับ (เช่น @Roblox หรือ FB)" class="sm:w-60 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-bold text-xs sm:text-sm transition shrink-0">
+          ส่งคำขอ
+        </button>
       </form>
     </div>
 
-    <!-- Category Tabs -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5" id="category-tabs">
-      <button onclick="filterCategory('all', event)" class="cat-btn active px-4 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-zinc-950 transition shrink-0">ทั้งหมด</button>
-      <button onclick="filterCategory('character', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ตัวลับ / ตัวละคร (Character)</button>
-      <button onclick="filterCategory('item', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">ไอเทมทั่วไป / ของปกติ (Item)</button>
-      <button onclick="filterCategory('weapon', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">อาวุธ (Weapon)</button>
-      <button onclick="filterCategory('pet', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">สัตว์เลี้ยง (Pet)</button>
-      <button onclick="filterCategory('gamepass', event)" class="cat-btn px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition shrink-0">เกมพาซ / บริการ (Gamepass)</button>
-    </div>
-
-    <!-- Items Grid -->
-    <div id="items-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-      <div class="col-span-full text-center py-12 text-zinc-400 text-sm">กำลังโหลดรายการสินค้า...</div>
-    </div>
   </main>
 
-  <!-- แถบตะกร้าลอยด้านล่างจอ -->
-  <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-md">
-    <div class="flex items-stretch gap-2">
-      <button type="button" onclick="clearCart(true)" title="ยกเลิกตะกร้า" class="px-3.5 py-3 rounded-2xl bg-zinc-900/95 hover:bg-red-500/20 border border-red-500/50 text-red-400 font-bold text-xs shadow-xl flex flex-col items-center justify-center gap-0.5 shrink-0 transition active:scale-95">
-        <i data-lucide="trash-2" class="w-4 h-4"></i>
-        <span>ยกเลิก</span>
-      </button>
-
-      <button type="button" onclick="openCheckout()" class="flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-bold shadow-[0_10px_30px_rgba(16,185,129,0.45)] flex items-center justify-between transition active:scale-[0.98]">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-8 h-8 rounded-xl bg-zinc-950/15 flex items-center justify-center shrink-0">
-            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-          </span>
-          <div class="text-left min-w-0">
-            <p class="text-xs font-extrabold leading-tight truncate">ดูตะกร้า (<span id="float-cart-count">0</span> ชิ้น)</p>
-            <p id="float-cart-promo" class="text-[10px] font-semibold opacity-85 truncate">กดเพื่อชำระเงิน</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <span class="text-base font-extrabold">฿<span id="float-cart-total">0</span></span>
-          <i data-lucide="chevron-right" class="w-4 h-4"></i>
-        </div>
-      </button>
-    </div>
-  </div>
-
-  <!-- Checkout Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm sm:p-4">
-    <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl border-t sm:border border-zinc-700/80 flex flex-col max-h-[88dvh] sm:max-h-[90vh] overflow-hidden shadow-2xl">
-      
-      <div class="px-4 py-3.5 border-b border-zinc-800 bg-zinc-950/90 flex items-center justify-between gap-2 shrink-0">
-        <div class="min-w-0">
-          <span class="text-[11px] text-zinc-400 block">ตะกร้าสินค้า &amp; ชำระเงิน</span>
-          <h2 id="modal-item-name" class="text-sm sm:text-base font-bold text-emerald-400 truncate">รายการสั่งซื้อในตะกร้า</h2>
-        </div>
-        <button type="button" onclick="closeModal()" aria-label="ปิดหน้าต่าง" class="w-10 h-10 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/50 text-zinc-200 hover:text-red-400 flex items-center justify-center shrink-0 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- Modal ตะกร้าสินค้า & ชำระเงิน -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col border border-emerald-500/35 shadow-2xl">
+      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
+          <span>สรุปรายการสั่งซื้อ</span>
+        </h3>
+        <button type="button" onclick="closeCartModal()" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="p-4 space-y-3.5 overflow-y-auto overscroll-contain flex-1">
-        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">รายการในตะกร้า (<span id="modal-total-qty">0</span> ชิ้น)</span>
-            <button type="button" onclick="clearCart(true)" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-semibold text-[11px] flex items-center gap-1 transition">
-              <i data-lucide="trash-2" class="w-3 h-3"></i>
-              <span>ยกเลิกตะกร้า</span>
-            </button>
-          </div>
-          
-          <div id="cart-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div id="cart-items-list" class="space-y-2.5"></div>
 
-          <div id="promo-badge" class="pt-2 border-t border-zinc-800/80 text-xs flex items-center justify-between gap-2">
-            <span class="text-amber-200">🔥 ซื้อทุกๆ 2 ชิ้น ลดเพิ่ม 5%</span>
-            <span id="promo-discount-text" class="font-bold text-emerald-400 shrink-0">เพิ่มอีก 1 ชิ้น ลด 5%</span>
-          </div>
-        </div>
-
-        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3">
-          <label class="block text-xs font-medium text-zinc-300 mb-1.5">โค้ดส่วนลดพิเศษ (ถ้ามี)</label>
-          <div class="flex items-center gap-2">
-            <input id="promo-code-input" type="text" placeholder="กรอกโค้ดส่วนลดที่นี่" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs sm:text-sm uppercase text-white focus:outline-none focus:border-amber-400" />
-            <button type="button" onclick="applyPromoCode()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition shrink-0">
-              ใช้โค้ด
-            </button>
-          </div>
-          <p id="promo-code-status" class="text-[11px] mt-1.5 hidden"></p>
-        </div>
-
+        <!-- ช่องกรอกชื่อ Roblox -->
         <div>
-          <label class="block text-xs font-medium text-zinc-300 mb-1">1. ชื่อในเกม Roblox (ใส่ @ ด้านหน้า เช่น @user123)</label>
-          <input id="roblox-username" type="text" placeholder="@username" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">ชื่อตัวละคร Roblox ที่จะรับของ (@Username) *</label>
+          <input id="checkout-roblox-user" type="text" required placeholder="กรอกชื่อในเกม Roblox ให้ถูกต้อง" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
         </div>
 
+        <!-- โค้ดส่วนลด -->
         <div>
-          <label class="block text-xs font-medium text-zinc-300 mb-1.5">2. เลือกช่องทางการโอนเงิน</label>
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
-            <button type="button" id="tab-promptpay" onclick="switchPaymentMethod('PROMPTPAY')" class="py-2 px-3 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition flex items-center justify-center gap-1.5">
-              <i data-lucide="qr-code" class="w-4 h-4"></i>
-              <span>QR พร้อมเพย์</span>
-            </button>
-            <button type="button" id="tab-truemoney" onclick="switchPaymentMethod('TRUEMONEY')" class="py-2 px-3 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5">
-              <i data-lucide="wallet" class="w-4 h-4"></i>
-              <span>TrueMoney Wallet</span>
-            </button>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">โค้ดส่วนลด (ถ้ามี)</label>
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="กรอกโค้ดส่วนลด" class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs uppercase text-white focus:outline-none focus:border-amber-400" />
+            <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition">ใช้โค้ด</button>
+          </div>
+          <p id="promo-status-text" class="text-[11px] text-emerald-400 mt-1 hidden"></p>
+        </div>
+
+        <!-- สรุปราคา -->
+        <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 space-y-1.5 text-xs">
+          <div class="flex justify-between text-zinc-400">
+            <span>ยอดรวมสินค้า</span>
+            <span>฿<span id="summary-subtotal">0</span></span>
+          </div>
+          <div id="summary-bulk-row" class="hidden justify-between text-emerald-400">
+            <span>ส่วนลดซื้อเหมา (ลด 5% ทุกๆ 2 ชิ้น)</span>
+            <span>-฿<span id="summary-bulk-discount">0</span></span>
+          </div>
+          <div id="summary-promo-row" class="hidden justify-between text-amber-300">
+            <span>ส่วนลดจากโค้ด</span>
+            <span>-฿<span id="summary-promo-discount">0</span></span>
+          </div>
+          <div class="pt-2 border-t border-zinc-800 flex justify-between text-sm font-extrabold text-white">
+            <span>ยอดโอนสุทธิ</span>
+            <span class="text-emerald-400 text-base">฿<span id="summary-total">0</span></span>
           </div>
         </div>
 
-        <div id="box-promptpay" class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 text-center">
-          <div class="flex flex-col items-center">
-            <img id="promptpay-qr" src="" alt="PromptPay QR" class="w-36 h-36 rounded-xl bg-white p-1.5 mb-2" />
-            <p class="text-[11px] text-zinc-400">พร้อมเพย์: <span id="promptpay-text" class="font-semibold text-zinc-200"></span></p>
-            <p class="text-base font-bold text-emerald-400 mt-0.5">ยอดโอนสุทธิ: <span id="modal-price"></span> บาท</p>
-          </div>
-        </div>
-
-        <div id="box-truemoney" class="hidden bg-gradient-to-br from-orange-500/15 to-amber-500/10 border border-orange-500/30 rounded-2xl p-3.5 text-center">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 text-[11px] font-semibold mb-1.5">
-            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-            โอนเข้าบัญชี TrueMoney Wallet
-          </div>
-          <div class="flex items-center justify-center gap-2 mt-1">
-            <span id="truemoney-text" class="text-lg font-bold tracking-wider text-white"></span>
-            <button type="button" onclick="copyWalletPhone()" class="px-2.5 py-1 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 text-xs font-bold transition flex items-center gap-1">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span id="copy-wallet-text">คัดลอก</span>
-            </button>
-          </div>
-          <p class="text-[11px] text-zinc-400 mt-1.5">ชื่อบัญชี: <span id="truemoney-name" class="text-zinc-200 font-medium"></span></p>
-          <p class="text-base font-bold text-orange-400 mt-0.5">ยอดโอนสุทธิ: <span id="modal-price-tm"></span> บาท</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-zinc-300 mb-1">3. แนบสลิปการโอนเงิน</label>
-          <input id="slip-file" type="file" accept="image/*" onchange="previewSlipImage(event)" class="w-full p-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-zinc-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/20 file:text-emerald-400 hover:file:bg-emerald-500/30" />
-          <div id="slip-preview-box" class="hidden mt-2.5 p-2 rounded-xl bg-zinc-900/90 border border-emerald-500/30 text-center">
-            <p class="text-[11px] text-emerald-400 font-medium mb-1.5">ตัวอย่างรูปสลิปที่แนบ (ตรวจสอบยอดเงินให้ถูกต้อง)</p>
-            <img id="slip-preview-img" src="" alt="ตัวอย่างสลิป" class="max-h-40 mx-auto rounded-lg border border-zinc-700 object-contain" />
-          </div>
+        <!-- QR Code พร้อมเพย์ -->
+        <div id="promptpay-box" class="p-4 rounded-2xl bg-white text-zinc-900 text-center space-y-2">
+          <p class="text-xs font-extrabold text-blue-900">สแกน QR Code พร้อมเพย์เพื่อชำระเงิน</p>
+          <img id="promptpay-qr-img" src="" alt="PromptPay QR" class="w-44 h-44 mx-auto rounded-lg border border-zinc-200" />
+          <p class="text-[11px] text-zinc-600">โอนแล้วกดปุ่ม <strong>"แจ้งโอนเงิน &amp; ยืนยันสั่งซื้อ"</strong> ด้านล่าง</p>
         </div>
       </div>
 
-      <div class="p-3.5 border-t border-zinc-800 bg-zinc-950/95 shrink-0 flex items-center gap-2">
-        <button type="button" onclick="clearCart(true)" class="px-4 py-3.5 rounded-xl bg-zinc-800 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/40 text-red-400 font-bold text-xs sm:text-sm transition shrink-0">
-          ยกเลิกตะกร้า
-        </button>
-        <button type="button" id="submit-order-btn" onclick="submitOrder()" class="flex-1 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-zinc-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
-          ยืนยันการสั่งซื้อ
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Thank You & Receipt Popup Modal -->
-  <div id="thankyou-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overscroll-contain">
-    <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full p-5 text-center relative border border-emerald-400/40 shadow-[0_0_45px_rgba(16,185,129,0.28)] max-h-[90vh] overflow-y-auto">
-      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-zinc-950 flex items-center justify-center mx-auto mb-3 shadow-[0_0_25px_rgba(52,211,153,0.6)]">
-        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
-      </div>
-
-      <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-3">
-        สั่งซื้อสำเร็จ · แคปหน้าจอใบเสร็จนี้เก็บไว้ได้เลย
-      </span>
-
-      <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 text-left text-xs space-y-2 mb-3">
-        <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
-          <span class="text-zinc-400">เลขออเดอร์:</span>
-          <span id="receipt-order-id" class="font-bold text-amber-300 tracking-wider"></span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-zinc-400">ชื่อในเกมผู้รับ:</span>
-          <span id="receipt-username" class="font-bold text-white"></span>
-        </div>
-        <div class="border-t border-zinc-800/80 pt-2">
-          <span class="text-zinc-400 block mb-1">รายการที่สั่งซื้อ:</span>
-          <div id="receipt-items" class="text-zinc-200 font-medium space-y-0.5"></div>
-        </div>
-        <div class="flex justify-between items-center border-t border-zinc-800 pt-2 text-sm">
-          <span class="text-zinc-300 font-semibold">ยอดโอนสุทธิ:</span>
-          <span id="receipt-total" class="font-extrabold text-emerald-400"></span>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-br from-zinc-900/95 via-zinc-900/90 to-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 my-2 shadow-inner">
-        <p class="text-base font-bold bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300 bg-clip-text text-transparent">
-          ขอบคุณที่ใช้บริการนะครับบ
-        </p>
-        <p class="text-xs text-zinc-200 mt-1.5 leading-relaxed">
-          ‧รบกวนลูกค้าฝาก <span class="text-amber-300 font-bold text-sm">+1</span> ให้เครดิตด้วยนะครับบขอบคุณครับบ! ✨
-        </p>
-        <p class="text-sm font-semibold text-pink-300 mt-2 tracking-wide">
-          ꒰ ✿◡̈ 𝙏𝙝𝙖𝙣𝙠 𝙮𝙤𝙪 𝙣𝙖𝙆𝙪𝙗 ₊˚✳︎
-        </p>
-      </div>
-
-      <div class="mt-4 space-y-2">
-        <a id="thankyou-credit-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
-          <i data-lucide="thumbs-up" class="w-4 h-4"></i>
-          <span>ไปฝาก +1 เครดิตที่ Facebook เลย ✨</span>
-        </a>
-        <button type="button" onclick="closeThankYouModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium text-xs transition">
-          ปิดหน้าต่างนี้
+      <div class="p-4 border-t border-zinc-800">
+        <button id="confirm-order-btn" type="button" onclick="submitOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition">
+          แจ้งโอนเงิน &amp; ยืนยันสั่งซื้อ
         </button>
       </div>
     </div>
@@ -473,41 +298,22 @@
   <script>
     try { if (window.lucide) lucide.createIcons(); } catch (e) {}
 
-    document.getElementById('nav-contact').href = SHOP_CONFIG.CONTACT_URL;
-    document.getElementById('box-contact-link').href = SHOP_CONFIG.CONTACT_URL;
-    document.getElementById('nav-credit').href = SHOP_CONFIG.CREDIT_URL;
-    document.getElementById('hero-credit-btn').href = SHOP_CONFIG.CREDIT_URL;
-    document.getElementById('thankyou-credit-btn').href = SHOP_CONFIG.CREDIT_URL;
-    document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
-    document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
-
     let db = null;
     try {
       if (window.supabase) {
         db = window.supabase.createClient(SHOP_CONFIG.SUPABASE_URL, SHOP_CONFIG.SUPABASE_ANON_KEY);
       }
-    } catch (e) {
-      console.error('Supabase init error:', e);
-    }
+    } catch (e) {}
 
-    let allItems = [];
+    let shopItems = [];
     let cart = [];
-    let appliedCode = "";
-    let appliedCodeDiscount = 0;
-    let currentPaymentMethod = 'PROMPTPAY';
     let currentCategory = 'all';
-    let savedScrollY = 0;
-    let currentSlipPreviewUrl = null;
-    let isShopClosedByAdmin = false;
-    let confirmResolver = null;
+    let isShopClosed = false;
+    let appliedPromo = null;
 
-    const CATEGORY_LABELS = {
-      character: 'ตัวละคร',
-      item: 'ไอเทมทั่วไป',
-      weapon: 'อาวุธ',
-      pet: 'สัตว์เลี้ยง',
-      gamepass: 'เกมพาซ'
-    };
+    // สถานะสมาชิกหน้าร้าน
+    let currentCustomer = null; // { id, roblox_username }
+    let authMode = 'login'; // 'login' | 'register'
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -531,606 +337,488 @@
       }, 2800);
     }
 
-    function openConfirmModal(title, desc) {
-      document.getElementById('confirm-modal-title').textContent = title;
-      document.getElementById('confirm-modal-desc').textContent = desc;
-      const modal = document.getElementById('custom-confirm-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
-      return new Promise((resolve) => { confirmResolver = resolve; });
+    // ==================== ระบบสมาชิกหน้าร้าน (Login / Register / My Orders) ====================
+    function usernameToFakeEmail(username) {
+      const clean = username.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      return `${clean}@member.fightkyshop.local`;
     }
 
-    function closeConfirmModal(result) {
-      const modal = document.getElementById('custom-confirm-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      if (confirmResolver) {
-        confirmResolver(result);
-        confirmResolver = null;
-      }
-    }
-
-    async function syncShopManualStatus() {
+    async function initCustomerAuth() {
       if (!db) return;
       try {
-        const { data } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
-        if (data) {
-          isShopClosedByAdmin = Boolean(data.force_closed);
+        const { data: { session } } = await db.auth.getSession();
+        if (session && session.user && session.user.email.endsWith('@member.fightkyshop.local')) {
+          const { data: profile } = await db.from('customer_profiles').select('*').eq('id', session.user.id).maybeSingle();
+          const fallbackName = session.user.email.split('@')[0];
+          currentCustomer = {
+            id: session.user.id,
+            roblox_username: profile ? profile.roblox_username : fallbackName
+          };
+          renderCustomerNav();
         }
-        updateShopManualUI();
       } catch (e) {}
     }
 
-    function checkShopOpenStatus() {
-      return !isShopClosedByAdmin;
+    function renderCustomerNav() {
+      const navArea = document.getElementById('nav-auth-area');
+      if (currentCustomer) {
+        navArea.innerHTML = `
+          <button type="button" onclick="openMyOrdersModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+            <span class="max-w-[95px] sm:max-w-[140px] truncate">@${currentCustomer.roblox_username}</span>
+          </button>
+        `;
+        // เติมชื่อ Roblox ลงในช่องสั่งซื้อและช่องขอสินค้าอัตโนมัติ
+        const checkoutInput = document.getElementById('checkout-roblox-user');
+        if (checkoutInput && !checkoutInput.value) checkoutInput.value = currentCustomer.roblox_username;
+        const reqInput = document.getElementById('req-customer-name');
+        if (reqInput && !reqInput.value) reqInput.value = '@' + currentCustomer.roblox_username;
+      } else {
+        navArea.innerHTML = `
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        `;
+      }
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
 
-    function updateShopManualUI() {
-      const isOpen = checkShopOpenStatus();
-      const badge = document.getElementById('hero-status-badge');
-      const dot = document.getElementById('hero-status-dot');
-      const statusText = document.getElementById('hero-status-text');
-      const neonTitle = document.getElementById('neon-status-title');
-      const neonSub = document.getElementById('neon-status-sub');
+    function openAuthModal(mode = 'login') {
+      switchAuthMode(mode);
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
 
-      if (isOpen) {
-        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        statusText.textContent = 'ร้านเปิดให้บริการ · พร้อมส่งไอเทมทันที';
-        neonTitle.textContent = 'SHOP OPEN';
-        neonSub.textContent = 'พร้อมให้บริการ';
-        document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
-        document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const btnLogin = document.getElementById('tab-btn-login');
+      const btnReg = document.getElementById('tab-btn-register');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'login') {
+        btnLogin.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-zinc-950 transition';
+        btnReg.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+        submitBtn.textContent = 'เข้าสู่ระบบ';
       } else {
-        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-medium mb-2';
-        dot.className = 'w-2 h-2 rounded-full bg-red-500';
-        statusText.textContent = 'ร้านปิดให้บริการชั่วคราว';
-        neonTitle.textContent = 'CLOSED';
-        neonSub.textContent = 'ปิดชั่วคราว';
-        const closedMsg = '⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดรับออเดอร์ชั่วคราว ขออภัยในความไม่สะดวกครับ ⛔';
-        document.getElementById('led-msg-1').textContent = closedMsg;
-        document.getElementById('led-msg-2').textContent = closedMsg;
+        btnReg.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-zinc-950 transition';
+        btnLogin.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
+        submitBtn.textContent = 'สมัครสมาชิกและเข้าสู่ระบบ';
+      }
+    }
+
+    async function submitCustomerAuth(e) {
+      e.preventDefault();
+      if (!db) return showToast('เชื่อมต่อระบบไม่สำเร็จ', 'error');
+
+      const rawUser = document.getElementById('auth-roblox-input').value.trim().replace(/^@+/, '');
+      const password = document.getElementById('auth-password-input').value;
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(rawUser)) {
+        return showToast('ชื่อ Roblox ต้องเป็นภาษาอังกฤษ ตัวเลข หรือ _ (3-20 ตัวอักษร)', 'warning');
       }
 
-      if (allItems.length) applyCurrentFilter();
-    }
+      const fakeEmail = usernameToFakeEmail(rawUser);
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังดำเนินการ...';
 
-    function syncBodyScrollLock() {
-      const checkoutOpen = !document.getElementById('checkout-modal').classList.contains('hidden');
-      const thankYouOpen = !document.getElementById('thankyou-modal').classList.contains('hidden');
-      if (checkoutOpen || thankYouOpen) {
-        if (!document.body.classList.contains('modal-open')) {
-          savedScrollY = window.scrollY;
-          document.body.style.top = `-${savedScrollY}px`;
-          document.body.classList.add('modal-open');
+      try {
+        if (authMode === 'register') {
+          const { data, error } = await db.auth.signUp({ email: fakeEmail, password });
+          if (error) throw error;
+          if (data.user) {
+            await db.from('customer_profiles').upsert({ id: data.user.id, roblox_username: rawUser });
+            currentCustomer = { id: data.user.id, roblox_username: rawUser };
+          }
+          showToast(`สมัครสมาชิกสำเร็จ ยินดีต้อนรับ @${rawUser}!`, 'success');
+        } else {
+          const { data, error } = await db.auth.signInWithPassword({ email: fakeEmail, password });
+          if (error) throw error;
+          const { data: profile } = await db.from('customer_profiles').select('*').eq('id', data.user.id).maybeSingle();
+          currentCustomer = {
+            id: data.user.id,
+            roblox_username: profile ? profile.roblox_username : rawUser
+          };
+          showToast(`ยินดีต้อนรับกลับมา @${currentCustomer.roblox_username}!`, 'success');
         }
-      } else {
-        if (document.body.classList.contains('modal-open')) {
-          document.body.classList.remove('modal-open');
-          document.body.style.top = '';
-          window.scrollTo(0, savedScrollY);
+
+        renderCustomerNav();
+        closeAuthModal();
+      } catch (err) {
+        const msg = err.message || '';
+        if (msg.includes('already registered')) {
+          showToast('ชื่อ Roblox นี้สมัครสมาชิกไปแล้ว กรุณากดเข้าสู่ระบบ', 'warning');
+        } else if (msg.includes('Invalid login credentials')) {
+          showToast('ชื่อ Roblox หรือรหัสผ่านไม่ถูกต้อง', 'error');
+        } else {
+          showToast('ทำรายการไม่สำเร็จ: ' + msg, 'error');
         }
+      } finally {
+        submitBtn.disabled = false;
+        switchAuthMode(authMode);
       }
     }
 
-    function calculateCartPricing() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = cart.reduce((sum, item) => sum + (Number(item.price) * item.qty), 0);
-      const discountPairs = Math.floor(totalQty / 2);
-      const pairDiscountPercent = Math.min(90, discountPairs * 5);
-      const pairDiscountAmount = Math.round(subtotal * (pairDiscountPercent / 100));
-      const codeDiscount = appliedCode ? appliedCodeDiscount : 0;
-      const finalTotal = Math.max(1, subtotal - pairDiscountAmount - codeDiscount);
-
-      return { totalQty, subtotal, pairDiscountPercent, pairDiscountAmount, codeDiscount, finalTotal };
+    async function logoutCustomer() {
+      if (db) await db.auth.signOut();
+      currentCustomer = null;
+      document.getElementById('checkout-roblox-user').value = '';
+      renderCustomerNav();
+      closeMyOrdersModal();
+      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
     }
 
-    function updateCartBadges() {
-      const { totalQty, pairDiscountPercent, finalTotal } = calculateCartPricing();
-      document.getElementById('nav-cart-badge').textContent = totalQty;
-
-      const floatBar = document.getElementById('floating-cart-bar');
-      if (totalQty > 0) {
-        floatBar.classList.remove('hidden');
-        document.getElementById('float-cart-count').textContent = totalQty;
-        document.getElementById('float-cart-total').textContent = finalTotal;
-        document.getElementById('float-cart-promo').textContent = pairDiscountPercent > 0
-          ? `ลดโปรแล้ว ${pairDiscountPercent}%! กดเพื่อชำระเงิน`
-          : `เพิ่มอีก 1 ชิ้น ลดเพิ่ม 5%`;
-        try { if (window.lucide) lucide.createIcons(); } catch (e) {}
-      } else {
-        floatBar.classList.add('hidden');
-      }
+    function openMyOrdersModal() {
+      if (!currentCustomer) return openAuthModal('login');
+      document.getElementById('my-orders-subtitle').textContent = `บัญชีสมาชิก: @${currentCustomer.roblox_username}`;
+      const modal = document.getElementById('my-orders-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      loadMyOrders();
     }
 
-    function addToCart(id, openImmediately = false) {
-      if (!checkShopOpenStatus()) {
-        showToast('ขณะนี้ร้านปิดให้บริการชั่วคราว', 'error');
-        return;
-      }
-
-      const item = allItems.find(i => i.id === id);
-      if (!item || (item.stock ?? 0) <= 0) return;
-
-      const existing = cart.find(c => c.id === id);
-      if (existing) {
-        if (existing.qty < item.stock) {
-          existing.qty += 1;
-          if (!openImmediately) showToast(`เพิ่ม "${item.name}" ลงตะกร้าแล้ว (${existing.qty} ชิ้น)`, 'success');
-        } else if (!openImmediately) {
-          showToast(`สินค้า "${item.name}" มีในร้านสูงสุด ${item.stock} ชิ้น`, 'warning');
-          return;
-        }
-      } else {
-        cart.push({
-          id: item.id,
-          name: item.name,
-          emoji: item.emoji || '📦',
-          price: Number(item.price),
-          stock: Number(item.stock),
-          qty: 1
-        });
-        if (!openImmediately) showToast(`เพิ่ม "${item.name}" ลงตะกร้าแล้ว`, 'success');
-      }
-
-      updateCartBadges();
-      if (openImmediately) {
-        openCheckout();
-      }
+    function closeMyOrdersModal() {
+      const modal = document.getElementById('my-orders-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    function updateCartItemQty(id, delta) {
-      const idx = cart.findIndex(c => c.id === id);
-      if (idx === -1) return;
-
-      const nextQty = cart[idx].qty + delta;
-      if (nextQty <= 0) {
-        cart.splice(idx, 1);
-      } else if (nextQty <= cart[idx].stock) {
-        cart[idx].qty = nextQty;
-      }
-
-      updateCartBadges();
-      if (cart.length === 0) {
-        closeModal();
-      } else {
-        renderCheckoutCart();
-      }
-    }
-
-    async function clearCart(askConfirm = false) {
-      if (cart.length === 0) return;
-      if (askConfirm) {
-        const confirmed = await openConfirmModal(
-          'ยกเลิกตะกร้าสินค้า?',
-          'ต้องการยกเลิกและลบสินค้าทั้งหมดออกจากตะกร้าใช่ไหมครับ?'
-        );
-        if (!confirmed) return;
-      }
-
-      cart = [];
-      appliedCode = "";
-      appliedCodeDiscount = 0;
-      document.getElementById('promo-code-input').value = '';
-      document.getElementById('promo-code-status').classList.add('hidden');
-      updateCartBadges();
-      closeModal();
-      if (askConfirm) showToast('ลบสินค้าทั้งหมดในตะกร้าเรียบร้อยแล้ว', 'info');
-    }
-
-    async function applyPromoCode() {
-      const input = document.getElementById('promo-code-input');
-      const statusEl = document.getElementById('promo-code-status');
-      const code = input.value.trim().toUpperCase();
-
-      if (!code) {
-        appliedCode = "";
-        appliedCodeDiscount = 0;
-        statusEl.classList.add('hidden');
-        renderCheckoutCart();
-        return;
-      }
-
-      statusEl.textContent = 'กำลังตรวจสอบโค้ด...';
-      statusEl.className = 'text-[11px] mt-1.5 text-zinc-400';
-      statusEl.classList.remove('hidden');
+    async function loadMyOrders() {
+      if (!db || !currentCustomer) return;
+      const list = document.getElementById('my-orders-list');
+      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการสั่งซื้อ...</div>`;
 
       const { data, error } = await db
-        .from('promo_codes')
+        .from('orders')
         .select('*')
-        .eq('code', code)
-        .eq('is_active', true)
-        .maybeSingle();
+        .ilike('roblox_username', currentCustomer.roblox_username)
+        .order('id', { ascending: false })
+        .limit(30);
 
-      const isQuotaExceeded = data && data.max_uses !== null && (data.used_count ?? 0) >= data.max_uses;
-
-      if (!error && data && !isQuotaExceeded) {
-        appliedCode = data.code;
-        appliedCodeDiscount = Number(data.discount);
-        const remainText = data.max_uses !== null ? ` (เหลือสิทธิ์ ${data.max_uses - (data.used_count ?? 0)} ครั้ง)` : '';
-        statusEl.textContent = `✓ ใช้โค้ด ${data.code} สำเร็จ! ลดเพิ่มทันที ฿${appliedCodeDiscount}${remainText}`;
-        statusEl.className = 'text-[11px] mt-1.5 text-emerald-400 font-semibold';
-      } else {
-        appliedCode = "";
-        appliedCodeDiscount = 0;
-        statusEl.textContent = isQuotaExceeded
-          ? `✕ โค้ด "${code}" ถูกใช้ครบจำนวนสิทธิ์ที่กำหนดแล้ว`
-          : `✕ ไม่พบโค้ดส่วนลด "${code}" หรือโค้ดถูกปิดใช้งานแล้ว`;
-        statusEl.className = 'text-[11px] mt-1.5 text-red-400';
-      }
-      renderCheckoutCart();
-    }
-
-    function openCheckout() {
-      if (!checkShopOpenStatus()) {
-        showToast('ขณะนี้ร้านปิดให้บริการชั่วคราว', 'error');
-        return;
-      }
-      if (cart.length === 0) {
-        showToast('ยังไม่มีสินค้าในตะกร้า กดเลือกสินค้าก่อนนะครับ', 'warning');
+      if (error) {
+        list.innerHTML = `<div class="text-center text-red-400 text-xs py-6">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
         return;
       }
 
-      document.getElementById('promptpay-text').textContent = SHOP_CONFIG.PROMPTPAY_ID;
-      document.getElementById('truemoney-text').textContent = SHOP_CONFIG.TRUEMONEY_PHONE;
-      document.getElementById('truemoney-name').textContent = SHOP_CONFIG.TRUEMONEY_NAME;
-
-      renderCheckoutCart();
-      switchPaymentMethod(currentPaymentMethod);
-      document.getElementById('checkout-modal').classList.remove('hidden');
-      document.getElementById('checkout-modal').classList.add('flex');
-      syncBodyScrollLock();
-    }
-
-    function renderCheckoutCart() {
-      const listEl = document.getElementById('cart-items-list');
-      listEl.innerHTML = cart.map(item => `
-        <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800/90 rounded-xl p-2.5">
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold text-white truncate">${item.emoji} ${item.name}</p>
-            <p class="text-[11px] text-emerald-400">฿${item.price} x ${item.qty} = ฿${item.price * item.qty}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="updateCartItemQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs flex items-center justify-center">-</button>
-            <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
-            <button type="button" onclick="updateCartItemQty(${item.id}, 1)" ${item.qty >= item.stock ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 font-bold text-xs flex items-center justify-center">+</button>
-          </div>
-        </div>
-      `).join('');
-
-      const { totalQty, subtotal, pairDiscountPercent, pairDiscountAmount, codeDiscount, finalTotal } = calculateCartPricing();
-      document.getElementById('modal-total-qty').textContent = totalQty;
-
-      const promoTextEl = document.getElementById('promo-discount-text');
-      if (pairDiscountPercent > 0) {
-        promoTextEl.textContent = `ลดแล้ว ${pairDiscountPercent}% (-฿${pairDiscountAmount})`;
-      } else {
-        promoTextEl.textContent = `เพิ่มอีก 1 ชิ้น ลด 5%`;
-      }
-
-      const hasAnyDiscount = pairDiscountAmount > 0 || codeDiscount > 0;
-      if (hasAnyDiscount) {
-        document.getElementById('modal-price').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
-        document.getElementById('modal-price-tm').innerHTML = `<span class="line-through text-zinc-500 text-xs mr-1">฿${subtotal}</span>${finalTotal}`;
-      } else {
-        document.getElementById('modal-price').textContent = finalTotal;
-        document.getElementById('modal-price-tm').textContent = finalTotal;
-      }
-
-      document.getElementById('promptpay-qr').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_ID}/${finalTotal}.png`;
-      updateCartBadges();
-    }
-
-    function clearSlipPreview() {
-      const box = document.getElementById('slip-preview-box');
-      const img = document.getElementById('slip-preview-img');
-      if (currentSlipPreviewUrl) {
-        URL.revokeObjectURL(currentSlipPreviewUrl);
-        currentSlipPreviewUrl = null;
-      }
-      img.src = '';
-      box.classList.add('hidden');
-    }
-
-    function previewSlipImage(event) {
-      const file = event.target.files[0];
-      const box = document.getElementById('slip-preview-box');
-      const img = document.getElementById('slip-preview-img');
-      if (currentSlipPreviewUrl) {
-        URL.revokeObjectURL(currentSlipPreviewUrl);
-        currentSlipPreviewUrl = null;
-      }
-      if (file) {
-        currentSlipPreviewUrl = URL.createObjectURL(file);
-        img.src = currentSlipPreviewUrl;
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-      }
-    }
-
-    async function submitCustomRequest(e) {
-      e.preventDefault();
-      const contactInput = document.getElementById('custom-contact-input');
-      const reqInput = document.getElementById('custom-request-input');
-      const customerName = contactInput.value.trim() || 'ลูกค้าหน้าร้าน';
-      const requestedItem = reqInput.value.trim();
-
-      if (!requestedItem) return;
-
-      const btn = document.getElementById('send-req-btn');
-      btn.disabled = true;
-
-      try {
-        const { error } = await db.from('item_requests').insert([{
-          customer_name: customerName,
-          requested_item: requestedItem,
-          status: 'pending'
-        }]);
-        if (error) throw error;
-
-        if (SHOP_CONFIG.DISCORD_WEBHOOK) {
-          await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              content: `📩 **คำขอสินค้าเพิ่มเติม (FIGHTKYSHOP)**\n• ผู้ขอ: \`${customerName}\`\n• สิ่งที่อยากได้เพิ่ม: **${requestedItem}**`
-            })
-          });
-        }
-
-        showToast('ส่งคำขอเข้าหลังบ้านแอดมินเรียบร้อยแล้ว!', 'success');
-        reqInput.value = '';
-        contactInput.value = '';
-      } catch (err) {
-        showToast('ส่งคำขอไม่สำเร็จ: ' + err.message, 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function loadItems() {
-      const grid = document.getElementById('items-grid');
-      if (!db) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-3"><p class="text-red-400 text-sm">เชื่อมต่อระบบไม่สำเร็จ กรุณากดรีเฟรชหน้าเว็บ</p><button type="button" onclick="location.reload()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">รีเฟรชหน้าเว็บ</button></div>`;
+      if (!data || !data.length) {
+        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">ยังไม่มีประวัติการสั่งซื้อในชื่อ @${currentCustomer.roblox_username}</div>`;
         return;
       }
 
-      const timeoutTimer = setTimeout(() => {
-        if (allItems.length === 0) {
-          grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-3"><p class="text-amber-300 text-sm">การเชื่อมต่อใช้เวลานานกว่าปกติ</p><button type="button" onclick="loadItems()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">กดโหลดรายการสินค้าอีกครั้ง</button></div>`;
-        }
-      }, 8000);
-
-      try {
-        const { data, error } = await db.from('items').select('*').order('id', { ascending: true });
-        clearTimeout(timeoutTimer);
-        if (error) {
-          grid.innerHTML = `<div class="col-span-full text-center py-10 text-red-400 text-sm">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
-          return;
-        }
-        allItems = data || [];
-        applyCurrentFilter();
-      } catch (err) {
-        clearTimeout(timeoutTimer);
-        grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-3"><p class="text-red-400 text-sm">เกิดข้อผิดพลาดในการโหลดข้อมูล</p><button type="button" onclick="loadItems()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">ลองใหม่</button></div>`;
-      }
-    }
-
-    function applyCurrentFilter() {
-      if (currentCategory === 'all') renderItems(allItems);
-      else renderItems(allItems.filter(i => (i.category || '').toLowerCase() === currentCategory));
-    }
-
-    function renderItems(items) {
-      const grid = document.getElementById('items-grid');
-      if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-zinc-400 text-sm">ยังไม่มีสินค้าในหมวดหมู่นี้</div>`;
-        return;
-      }
-      const isShopOpen = checkShopOpenStatus();
-
-      grid.innerHTML = items.map(item => {
-        const outOfStock = (item.stock ?? 0) <= 0;
-        const canBuy = isShopOpen && !outOfStock;
-        const btnLabel = !isShopOpen ? 'ร้านปิดชั่วคราว' : (outOfStock ? 'รอเติมของ' : 'สั่งทันที');
-        const catKey = (item.category || 'item').toLowerCase();
-        const catText = CATEGORY_LABELS[catKey] || item.category || 'ทั่วไป';
-        const visual = item.image_url
-          ? `<img src="${item.image_url}" alt="${item.name}" class="w-full h-32 object-cover rounded-xl mb-3 bg-zinc-800" />`
-          : `<div class="w-full h-32 rounded-xl mb-3 bg-zinc-900 border border-zinc-800 flex items-center justify-center text-5xl">${item.emoji || '📦'}</div>`;
-
+      list.innerHTML = data.map(o => {
+        const isPending = o.status === 'pending';
+        const timeStr = o.created_at ? new Date(o.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '';
         return `
-          <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between hover:border-emerald-500/40 transition">
-            <div>
-              <div class="relative">
-                ${visual}
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950 font-extrabold text-[10px] shadow">
-                  ทุก 2 ชิ้น ลด 5%
-                </span>
-              </div>
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catText}</span>
-                <span class="text-[11px] font-semibold ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? 'รอเติมของ' : `คงเหลือ ${item.stock}`}</span>
-              </div>
-              <h3 class="font-semibold text-sm text-white line-clamp-1">${item.name}</h3>
-              <p class="font-bold text-base text-emerald-400 mt-1">฿${item.price}</p>
+          <div class="p-3.5 rounded-2xl bg-zinc-900/90 border ${isPending ? 'border-amber-400/40' : 'border-zinc-800'} space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-300">${o.order_code || '#' + o.id}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">
+                ${isPending ? '⏳ รอแอดมินส่งของ' : '✓ ส่งสำเร็จแล้ว'}
+              </span>
             </div>
-            <div class="mt-2.5 pt-2.5 border-t border-zinc-800/80 flex items-center gap-1.5">
-              ${canBuy ? `
-                <button type="button" onclick="addToCart(${item.id}, false)" title="เพิ่มลงตะกร้า" class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-emerald-400 text-xs font-bold transition shrink-0">
-                  + ตะกร้า
-                </button>
-                <button type="button" onclick="addToCart(${item.id}, true)" class="flex-1 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">
-                  ${btnLabel}
-                </button>
-              ` : `
-                <button type="button" disabled class="w-full py-1.5 rounded-xl text-xs font-semibold bg-red-500/15 border border-red-500/40 text-red-400 cursor-not-allowed">
-                  ${btnLabel}
-                </button>
-              `}
+            <p class="text-xs text-zinc-200 leading-relaxed">${o.items_summary}</p>
+            <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+              <span>ยอดชำระ: <strong class="text-emerald-400">฿${o.total_amount}</strong></span>
+              <span>${timeStr}</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function filterCategory(cat, e) {
+    // ==================== โหลดข้อมูลหน้าร้าน & สั่งซื้อ ====================
+    async function initShop() {
+      await initCustomerAuth();
+      if (!db) return;
+
+      try {
+        const { data: settings } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
+        if (settings && settings.force_closed) {
+          isShopClosed = true;
+          const banner = document.getElementById('store-status-banner');
+          banner.className = 'glass-card rounded-2xl p-4 border border-red-500/50 bg-red-950/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          document.getElementById('store-status-dot').className = 'w-3 h-3 rounded-full bg-red-500 shrink-0';
+          document.getElementById('store-status-title').textContent = 'ร้านปิดให้บริการชั่วคราว (SHOP CLOSED)';
+          document.getElementById('store-status-desc').textContent = 'ขณะนี้แอดมินงดรับออเดอร์ชั่วคราว สามารถเลือกดูสินค้าไว้ก่อนได้ครับ';
+        }
+      } catch (e) {}
+
+      const { data: items } = await db.from('items').select('*').order('id', { ascending: true });
+      shopItems = items || [];
+      renderShopItems();
+    }
+
+    function setCategoryFilter(cat, btnEl) {
       currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.classList.remove('bg-emerald-500', 'text-zinc-950');
-        btn.classList.add('bg-zinc-900', 'text-zinc-300');
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0 transition';
       });
-      if (e && e.target) {
-        e.target.classList.remove('bg-zinc-900', 'text-zinc-300');
-        e.target.classList.add('bg-emerald-500', 'text-zinc-950');
+      btnEl.className = 'cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-zinc-950 shrink-0 transition';
+      renderShopItems();
+    }
+
+    function renderShopItems() {
+      const grid = document.getElementById('items-grid');
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = shopItems.filter(item => {
+        const matchCat = currentCategory === 'all' || (item.category || '').toLowerCase() === currentCategory;
+        const matchSearch = (item.name || '').toLowerCase().includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-zinc-400 text-sm">ไม่พบสินค้าที่ค้นหา</div>`;
+        return;
       }
-      applyCurrentFilter();
+
+      grid.innerHTML = filtered.map(item => {
+        const outOfStock = (item.stock ?? 0) <= 0;
+        return `
+          <div class="glass-card rounded-2xl p-3.5 border ${outOfStock ? 'border-zinc-800 opacity-60' : 'border-zinc-800 hover:border-emerald-500/40'} flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="relative aspect-square rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden mb-3">
+                ${item.image_url
+                  ? `<img src="${item.image_url}" alt="${item.name}" class="w-full h-full object-cover" />`
+                  : `<span class="text-5xl">${item.emoji || '📦'}</span>`
+                }
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg text-[10px] font-bold ${outOfStock ? 'bg-red-500/90 text-white' : 'bg-zinc-950/85 text-emerald-400 border border-emerald-500/30'}">
+                  ${outOfStock ? 'สินค้าหมด' : `เหลือ ${item.stock}`}
+                </span>
+              </div>
+              <h3 class="font-bold text-sm text-white line-clamp-1">${item.name}</h3>
+              <p class="text-base font-extrabold text-emerald-400 mt-0.5">฿${item.price}</p>
+            </div>
+
+            <button type="button" ${outOfStock ? 'disabled' : `onclick="addToCart(${item.id})"`} class="w-full py-2.5 rounded-xl font-bold text-xs transition ${outOfStock ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-zinc-950'}">
+              ${outOfStock ? 'สินค้าหมดชั่วคราว' : '+ ใส่ตะกร้า'}
+            </button>
+          </div>
+        `;
+      }).join('');
     }
 
-    function closeModal() {
-      document.getElementById('checkout-modal').classList.add('hidden');
-      document.getElementById('checkout-modal').classList.remove('flex');
-      syncBodyScrollLock();
-    }
+    function addToCart(id) {
+      if (isShopClosed) return showToast('ขณะนี้ร้านปิดให้บริการชั่วคราวครับ', 'warning');
+      const item = shopItems.find(i => i.id === id);
+      if (!item || (item.stock ?? 0) <= 0) return;
 
-    function openThankYouModal(receiptData) {
-      document.getElementById('receipt-order-id').textContent = receiptData.orderId;
-      document.getElementById('receipt-username').textContent = receiptData.username;
-      document.getElementById('receipt-items').innerHTML = receiptData.itemsText.map(t => `<p>• ${t}</p>`).join('');
-      document.getElementById('receipt-total').textContent = `${receiptData.finalTotal} บาท`;
-
-      document.getElementById('thankyou-modal').classList.remove('hidden');
-      document.getElementById('thankyou-modal').classList.add('flex');
-      syncBodyScrollLock();
-      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
-    }
-
-    function closeThankYouModal() {
-      document.getElementById('thankyou-modal').classList.add('hidden');
-      document.getElementById('thankyou-modal').classList.remove('flex');
-      syncBodyScrollLock();
-    }
-
-    function switchPaymentMethod(method) {
-      currentPaymentMethod = method;
-      const tabPP = document.getElementById('tab-promptpay');
-      const tabTM = document.getElementById('tab-truemoney');
-      const boxPP = document.getElementById('box-promptpay');
-      const boxTM = document.getElementById('box-truemoney');
-
-      if (method === 'PROMPTPAY') {
-        tabPP.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition flex items-center justify-center gap-1.5';
-        tabTM.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5';
-        boxPP.classList.remove('hidden');
-        boxTM.classList.add('hidden');
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty >= item.stock) return showToast('เลือกครบจำนวนสต็อกที่มีแล้ว', 'warning');
+        existing.qty += 1;
       } else {
-        tabTM.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-orange-500 text-zinc-950 transition flex items-center justify-center gap-1.5';
-        tabPP.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5';
-        boxTM.classList.remove('hidden');
-        boxPP.classList.add('hidden');
+        cart.push({ id: item.id, name: item.name, price: Number(item.price), qty: 1, maxStock: item.stock });
       }
-      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      updateCartBadge();
+      showToast(`เพิ่ม "${item.name}" ลงตะกร้าแล้ว`, 'success');
     }
 
-    function copyWalletPhone() {
-      navigator.clipboard.writeText(SHOP_CONFIG.TRUEMONEY_PHONE);
-      const label = document.getElementById('copy-wallet-text');
-      label.textContent = 'คัดลอกแล้ว!';
-      showToast('คัดลอกเบอร์ TrueMoney Wallet แล้ว', 'success');
-      setTimeout(() => { label.textContent = 'คัดลอก'; }, 2000);
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
+      document.getElementById('cart-count-badge').textContent = totalQty;
+    }
+
+    function openCartModal() {
+      if (currentCustomer) {
+        const input = document.getElementById('checkout-roblox-user');
+        if (!input.value) input.value = currentCustomer.roblox_username;
+      }
+      renderCartModal();
+      const modal = document.getElementById('cart-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById('cart-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const next = cart[idx].qty + delta;
+      if (next <= 0) {
+        cart.splice(idx, 1);
+      } else if (next <= cart[idx].maxStock) {
+        cart[idx].qty = next;
+      }
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function calculatePricing() {
+      const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const totalItems = cart.reduce((sum, c) => sum + c.qty, 0);
+      const bulkGroups = Math.floor(totalItems / 2);
+      const bulkDiscount = bulkGroups > 0 ? Math.round(subtotal * 0.05) : 0;
+      const promoDiscount = appliedPromo ? Number(appliedPromo.discount || 0) : 0;
+      const total = Math.max(1, subtotal - bulkDiscount - promoDiscount);
+      return { subtotal, bulkDiscount, promoDiscount, total };
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById('cart-items-list');
+      if (!cart.length) {
+        list.innerHTML = `<div class="text-center text-zinc-400 text-xs py-6">ยังไม่มีสินค้าในตะกร้า</div>`;
+      } else {
+        list.innerHTML = cart.map(c => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-white truncate">${c.name}</p>
+              <p class="text-[11px] text-emerald-400">฿${c.price} x ${c.qty}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeCartQty(${c.id}, -1)" class="w-6 h-6 rounded-lg bg-zinc-800 text-white text-xs font-bold">-</button>
+              <span class="w-5 text-center text-xs font-bold">${c.qty}</span>
+              <button type="button" onclick="changeCartQty(${c.id}, 1)" class="w-6 h-6 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, bulkDiscount, promoDiscount, total } = calculatePricing();
+      document.getElementById('summary-subtotal').textContent = subtotal;
+      document.getElementById('summary-total').textContent = total;
+
+      const bulkRow = document.getElementById('summary-bulk-row');
+      if (bulkDiscount > 0) {
+        bulkRow.classList.remove('hidden');
+        bulkRow.classList.add('flex');
+        document.getElementById('summary-bulk-discount').textContent = bulkDiscount;
+      } else {
+        bulkRow.classList.add('hidden');
+      }
+
+      const promoRow = document.getElementById('summary-promo-row');
+      if (promoDiscount > 0) {
+        promoRow.classList.remove('hidden');
+        promoRow.classList.add('flex');
+        document.getElementById('summary-promo-discount').textContent = promoDiscount;
+      } else {
+        promoRow.classList.add('hidden');
+      }
+
+      document.getElementById('promptpay-qr-img').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_PHONE}/${total}.png`;
+    }
+
+    async function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (!code || !db) return;
+
+      const { data } = await db.from('promo_codes').select('*').eq('code', code).eq('is_active', true).maybeSingle();
+      const statusText = document.getElementById('promo-status-text');
+
+      if (!data) {
+        appliedPromo = null;
+        statusText.textContent = 'ไม่พบโค้ดส่วนลดนี้หรือโค้ดหมดอายุแล้ว';
+        statusText.className = 'text-[11px] text-red-400 mt-1';
+        statusText.classList.remove('hidden');
+      } else if (data.max_uses && (data.used_count ?? 0) >= data.max_uses) {
+        appliedPromo = null;
+        statusText.textContent = 'โค้ดส่วนลดนี้ถูกใช้ครบสิทธิ์แล้ว';
+        statusText.className = 'text-[11px] text-red-400 mt-1';
+        statusText.classList.remove('hidden');
+      } else {
+        appliedPromo = data;
+        statusText.textContent = `ใช้โค้ด ${data.code} สำเร็จ! ลดทันที ฿${data.discount}`;
+        statusText.className = 'text-[11px] text-emerald-400 mt-1';
+        statusText.classList.remove('hidden');
+      }
+      renderCartModal();
     }
 
     async function submitOrder() {
-      if (!checkShopOpenStatus()) {
-        showToast('ขณะนี้ร้านปิดให้บริการชั่วคราว', 'error');
-        return;
-      }
+      if (isShopClosed) return showToast('ขณะนี้ร้านปิดให้บริการชั่วคราวครับ', 'warning');
+      if (!cart.length) return showToast('กรุณาเลือกสินค้าใส่ตะกร้าก่อน', 'warning');
 
-      const username = document.getElementById('roblox-username').value.trim();
-      const slipInput = document.getElementById('slip-file');
+      const robloxUser = document.getElementById('checkout-roblox-user').value.trim().replace(/^@+/, '');
+      if (!robloxUser) return showToast('กรุณากรอกชื่อตัวละคร Roblox ของคุณ', 'warning');
 
-      if (cart.length === 0) {
-        showToast('กรุณาเลือกสินค้าลงตะกร้าก่อนยืนยัน', 'warning');
-        return;
-      }
-      if (!username || !username.startsWith('@')) {
-        showToast('กรุณากรอกชื่อในเกม Roblox ที่มี @ นำหน้า เช่น @player123', 'warning');
-        return;
-      }
-      if (!slipInput.files.length) {
-        showToast('กรุณาแนบสลิปการโอนเงินก่อนยืนยัน', 'warning');
-        return;
-      }
-
-      const btn = document.getElementById('submit-order-btn');
+      const btn = document.getElementById('confirm-order-btn');
       btn.disabled = true;
-      btn.textContent = 'กำลังส่งคำสั่งซื้อ...';
+      btn.textContent = 'กำลังบันทึกออเดอร์...';
 
       try {
-        const { totalQty, pairDiscountPercent, codeDiscount, finalTotal } = calculateCartPricing();
-        const orderId = 'FK-' + Math.floor(100000 + Math.random() * 900000);
-        const itemsSummaryLines = cart.map(c => `${c.name} x${c.qty} (฿${c.price * c.qty})`);
+        const { total } = calculatePricing();
+        const orderCode = 'FK-' + Math.floor(100000 + Math.random() * 900000);
+        const itemsSummary = cart.map(c => `${c.name} x${c.qty}`).join(', ');
 
-        const promoNotes = [];
-        if (pairDiscountPercent > 0) promoNotes.push(`โปรทุก 2 ชิ้น ลด ${pairDiscountPercent}%`);
-        if (codeDiscount > 0) promoNotes.push(`โค้ด ${appliedCode} ลด ฿${codeDiscount}`);
-        const promoSummary = promoNotes.join(' + ');
-
-        const stockPayload = cart.map(c => ({ id: c.id, qty: c.qty }));
-        const { error: rpcError } = await db.rpc('process_checkout_stock_and_promo', {
-          p_items: stockPayload,
-          p_promo_code: appliedCode || null
-        });
-        if (rpcError) throw rpcError;
-
-        await db.from('orders').insert([{
-          order_code: orderId,
-          roblox_username: username,
-          items_summary: itemsSummaryLines.join(', '),
-          total_amount: finalTotal,
-          payment_method: currentPaymentMethod,
-          promo_used: promoSummary || null,
+        const { error } = await db.from('orders').insert([{
+          order_code: orderCode,
+          roblox_username: robloxUser,
+          items_summary: itemsSummary,
+          total_amount: total,
+          payment_method: 'PROMPTPAY',
+          promo_used: appliedPromo ? appliedPromo.code : null,
           status: 'pending'
         }]);
 
-        if (SHOP_CONFIG.DISCORD_WEBHOOK) {
-          const paymentChannel = currentPaymentMethod === 'TRUEMONEY'
-            ? `🟠 TrueMoney Wallet (${SHOP_CONFIG.TRUEMONEY_PHONE})`
-            : `🔵 QR พร้อมเพย์ (${SHOP_CONFIG.PROMPTPAY_ID})`;
-          const promoText = promoSummary ? ` [${promoSummary}]` : '';
+        if (error) throw error;
 
-          const formData = new FormData();
-          formData.append('content', `🛒 **ออเดอร์ใหม่ FIGHTKYSHOP! (${orderId})**\n• รายการ (${totalQty} ชิ้น):\n  - ${itemsSummaryLines.join('\n  - ')}\n• ยอดสุทธิ: **${finalTotal} บาท**${promoText}\n• ชื่อลูกค้า: \`${username}\`\n• ช่องทางโอนเงิน: ${paymentChannel}`);
-          formData.append('file', slipInput.files[0]);
-          await fetch(SHOP_CONFIG.DISCORD_WEBHOOK, { method: 'POST', body: formData });
+        // ตัดสต็อกสินค้า
+        for (const c of cart) {
+          const item = shopItems.find(i => i.id === c.id);
+          if (item) {
+            await db.from('items').update({ stock: Math.max(0, item.stock - c.qty) }).eq('id', c.id);
+          }
         }
 
-        const receiptData = {
-          orderId,
-          username,
-          itemsText: itemsSummaryLines,
-          finalTotal
-        };
+        // อัปเดตจำนวนใช้โค้ดส่วนลด
+        if (appliedPromo) {
+          await db.from('promo_codes').update({ used_count: (appliedPromo.used_count ?? 0) + 1 }).eq('id', appliedPromo.id);
+        }
 
-        await clearCart(false);
-        slipInput.value = '';
-        clearSlipPreview();
+        // แจ้งเตือนเข้า Discord Webhook
+        if (SHOP_CONFIG.DISCORD_WEBHOOK && SHOP_CONFIG.DISCORD_WEBHOOK.startsWith('http')) {
+          fetch(SHOP_CONFIG.DISCORD_WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💰 ยอดโอน: **฿${total}**`
+            })
+          }).catch(() => {});
+        }
 
-        loadItems();
-        openThankYouModal(receiptData);
+        cart = [];
+        appliedPromo = null;
+        updateCartBadge();
+        closeCartModal();
+        showToast(`สั่งซื้อสำเร็จ (${orderCode})! แอดมินกำลังจัดส่งให้ครับ`, 'success');
+        initShop();
       } catch (err) {
         showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'ยืนยันการสั่งซื้อ';
+        btn.textContent = 'แจ้งโอนเงิน & ยืนยันสั่งซื้อ';
       }
     }
 
-    syncShopManualStatus();
-    setInterval(syncShopManualStatus, 15000);
-    loadItems();
+    async function submitItemRequest(e) {
+      e.preventDefault();
+      if (!db) return;
+      const requested_item = document.getElementById('req-item-name').value.trim();
+      const customer_name = document.getElementById('req-customer-name').value.trim() || (currentCustomer ? '@' + currentCustomer.roblox_username : 'ลูกค้าหน้าร้าน');
+
+      const { error } = await db.from('item_requests').insert([{ requested_item, customer_name, status: 'pending' }]);
+      if (error) return showToast('ส่งคำขอไม่สำเร็จ', 'error');
+
+      e.target.reset();
+      showToast('ส่งคำขอให้แอดมินเรียบร้อยแล้ว!', 'success');
+    }
+
+    initShop();
   </script>
 </body>
 </html>
