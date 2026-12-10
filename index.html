@@ -475,7 +475,7 @@
               ${visual}
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catText}</span>
-                <span class="text-[11px] font-medium ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? 'กำลังเติมของ' : `คงเหลือ ${item.stock}`}</span>
+                <span class="text-[11px] font-medium ${outOfStock ? 'text-red-400' : 'text-emerald-400'}">${outOfStock ? '0' : `คงเหลือ ${item.stock}`}</span>
               </div>
               <h3 class="font-semibold text-sm text-white line-clamp-1">${item.name}</h3>
             </div>
