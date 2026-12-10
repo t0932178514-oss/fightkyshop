@@ -103,11 +103,7 @@
       DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1580637923387121750/4AueHCdf3o4ziRpr1h7L610n1x6VSh2I0WIyKR6z_LjnNmN_rmf2RrvcuwYKQFCpXdIo",
       CONTACT_URL: "https://discord.gg/68kyegNf9",
       CREDIT_URL: "https://www.facebook.com/share/p/1Gd7Crkg8N/?mibextid=wwXIfr",
-      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (คละสินค้าในตะกร้าได้) · เปิดให้บริการ 08:00 - 02:00 น. 🔥",
-
-      OPEN_24_HOURS: false,
-      OPEN_TIME: "08:00",
-      CLOSE_TIME: "02:00"
+      LED_BANNER_TEXT: "🔥 โปรโมชันพิเศษ FIGHTKYSHOP · ซื้อทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% (คละสินค้าในตะกร้าได้) · โอนปุ๊บพร้อมเทรดทันที 🔥"
     };
   </script>
   <!-- ======================================================================= -->
@@ -167,7 +163,7 @@
         <div>
           <span id="hero-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2">
             <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="hero-status-text">ร้านเปิดให้บริการ (08:00 - 02:00 น.)</span>
+            <span id="hero-status-text">ร้านเปิดให้บริการ</span>
           </span>
           <h1 class="text-2xl md:text-3xl font-bold text-white">
             ร้านค้าไอเทม &amp; ตัวลับ <span class="text-emerald-400 neon-brand">Roblox</span>
@@ -183,11 +179,11 @@
           </div>
         </div>
 
-        <!-- ป้ายไฟนีออนสีแดง แสดงเวลาเปิด-ปิดร้านอัตโนมัติ -->
+        <!-- ป้ายไฟนีออนสีแดง แสดงสถานะเปิด-ปิดร้านตามปุ่มกดแอดมิน -->
         <div class="self-start md:self-center shrink-0">
           <div class="neon-sign-box px-4 py-2 rounded-xl bg-zinc-950/90 text-center">
             <span id="neon-status-title" class="neon-sign-text font-bold text-sm sm:text-base tracking-widest block">SHOP OPEN</span>
-            <span id="neon-status-sub" class="text-[10px] text-red-300/80 tracking-wider uppercase block -mt-0.5">08:00 - 02:00 น.</span>
+            <span id="neon-status-sub" class="text-[10px] text-red-300/80 tracking-wider uppercase block -mt-0.5">พร้อมให้บริการ</span>
           </div>
         </div>
       </div>
@@ -315,7 +311,6 @@
           </div>
         </div>
 
-        <!-- ช่องกรอกโค้ดส่วนลดจากหลังบ้าน -->
         <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3">
           <label class="block text-xs font-medium text-zinc-300 mb-1.5">โค้ดส่วนลดพิเศษ (ถ้ามี)</label>
           <div class="flex items-center gap-2">
@@ -462,7 +457,7 @@
     let currentCategory = 'all';
     let savedScrollY = 0;
     let currentSlipPreviewUrl = null;
-    let adminForceClosed = false;
+    let isShopClosedByAdmin = false;
 
     const CATEGORY_LABELS = {
       character: 'ตัวละคร',
@@ -472,68 +467,42 @@
       gamepass: 'เกมพาซ'
     };
 
-    // ดึงสถานะสวิตช์เปิด/ปิดร้านฉุกเฉินจากหลังบ้าน
-    async function syncAdminForceClosed() {
+    // เช็กสถานะเปิด-ปิดร้านจากปุ่มกดในหลังบ้านแอดมินอย่างเดียว
+    async function syncShopManualStatus() {
       const { data } = await db.from('shop_settings').select('force_closed').eq('id', 1).maybeSingle();
       if (data) {
-        adminForceClosed = Boolean(data.force_closed);
+        isShopClosedByAdmin = Boolean(data.force_closed);
       }
-      updateShopScheduleUI();
+      updateShopManualUI();
     }
 
     function checkShopOpenStatus() {
-      if (adminForceClosed) return false;
-      if (SHOP_CONFIG.OPEN_24_HOURS) return true;
-
-      const nowStr = new Date().toLocaleTimeString('en-GB', {
-        timeZone: 'Asia/Bangkok',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      });
-
-      const [nowH, nowM] = nowStr.split(':').map(Number);
-      const [openH, openM] = SHOP_CONFIG.OPEN_TIME.split(':').map(Number);
-      const [closeH, closeM] = SHOP_CONFIG.CLOSE_TIME.split(':').map(Number);
-
-      const nowMins = nowH * 60 + nowM;
-      const openMins = openH * 60 + openM;
-      const closeMins = closeH * 60 + closeM;
-
-      if (closeMins < openMins) {
-        return nowMins >= openMins || nowMins < closeMins;
-      }
-      return nowMins >= openMins && nowMins < closeMins;
+      return !isShopClosedByAdmin;
     }
 
-    function updateShopScheduleUI() {
+    function updateShopManualUI() {
       const isOpen = checkShopOpenStatus();
       const badge = document.getElementById('hero-status-badge');
       const dot = document.getElementById('hero-status-dot');
       const statusText = document.getElementById('hero-status-text');
       const neonTitle = document.getElementById('neon-status-title');
       const neonSub = document.getElementById('neon-status-sub');
-      const scheduleText = SHOP_CONFIG.OPEN_24_HOURS ? '24/7' : `${SHOP_CONFIG.OPEN_TIME} - ${SHOP_CONFIG.CLOSE_TIME} น.`;
 
       if (isOpen) {
         badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-2';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        statusText.textContent = SHOP_CONFIG.OPEN_24_HOURS ? 'ระบบพร้อมส่ง 24 ชม.' : `ร้านเปิดให้บริการ (${scheduleText})`;
-        neonTitle.textContent = SHOP_CONFIG.OPEN_24_HOURS ? 'OPEN 24/7' : 'SHOP OPEN';
-        neonSub.textContent = scheduleText;
+        statusText.textContent = 'ร้านเปิดให้บริการ · พร้อมส่งไอเทมทันที';
+        neonTitle.textContent = 'SHOP OPEN';
+        neonSub.textContent = 'พร้อมให้บริการ';
         document.getElementById('led-msg-1').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
         document.getElementById('led-msg-2').textContent = SHOP_CONFIG.LED_BANNER_TEXT;
       } else {
         badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-medium mb-2';
         dot.className = 'w-2 h-2 rounded-full bg-red-500';
-        statusText.textContent = adminForceClosed
-          ? 'ร้านปิดปรับปรุงชั่วคราวโดยแอดมิน'
-          : `ร้านปิดชั่วคราว · เปิดอีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น.`;
+        statusText.textContent = 'ร้านปิดให้บริการชั่วคราว';
         neonTitle.textContent = 'CLOSED';
-        neonSub.textContent = adminForceClosed ? 'ปิดชั่วคราว' : `เปิด ${SHOP_CONFIG.OPEN_TIME} น.`;
-        const closedMsg = adminForceClosed
-          ? '⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดรับออเดอร์ชั่วคราว (แอดมินกำลังปรับปรุงระบบ/เติมสต็อก) ขออภัยในความไม่สะดวกครับ ⛔'
-          : `⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดให้บริการชั่วคราว (เปิดทำการ ${scheduleText}) · เปิดรับออเดอร์อีกครั้งเวลา ${SHOP_CONFIG.OPEN_TIME} น. ⛔`;
+        neonSub.textContent = 'ปิดชั่วคราว';
+        const closedMsg = '⛔ ขณะนี้ร้าน FIGHTKYSHOP ปิดรับออเดอร์ชั่วคราว ขออภัยในความไม่สะดวกครับ ⛔';
         document.getElementById('led-msg-1').textContent = closedMsg;
         document.getElementById('led-msg-2').textContent = closedMsg;
       }
@@ -655,7 +624,6 @@
       closeModal();
     }
 
-    // เช็กโค้ดส่วนลด + ตรวจสอบโควตาการใช้งาน (max_uses)
     async function applyPromoCode() {
       const input = document.getElementById('promo-code-input');
       const statusEl = document.getElementById('promo-code-status');
@@ -997,7 +965,6 @@
         if (codeDiscount > 0) promoNotes.push(`โค้ด ${appliedCode} ลด ฿${codeDiscount}`);
         const promoSummary = promoNotes.join(' + ');
 
-        // 1. ตัดสต็อกและนับจำนวนการใช้โค้ดผ่านฟังก์ชันปลอดภัยใน Supabase
         const stockPayload = cart.map(c => ({ id: c.id, qty: c.qty }));
         const { error: rpcError } = await db.rpc('process_checkout_stock_and_promo', {
           p_items: stockPayload,
@@ -1005,7 +972,6 @@
         });
         if (rpcError) throw rpcError;
 
-        // 2. บันทึกประวัติออเดอร์ลงตาราง orders ในหลังบ้านแอดมิน
         await db.from('orders').insert([{
           order_code: orderId,
           roblox_username: username,
@@ -1016,7 +982,6 @@
           status: 'pending'
         }]);
 
-        // 3. ส่งแจ้งเตือนเข้า Discord พร้อมสลิป
         if (SHOP_CONFIG.DISCORD_WEBHOOK) {
           const paymentChannel = currentPaymentMethod === 'TRUEMONEY'
             ? `🟠 TrueMoney Wallet (${SHOP_CONFIG.TRUEMONEY_PHONE})`
@@ -1050,8 +1015,8 @@
       }
     }
 
-    syncAdminForceClosed();
-    setInterval(syncAdminForceClosed, 30000);
+    syncShopManualStatus();
+    setInterval(syncShopManualStatus, 15000);
     loadItems();
   </script>
 </body>
