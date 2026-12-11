@@ -81,7 +81,7 @@
     </div>
   </div>
 
-  <!-- Modal แก้ไขสินค้าเดิม (แก้ไขชื่อ หมวดหมู่ ราคา สต็อก และอัปโหลดรูปใหม่จากมือถือได้) -->
+  <!-- Modal แก้ไขสินค้าเดิม (เลือกรูปจากคลังได้โดยตรง ไม่มีช่องวางลิงก์) -->
   <div id="edit-item-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div class="glass-card animate-pop-in rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col border border-amber-400/40 shadow-[0_0_40px_rgba(251,191,36,0.22)]">
       <div class="p-4 border-b border-zinc-800 flex items-center justify-between">
@@ -96,6 +96,7 @@
 
       <form onsubmit="submitEditItemModal(event)" class="p-4 overflow-y-auto space-y-3.5 flex-1">
         <input id="edit-item-id" type="hidden" />
+        <input id="edit-item-image" type="hidden" />
 
         <div>
           <label class="block text-xs text-zinc-300 mb-1">ชื่อสินค้า *</label>
@@ -128,8 +129,8 @@
           </div>
         </div>
 
-        <!-- อัปโหลดรูปใหม่จากมือถือสำหรับสินค้าเดิม -->
-        <div class="p-3 rounded-2xl bg-zinc-950/90 border border-amber-400/35 space-y-2.5">
+        <!-- เลือกรูปจากคลังรูปภาพโดยตรง -->
+        <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-amber-400/35 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <label class="text-xs font-bold text-white flex items-center gap-1.5">
               <i data-lucide="image" class="w-4 h-4 text-amber-300"></i>
@@ -140,15 +141,13 @@
 
           <input id="edit-file-input" type="file" accept="image/*" onchange="handleItemImageUpload(event, 'edit')" class="hidden" />
 
-          <button type="button" onclick="document.getElementById('edit-file-input').click()" class="w-full py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/50 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 transition">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-            <span>เลือกรูปใหม่จากมือถือ (อัปโหลดเข้า ImgBB อัตโนมัติ)</span>
+          <button type="button" onclick="document.getElementById('edit-file-input').click()" class="w-full py-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-dashed border-amber-400/60 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            <span>เลือกรูปจากคลังรูปภาพ</span>
           </button>
 
-          <input id="edit-item-image" type="text" oninput="syncManualImagePreview('edit')" placeholder="ลิงก์รูปภาพ https://... (ระบบเติมให้อัตโนมัติ)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-amber-400" />
-
           <div id="edit-preview-box" class="hidden rounded-xl overflow-hidden border border-amber-400/45 bg-zinc-900 p-2 space-y-2">
-            <img id="edit-preview-img" src="" alt="ตัวอย่างรูปสินค้า" class="max-h-36 mx-auto rounded-lg object-contain" />
+            <img id="edit-preview-img" src="" alt="ตัวอย่างรูปสินค้า" class="max-h-40 mx-auto rounded-lg object-contain" />
             <button type="button" onclick="clearProductImage('edit')" class="w-full py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold transition">
               ลบรูปภาพนี้
             </button>
@@ -331,7 +330,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: สต็อก & เพิ่มสินค้า (พร้อมอัปโหลดรูปจากมือถือ + แก้ไขสินค้า) ==================== -->
+    <!-- ==================== TAB 2: สต็อก & เพิ่มสินค้า (เลือกรูปจากคลังได้โดยตรง) ==================== -->
     <section id="tab-items" class="admin-section hidden space-y-5">
       <div class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30">
         <h3 class="text-sm sm:text-base font-bold text-emerald-400 mb-3 flex items-center gap-2">
@@ -339,6 +338,7 @@
           <span>เพิ่มสินค้าใหม่ลงหน้าร้าน</span>
         </h3>
         <form onsubmit="addNewItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <input id="new-item-image" type="hidden" />
           <input id="new-item-name" type="text" required placeholder="ชื่อสินค้า เช่น เพชร 1M" class="lg:col-span-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
           <select id="new-item-category" class="px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500">
             <option value="character">ตัวละคร (Character)</option>
@@ -351,25 +351,22 @@
           <input id="new-item-stock" type="number" min="0" required placeholder="จำนวนสต็อก" class="px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
           <input id="new-item-emoji" type="text" placeholder="อีโมจิ เช่น 💎" class="px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
 
-          <!-- ช่องเลือกรูปสินค้าจากมือถือ -> อัปโหลดเข้า ImgBB -> แสดงตัวอย่างทันที -->
+          <!-- ช่องเลือกรูปสินค้าจากคลังรูปภาพโดยตรง -->
           <div class="sm:col-span-2 lg:col-span-4 p-3 rounded-xl bg-zinc-900/90 border border-emerald-500/35 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-white flex items-center gap-1.5">
                 <i data-lucide="image-plus" class="w-4 h-4 text-emerald-400"></i>
-                <span>รูปภาพสินค้า (เลือกรูปจากเครื่อง)</span>
+                <span>รูปภาพสินค้า</span>
               </span>
               <span id="new-upload-status" class="text-[11px] font-semibold text-zinc-400">ยังไม่ได้เลือกรูป</span>
             </div>
 
             <input id="new-file-input" type="file" accept="image/*" onchange="handleItemImageUpload(event, 'new')" class="hidden" />
 
-            <div class="flex flex-col sm:flex-row gap-2">
-              <button type="button" onclick="document.getElementById('new-file-input').click()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 transition">
-                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-                <span>เลือกรูปจากเครื่อง</span>
-              </button>
-              <input id="new-item-image" type="text" oninput="syncManualImagePreview('new')" placeholder="หรือวางลิงก์รูป https://... (อัปโหลดรูปแล้วระบบเติมให้อัตโนมัติ)" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-emerald-500" />
-            </div>
+            <button type="button" onclick="document.getElementById('new-file-input').click()" class="w-full py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-dashed border-emerald-500/60 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+              <i data-lucide="folder-open" class="w-4 h-4"></i>
+              <span>เลือกรูปจากคลังรูปภาพ</span>
+            </button>
 
             <div id="new-preview-box" class="hidden rounded-xl overflow-hidden border border-emerald-500/45 bg-zinc-950 p-2 space-y-2">
               <img id="new-preview-img" src="" alt="ตัวอย่างรูปสินค้า" class="max-h-36 mx-auto rounded-lg object-contain" />
@@ -379,7 +376,7 @@
             </div>
           </div>
 
-          <button id="new-submit-btn" type="submit" class="sm:col-span-2 lg:col-span-2 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 self-stretch">
+          <button id="new-submit-btn" type="submit" class="sm:col-span-2 lg:col-span-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 self-stretch">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>บันทึกสินค้าลงร้าน</span>
           </button>
@@ -493,7 +490,7 @@
       }
     }
 
-    // ==================== ระบบอัปโหลดรูปสินค้าจากมือถือเข้า ImgBB ====================
+    // ==================== ระบบเลือกรูปจากคลัง & อัปโหลดเข้า ImgBB ====================
     async function uploadFileToImgBB(file) {
       const formData = new FormData();
       formData.append('image', file);
@@ -505,7 +502,7 @@
       if (json && json.success && json.data && json.data.url) {
         return json.data.url;
       }
-      throw new Error((json && json.error && json.error.message) || 'อัปโหลดรูปเข้า ImgBB ไม่สำเร็จ');
+      throw new Error((json && json.error && json.error.message) || 'อัปโหลดรูปไม่สำเร็จ');
     }
 
     async function handleItemImageUpload(event, prefix) {
@@ -521,7 +518,7 @@
       const urlInput = document.getElementById(`${prefix}-item-image`);
       const submitBtn = document.getElementById(`${prefix}-submit-btn`);
 
-      // แสดงตัวอย่างรูปจากมือถือทันที
+      // แสดงตัวอย่างรูปที่เลือกจากคลังทันที
       const reader = new FileReader();
       reader.onload = (e) => {
         previewImg.src = e.target.result;
@@ -532,16 +529,16 @@
       // อัปโหลดเข้า ImgBB อัตโนมัติ
       isUploadingImage = true;
       submitBtn.disabled = true;
-      statusEl.textContent = '⏳ กำลังอัปโหลดเข้า ImgBB...';
+      statusEl.textContent = '⏳ กำลังอัปโหลดรูป...';
       statusEl.className = 'text-[11px] font-bold text-amber-300';
 
       try {
         const uploadedUrl = await uploadFileToImgBB(file);
         urlInput.value = uploadedUrl;
         previewImg.src = uploadedUrl;
-        statusEl.textContent = '✓ อัปโหลดรูปสำเร็จแล้ว';
+        statusEl.textContent = '✓ พร้อมใช้งาน';
         statusEl.className = 'text-[11px] font-bold text-emerald-400';
-        showToast('อัปโหลดรูปสินค้าเรียบร้อย!', 'success');
+        showToast('เลือกรูปและอัปโหลดเรียบร้อย!', 'success');
       } catch (err) {
         statusEl.textContent = '✕ อัปโหลดไม่สำเร็จ';
         statusEl.className = 'text-[11px] font-bold text-red-400';
@@ -549,19 +546,6 @@
       } finally {
         isUploadingImage = false;
         submitBtn.disabled = false;
-      }
-    }
-
-    function syncManualImagePreview(prefix) {
-      const url = document.getElementById(`${prefix}-item-image`).value.trim();
-      const previewBox = document.getElementById(`${prefix}-preview-box`);
-      const previewImg = document.getElementById(`${prefix}-preview-img`);
-      if (url) {
-        previewImg.src = url;
-        previewBox.classList.remove('hidden');
-      } else {
-        previewImg.src = '';
-        previewBox.classList.add('hidden');
       }
     }
 
@@ -575,7 +559,7 @@
       statusEl.className = 'text-[11px] font-semibold text-zinc-400';
     }
 
-    // ==================== Modal แก้ไขสินค้าเดิม (ชื่อ / หมวดหมู่ / ราคา / สต็อก / รูปภาพ) ====================
+    // ==================== Modal แก้ไขสินค้าเดิม ====================
     function openEditItemModal(id) {
       const item = adminItems.find(i => i.id === id);
       if (!item) return;
