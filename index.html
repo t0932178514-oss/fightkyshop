@@ -13,8 +13,8 @@
       font-family: 'Kanit', sans-serif;
       background-color: #070709;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.20) 0%, transparent 48%),
-        radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.11) 0%, transparent 48%),
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
@@ -27,11 +27,8 @@
       background: rgba(20, 20, 24, 0.90);
       backdrop-filter: blur(14px);
     }
-    .neon-brand {
-      text-shadow: 0 0 8px rgba(52, 211, 153, 0.65), 0 0 18px rgba(16, 185, 129, 0.35);
-    }
 
-    /* ==================== ระบบไฟ LED สีแดงรอบจอ & การ์ด ==================== */
+    /* ==================== ระบบไฟ LED สีแดงรอบจอ & การ์ด (ลดแสงขอบลง 40%) ==================== */
     @keyframes ledFlowHorizontal {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -43,59 +40,63 @@
       100% { background-position: 50% 0%; }
     }
     .led-screen-top {
-      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; pointer-events: none;
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 9999; pointer-events: none;
+      opacity: 0.6;
       background: linear-gradient(90deg, #450a0a, #ef4444, #ff1e56, #ef4444, #450a0a);
       background-size: 200% 200%;
       animation: ledFlowHorizontal 2.5s linear infinite;
-      box-shadow: 0 0 14px #ef4444, 0 0 26px rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6), 0 0 15px rgba(239, 68, 68, 0.5);
     }
     .led-screen-bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 3px; z-index: 9999; pointer-events: none;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 2px; z-index: 9999; pointer-events: none;
+      opacity: 0.6;
       background: linear-gradient(90deg, #450a0a, #ff1e56, #ef4444, #ff1e56, #450a0a);
       background-size: 200% 200%;
       animation: ledFlowHorizontal 2.5s linear infinite;
-      box-shadow: 0 0 14px #ef4444, 0 0 26px rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6), 0 0 15px rgba(239, 68, 68, 0.5);
     }
     .led-screen-left {
-      position: fixed; top: 0; bottom: 0; left: 0; width: 3px; z-index: 9999; pointer-events: none;
+      position: fixed; top: 0; bottom: 0; left: 0; width: 2px; z-index: 9999; pointer-events: none;
+      opacity: 0.6;
       background: linear-gradient(180deg, #450a0a, #ef4444, #ff1e56, #ef4444, #450a0a);
       background-size: 200% 200%;
       animation: ledFlowVertical 3s linear infinite;
-      box-shadow: 0 0 14px #ef4444, 0 0 24px rgba(239, 68, 68, 0.8);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6), 0 0 14px rgba(239, 68, 68, 0.48);
     }
     .led-screen-right {
-      position: fixed; top: 0; bottom: 0; right: 0; width: 3px; z-index: 9999; pointer-events: none;
+      position: fixed; top: 0; bottom: 0; right: 0; width: 2px; z-index: 9999; pointer-events: none;
+      opacity: 0.6;
       background: linear-gradient(180deg, #450a0a, #ff1e56, #ef4444, #ff1e56, #450a0a);
       background-size: 200% 200%;
       animation: ledFlowVertical 3s linear infinite;
-      box-shadow: 0 0 14px #ef4444, 0 0 24px rgba(239, 68, 68, 0.8);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6), 0 0 14px rgba(239, 68, 68, 0.48);
     }
 
     @keyframes redPulseGlow {
       0%, 100% {
-        border-color: rgba(239, 68, 68, 0.65);
-        box-shadow: 0 0 16px rgba(239, 68, 68, 0.28), inset 0 0 12px rgba(239, 68, 68, 0.10);
+        border-color: rgba(239, 68, 68, 0.39);
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.17), inset 0 0 8px rgba(239, 68, 68, 0.06);
       }
       50% {
-        border-color: rgba(248, 113, 113, 1);
-        box-shadow: 0 0 30px rgba(239, 68, 68, 0.55), inset 0 0 18px rgba(239, 68, 68, 0.20);
+        border-color: rgba(248, 113, 113, 0.6);
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.33), inset 0 0 11px rgba(239, 68, 68, 0.12);
       }
     }
     .red-led-box {
       animation: redPulseGlow 2.2s ease-in-out infinite;
     }
     .red-led-card {
-      border-color: rgba(239, 68, 68, 0.42);
-      box-shadow: 0 0 15px rgba(239, 68, 68, 0.16), inset 0 0 8px rgba(239, 68, 68, 0.06);
+      border-color: rgba(239, 68, 68, 0.28);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.10), inset 0 0 5px rgba(239, 68, 68, 0.04);
       transition: all 0.25s ease;
     }
     .red-led-card:hover, .red-led-card:active {
-      border-color: rgba(239, 68, 68, 0.95) !important;
-      box-shadow: 0 0 26px rgba(239, 68, 68, 0.45), inset 0 0 12px rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.65) !important;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.28), inset 0 0 8px rgba(239, 68, 68, 0.11);
       transform: translateY(-2px);
     }
     .red-led-text {
-      text-shadow: 0 0 8px rgba(239, 68, 68, 0.95), 0 0 20px rgba(220, 38, 38, 0.7);
+      text-shadow: 0 0 6px rgba(239, 68, 68, 0.7), 0 0 14px rgba(220, 38, 38, 0.45);
     }
     @keyframes ledMarquee {
       0% { transform: translateX(100%); }
@@ -126,7 +127,7 @@
 </head>
 <body class="min-h-screen flex flex-col pb-12">
 
-  <!-- หลอดไฟ LED สีแดงวิ่งรอบขอบจอ 4 ด้าน -->
+  <!-- หลอดไฟ LED สีแดงวิ่งรอบขอบจอ 4 ด้าน (ความสว่างลดลง 40%) -->
   <div class="led-screen-top"></div>
   <div class="led-screen-bottom"></div>
   <div class="led-screen-left"></div>
@@ -137,6 +138,7 @@
     const SHOP_CONFIG = {
       SUPABASE_URL: "https://pdltoaqvjrpbtclwefvv.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_5A_79E4DV5vVlvmkJfZm3Q_0kWJi9ql",
+      IMGBB_API_KEY: "e153ac1377f8e80b57e7fd1533aeac5c",
       PROMPTPAY_PHONE: "0932178514",
       WALLET_PHONE: "0932178514",
       DISCORD_INVITE: "https://discord.gg/68kyegNf9",
@@ -151,13 +153,13 @@
 
   <!-- Modal สมัครสมาชิก / เข้าสู่ระบบลูกค้า -->
   <div id="auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-sm w-full p-6 border border-red-500/50 relative">
+    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-sm w-full p-6 border border-red-500/35 relative">
       <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
       <div class="text-center mb-4">
-        <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/50 text-red-400 flex items-center justify-center mx-auto mb-2.5 shadow-[0_0_18px_rgba(239,68,68,0.4)]">
+        <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center mx-auto mb-2.5 shadow-[0_0_12px_rgba(239,68,68,0.25)]">
           <i data-lucide="user-check" class="w-6 h-6"></i>
         </div>
         <h3 class="text-lg font-bold text-white">ระบบสมาชิก FIGHTKY<span class="text-emerald-400">SHOP</span></h3>
@@ -165,7 +167,7 @@
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-900 border border-zinc-800 mb-4">
-        <button type="button" id="tab-btn-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_12px_rgba(239,68,68,0.4)] transition">
+        <button type="button" id="tab-btn-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_8px_rgba(239,68,68,0.25)] transition">
           เข้าสู่ระบบ
         </button>
         <button type="button" id="tab-btn-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
@@ -183,7 +185,7 @@
           <input id="auth-password-input" type="password" minlength="6" required placeholder="ตั้งรหัสผ่านสำหรับเข้าเว็บ" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-red-500" />
         </div>
 
-        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-sm shadow-lg shadow-red-500/30 transition mt-1">
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-sm shadow-lg shadow-red-500/20 transition mt-1">
           เข้าสู่ระบบ
         </button>
       </form>
@@ -192,7 +194,7 @@
 
   <!-- Modal ประวัติการสั่งซื้อของฉัน (My Orders) -->
   <div id="my-orders-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-red-500/45 shadow-2xl">
+    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-red-500/35 shadow-2xl">
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -229,7 +231,7 @@
 
   <!-- Modal ขอบคุณหลังสั่งซื้อ & โอนเงินเสร็จสิ้น -->
   <div id="thankyou-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-sm w-full p-6 text-center border border-red-500/50 relative">
+    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-sm w-full p-6 text-center border border-red-500/35 relative">
       <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-3 shadow-lg">
         <i data-lucide="check-circle-2" class="w-8 h-8"></i>
       </div>
@@ -240,7 +242,7 @@
 
       <h3 class="text-lg font-extrabold text-white">บันทึกออเดอร์เรียบร้อยแล้ว!</h3>
 
-      <div class="mt-3 p-4 rounded-2xl bg-zinc-950/90 border border-red-500/30 text-zinc-100 text-xs sm:text-sm leading-relaxed space-y-1.5">
+      <div class="mt-3 p-4 rounded-2xl bg-zinc-950/90 border border-red-500/25 text-zinc-100 text-xs sm:text-sm leading-relaxed space-y-1.5">
         <p class="font-semibold text-emerald-300">ขอบคุณที่ใช้บริการนะครับบ</p>
         <p>‧รบกวนลูกค้าฝาก <span class="text-amber-300 font-bold">+1</span> ให้เครดิตด้วยนะครับบขอบคุณครับบ! ✨</p>
         <p class="text-pink-300 font-medium pt-0.5">꒰ ✿◡̈ 𝙏𝙝𝙖𝙣𝙠 𝙮𝙤𝙪 𝙣𝙖𝙆𝙪𝙗 ₊˚✳︎</p>
@@ -248,7 +250,7 @@
       </div>
 
       <div class="mt-4 space-y-2.5">
-        <a href="https://www.facebook.com/share/p/1N3bTp3pJY/?mibextid=wwXIfr" target="_blank" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30 transition">
+        <a href="https://www.facebook.com/share/p/1N3bTp3pJY/?mibextid=wwXIfr" target="_blank" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 transition">
           <i data-lucide="thumbs-up" class="w-4 h-4"></i>
           <span>กดฝาก +1 เครดิตให้ร้าน (Facebook)</span>
         </a>
@@ -266,10 +268,10 @@
   </div>
 
   <!-- Navbar -->
-  <nav class="sticky top-0 z-40 glass-card border-b border-red-500/50 shadow-[0_4px_26px_rgba(239,68,68,0.28)]">
+  <nav class="sticky top-0 z-40 glass-card border-b border-red-500/30 shadow-[0_4px_16px_rgba(239,68,68,0.16)]">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
       <a href="./index.html" class="flex items-center gap-2.5">
-        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-10 h-10 rounded-xl object-cover border-2 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.65)]" />
+        <img src="./IMG_3262.jpeg" alt="FIGHTKYSHOP" class="w-10 h-10 rounded-xl object-cover border border-red-500/70 shadow-[0_0_10px_rgba(239,68,68,0.4)]" />
         <div>
           <span class="font-bold text-base sm:text-lg tracking-tight text-white">FIGHTKY<span class="text-red-500 red-led-text">SHOP</span></span>
           <span class="block text-[10px] text-zinc-400 -mt-1">ร้านขายไอเทม &amp; ตัวละคร Roblox</span>
@@ -278,13 +280,13 @@
 
       <div class="flex items-center gap-2">
         <div id="nav-auth-area">
-          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-500/40 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 shadow-[0_0_12px_rgba(239,68,68,0.2)] transition">
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-500/30 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 shadow-[0_0_8px_rgba(239,68,68,0.12)] transition">
             <i data-lucide="user" class="w-3.5 h-3.5 text-red-400"></i>
             <span>เข้าสู่ระบบ</span>
           </button>
         </div>
 
-        <button type="button" onclick="openCartModal()" class="relative px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-[0_0_16px_rgba(239,68,68,0.5)] transition">
+        <button type="button" onclick="openCartModal()" class="relative px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-[0_0_10px_rgba(239,68,68,0.3)] transition">
           <i data-lucide="shopping-cart" class="w-4 h-4"></i>
           <span class="hidden sm:inline">ตะกร้า</span>
           <span id="cart-count-badge" class="px-1.5 py-0.5 rounded-full bg-zinc-950 text-red-400 text-[11px] font-extrabold">0</span>
@@ -293,7 +295,7 @@
     </div>
 
     <!-- แถบป้ายไฟวิ่ง LED สีแดง -->
-    <div class="bg-red-950/75 border-t border-red-500/40 py-1 overflow-hidden">
+    <div class="bg-red-950/65 border-t border-red-500/25 py-1 overflow-hidden">
       <div class="led-marquee-track text-[11px] font-bold text-red-200 red-led-text tracking-wide">
         🔴 ยินดีต้อนรับสู่ FIGHTKYSHOP · ส่งไวทันใจใน 5–15 นาที · ซื้อครบทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% อัตโนมัติ! · โอนได้ทั้งพร้อมเพย์และ TrueMoney Wallet 🔴
       </div>
@@ -304,9 +306,9 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
     <!-- แบนเนอร์สถานะร้านกรอบไฟ LED สีแดงเรืองแสง -->
-    <div id="store-status-banner" class="glass-card red-led-box rounded-2xl p-4 border-2 border-red-500/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
+    <div id="store-status-banner" class="glass-card red-led-box rounded-2xl p-4 border border-red-500/45 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span id="store-status-dot" class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_12px_#34d399] shrink-0"></span>
+        <span id="store-status-dot" class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399] shrink-0"></span>
         <div>
           <h1 id="store-status-title" class="text-sm sm:text-base font-bold text-white">ร้านเปิดให้บริการ (SHOP OPEN) · ส่งไวใน 5–15 นาที</h1>
           <p id="store-status-desc" class="text-xs text-zinc-300">โปรโมชันพิเศษ: ซื้อครบทุกๆ 2 ชิ้น ลดเพิ่มทันที 5% อัตโนมัติ!</p>
@@ -330,14 +332,14 @@
     <div class="flex flex-col sm:flex-row gap-3">
       <div class="relative flex-1">
         <i data-lucide="search" class="w-4 h-4 text-red-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input id="search-input" type="text" oninput="renderShopItems()" placeholder="ค้นหาชื่อไอเทม หรือตัวละคร..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-red-500/40 text-sm text-white focus:outline-none focus:border-red-500 focus:shadow-[0_0_16px_rgba(239,68,68,0.35)] transition" />
+        <input id="search-input" type="text" oninput="renderShopItems()" placeholder="ค้นหาชื่อไอเทม หรือตัวละคร..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-red-500/25 text-sm text-white focus:outline-none focus:border-red-500/70 focus:shadow-[0_0_10px_rgba(239,68,68,0.22)] transition" />
       </div>
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-        <button type="button" onclick="setCategoryFilter('all', this)" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_16px_rgba(239,68,68,0.55)] shrink-0 transition">ทั้งหมด</button>
-        <button type="button" onclick="setCategoryFilter('character', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 shrink-0 transition">ตัวละคร</button>
-        <button type="button" onclick="setCategoryFilter('weapon', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 shrink-0 transition">อาวุธ</button>
-        <button type="button" onclick="setCategoryFilter('item', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 shrink-0 transition">ไอเทมทั่วไป</button>
-        <button type="button" onclick="setCategoryFilter('gamepass', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 shrink-0 transition">เกมพาซ</button>
+        <button type="button" onclick="setCategoryFilter('all', this)" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_10px_rgba(239,68,68,0.35)] shrink-0 transition">ทั้งหมด</button>
+        <button type="button" onclick="setCategoryFilter('character', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/40 shrink-0 transition">ตัวละคร</button>
+        <button type="button" onclick="setCategoryFilter('weapon', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/40 shrink-0 transition">อาวุธ</button>
+        <button type="button" onclick="setCategoryFilter('item', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/40 shrink-0 transition">ไอเทมทั่วไป</button>
+        <button type="button" onclick="setCategoryFilter('gamepass', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/40 shrink-0 transition">เกมพาซ</button>
       </div>
     </div>
 
@@ -347,7 +349,7 @@
     </div>
 
     <!-- กล่องขอไอเทมเพิ่มเติม -->
-    <div class="glass-card rounded-2xl p-5 border border-red-500/40 shadow-[0_0_24px_rgba(239,68,68,0.18)]">
+    <div class="glass-card rounded-2xl p-5 border border-red-500/25 shadow-[0_0_15px_rgba(239,68,68,0.11)]">
       <h2 class="text-sm sm:text-base font-bold text-red-400 red-led-text flex items-center gap-2 mb-2">
         <i data-lucide="sparkles" class="w-4 h-4"></i>
         <span>หาของชิ้นไหนไม่เจอ? พิมพ์บอกแอดมินให้หามาลงได้!</span>
@@ -355,7 +357,7 @@
       <form onsubmit="submitItemRequest(event)" class="flex flex-col sm:flex-row gap-2.5">
         <input id="req-item-name" type="text" required placeholder="ชื่อไอเทม / ตัวละครที่อยากได้..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500" />
         <input id="req-customer-name" type="text" placeholder="ชื่อติดต่อกลับ (เช่น @Roblox หรือ Discord)" class="sm:w-60 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500" />
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-xs sm:text-sm shadow-[0_0_16px_rgba(239,68,68,0.4)] transition shrink-0">
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-xs sm:text-sm shadow-[0_0_10px_rgba(239,68,68,0.25)] transition shrink-0">
           ส่งคำขอ
         </button>
       </form>
@@ -363,9 +365,9 @@
 
   </main>
 
-  <!-- Modal ตะกร้าสินค้า & ชำระเงิน (นำยอดรวมสินค้าและยอดโอนสุทธิออกเรียบร้อย) -->
+  <!-- Modal ตะกร้าสินค้า & ชำระเงิน (บังคับแนบสลิปก่อนยืนยัน) -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col border border-red-500/50 shadow-2xl">
+    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col border border-red-500/35 shadow-2xl">
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <h3 class="text-base font-bold text-white flex items-center gap-2">
           <i data-lucide="shopping-bag" class="w-5 h-5 text-red-400"></i>
@@ -411,8 +413,8 @@
 
           <div id="promptpay-box" class="p-4 rounded-2xl bg-white text-zinc-900 text-center space-y-2">
             <p class="text-xs font-extrabold text-blue-900">สแกน QR Code พร้อมเพย์ (093-217-8514)</p>
-            <img id="promptpay-qr-img" src="https://promptpay.io/0932178514.png" alt="PromptPay QR" class="w-44 h-44 mx-auto rounded-lg border border-zinc-200" />
-            <p class="text-[11px] text-zinc-600">โอนแล้วกดปุ่ม <strong>"แจ้งโอนเงิน &amp; ยืนยันสั่งซื้อ"</strong> ด้านล่าง</p>
+            <img id="promptpay-qr-img" src="https://promptpay.io/0932178514.png" alt="PromptPay QR" class="w-40 h-40 mx-auto rounded-lg border border-zinc-200" />
+            <p class="text-[11px] text-zinc-600">โอนเงินแล้วแนบสลิปด้านล่างเพื่อยืนยันออเดอร์</p>
           </div>
 
           <div id="wallet-box" class="hidden p-4 rounded-2xl bg-gradient-to-br from-orange-500/15 to-amber-500/10 border border-orange-400/40 text-center space-y-2">
@@ -422,14 +424,43 @@
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               <span>คัดลอกเบอร์วอเลท</span>
             </button>
-            <p class="text-[11px] text-zinc-300 pt-1">โอนเข้าเบอร์นี้ แล้วกดยืนยันด้านล่างได้เลยครับ</p>
+            <p class="text-[11px] text-zinc-300 pt-1">โอนเข้าเบอร์นี้ แล้วแนบสลิปด้านล่างเพื่อยืนยันออเดอร์</p>
+          </div>
+        </div>
+
+        <!-- ช่องแนบสลิปโอนเงิน (บังคับแนบก่อนกดยืนยัน) -->
+        <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-red-500/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-white flex items-center gap-1.5">
+              <i data-lucide="image-plus" class="w-4 h-4 text-red-400"></i>
+              <span>แนบสลิปหลักฐานการโอนเงิน *</span>
+            </label>
+            <span id="slip-badge-status" class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 text-[10px] font-bold">จำเป็นต้องแนบ</span>
+          </div>
+
+          <input id="slip-file-input" type="file" accept="image/*" onchange="handleSlipSelected(event)" class="hidden" />
+
+          <div id="slip-upload-dropzone" onclick="document.getElementById('slip-file-input').click()" class="cursor-pointer border-2 border-dashed border-zinc-700 hover:border-red-500/70 rounded-xl p-4 text-center transition bg-zinc-900/60">
+            <i data-lucide="upload-cloud" class="w-7 h-7 text-red-400 mx-auto mb-1"></i>
+            <p class="text-xs font-semibold text-zinc-200">แตะเพื่อเลือกรูปสลิปโอนเงิน</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">รองรับไฟล์รูปภาพ JPG, PNG</p>
+          </div>
+
+          <div id="slip-preview-wrapper" class="hidden relative rounded-xl overflow-hidden border border-emerald-500/50 bg-zinc-900">
+            <img id="slip-preview-img" src="" alt="ตัวอย่างสลิป" class="max-h-48 w-full object-contain mx-auto bg-black/50" />
+            <div class="p-2 bg-zinc-950/90 flex items-center justify-between border-t border-zinc-800">
+              <span id="slip-file-name" class="text-[11px] text-emerald-400 font-medium truncate max-w-[200px]">slip.jpg</span>
+              <button type="button" onclick="clearSlipFile()" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-[11px] font-bold transition">
+                เปลี่ยนรูป
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="p-4 border-t border-zinc-800">
-        <button id="confirm-order-btn" type="button" onclick="submitOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition">
-          แจ้งโอนเงิน &amp; ยืนยันสั่งซื้อ
+      <div class="p-4 border-t border-zinc-800 space-y-1.5">
+        <button id="confirm-order-btn" type="button" disabled onclick="submitOrder()" class="w-full py-3 rounded-xl bg-zinc-800 text-zinc-500 cursor-not-allowed font-extrabold text-sm transition">
+          กรุณาแนบสลิปก่อนยืนยันการโอน
         </button>
       </div>
     </div>
@@ -451,6 +482,7 @@
     let isShopClosed = false;
     let appliedPromo = null;
     let selectedPaymentMethod = 'PROMPTPAY';
+    let selectedSlipFile = null;
 
     let currentCustomer = null;
     let authMode = 'login';
@@ -503,6 +535,68 @@
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
 
+    // ==================== จัดการไฟล์สลิปโอนเงิน ====================
+    function updateConfirmButtonState() {
+      const btn = document.getElementById('confirm-order-btn');
+      const badge = document.getElementById('slip-badge-status');
+      if (selectedSlipFile) {
+        btn.disabled = false;
+        btn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition cursor-pointer';
+        btn.textContent = 'แจ้งโอนเงิน & ยืนยันสั่งซื้อ';
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+        badge.textContent = '✓ แนบสลิปแล้ว';
+      } else {
+        btn.disabled = true;
+        btn.className = 'w-full py-3 rounded-xl bg-zinc-800 text-zinc-500 cursor-not-allowed font-extrabold text-sm transition';
+        btn.textContent = 'กรุณาแนบสลิปก่อนยืนยันการโอน';
+        badge.className = 'px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 text-[10px] font-bold';
+        badge.textContent = 'จำเป็นต้องแนบ';
+      }
+    }
+
+    function handleSlipSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('กรุณาเลือกไฟล์รูปภาพเท่านั้น', 'warning');
+        return;
+      }
+      selectedSlipFile = file;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('slip-preview-img').src = e.target.result;
+        document.getElementById('slip-file-name').textContent = file.name;
+        document.getElementById('slip-upload-dropzone').classList.add('hidden');
+        document.getElementById('slip-preview-wrapper').classList.remove('hidden');
+        updateConfirmButtonState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSlipFile() {
+      selectedSlipFile = null;
+      document.getElementById('slip-file-input').value = '';
+      document.getElementById('slip-preview-img').src = '';
+      document.getElementById('slip-preview-wrapper').classList.add('hidden');
+      document.getElementById('slip-upload-dropzone').classList.remove('hidden');
+      updateConfirmButtonState();
+    }
+
+    async function uploadSlipToImgBB(file) {
+      if (!SHOP_CONFIG.IMGBB_API_KEY) return null;
+      const formData = new FormData();
+      formData.append('image', file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${SHOP_CONFIG.IMGBB_API_KEY}`, {
+        method: 'POST',
+        body: formData
+      });
+      const json = await res.json();
+      if (json && json.success && json.data && json.data.url) {
+        return json.data.url;
+      }
+      return null;
+    }
+
     // ==================== ระบบสมาชิกหน้าร้าน ====================
     function usernameToFakeEmail(username) {
       const clean = username.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
@@ -531,7 +625,7 @@
 
       if (currentCustomer) {
         navArea.innerHTML = `
-          <button type="button" onclick="openMyOrdersModal()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/50 text-xs font-bold text-red-300 flex items-center gap-1.5 shadow-[0_0_12px_rgba(239,68,68,0.25)] transition">
+          <button type="button" onclick="openMyOrdersModal()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-xs font-bold text-red-300 flex items-center gap-1.5 shadow-[0_0_8px_rgba(239,68,68,0.15)] transition">
             <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
             <span class="max-w-[95px] sm:max-w-[140px] truncate">@${currentCustomer.roblox_username}</span>
           </button>
@@ -544,7 +638,7 @@
         if (reqInput && !reqInput.value) reqInput.value = '@' + currentCustomer.roblox_username;
       } else {
         navArea.innerHTML = `
-          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-500/40 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 shadow-[0_0_12px_rgba(239,68,68,0.2)] transition">
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-500/30 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 shadow-[0_0_8px_rgba(239,68,68,0.12)] transition">
             <i data-lucide="user" class="w-3.5 h-3.5 text-red-400"></i>
             <span>เข้าสู่ระบบ</span>
           </button>
@@ -575,11 +669,11 @@
       const submitBtn = document.getElementById('auth-submit-btn');
 
       if (mode === 'login') {
-        btnLogin.className = 'py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_12px_rgba(239,68,68,0.4)] transition';
+        btnLogin.className = 'py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_8px_rgba(239,68,68,0.25)] transition';
         btnReg.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
         submitBtn.textContent = 'เข้าสู่ระบบ';
       } else {
-        btnReg.className = 'py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_12px_rgba(239,68,68,0.4)] transition';
+        btnReg.className = 'py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_8px_rgba(239,68,68,0.25)] transition';
         btnLogin.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition';
         submitBtn.textContent = 'สมัครสมาชิกและเข้าสู่ระบบ';
       }
@@ -728,7 +822,7 @@
         if (settings && settings.force_closed) {
           isShopClosed = true;
           const banner = document.getElementById('store-status-banner');
-          banner.className = 'glass-card red-led-box rounded-2xl p-4 border-2 border-red-500 bg-red-950/45 flex flex-col md:flex-row md:items-center justify-between gap-3';
+          banner.className = 'glass-card red-led-box rounded-2xl p-4 border border-red-500/70 bg-red-950/45 flex flex-col md:flex-row md:items-center justify-between gap-3';
           document.getElementById('store-status-dot').className = 'w-3 h-3 rounded-full bg-red-500 animate-ping shrink-0';
           document.getElementById('store-status-title').textContent = 'ร้านปิดให้บริการชั่วคราว (SHOP CLOSED)';
           document.getElementById('store-status-desc').textContent = 'ขณะนี้แอดมินงดรับออเดอร์ชั่วคราว สามารถเลือกดูสินค้าไว้ก่อนได้ครับ';
@@ -743,9 +837,9 @@
     function setCategoryFilter(cat, btnEl) {
       currentCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(b => {
-        b.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 shrink-0 transition';
+        b.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/40 shrink-0 transition';
       });
-      btnEl.className = 'cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_16px_rgba(239,68,68,0.55)] shrink-0 transition';
+      btnEl.className = 'cat-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-[0_0_10px_rgba(239,68,68,0.35)] shrink-0 transition';
       renderShopItems();
     }
 
@@ -767,9 +861,9 @@
       grid.innerHTML = filtered.map(item => {
         const outOfStock = (item.stock ?? 0) <= 0;
         return `
-          <div class="glass-card red-led-card rounded-2xl p-3.5 border ${outOfStock ? 'border-zinc-800 opacity-60' : 'border-red-500/45'} flex flex-col justify-between gap-3">
+          <div class="glass-card red-led-card rounded-2xl p-3.5 border ${outOfStock ? 'border-zinc-800 opacity-60' : 'border-red-500/30'} flex flex-col justify-between gap-3">
             <div>
-              <div class="relative aspect-square rounded-xl bg-zinc-900 border border-red-500/25 flex items-center justify-center overflow-hidden mb-3">
+              <div class="relative aspect-square rounded-xl bg-zinc-900 border border-red-500/20 flex items-center justify-center overflow-hidden mb-3">
                 ${item.image_url
                   ? `<img src="${item.image_url}" alt="${item.name}" class="w-full h-full object-cover" />`
                   : `<span class="text-5xl">${item.emoji || '📦'}</span>`
@@ -782,7 +876,7 @@
               <p class="text-base font-extrabold text-emerald-400 mt-0.5">฿${item.price}</p>
             </div>
 
-            <button type="button" ${outOfStock ? 'disabled' : `onclick="addToCart(${item.id})"`} class="w-full py-2.5 rounded-xl font-bold text-xs transition ${outOfStock ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white shadow-[0_0_14px_rgba(239,68,68,0.4)]'}">
+            <button type="button" ${outOfStock ? 'disabled' : `onclick="addToCart(${item.id})"`} class="w-full py-2.5 rounded-xl font-bold text-xs transition ${outOfStock ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed' : 'bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white shadow-[0_0_9px_rgba(239,68,68,0.25)]'}">
               ${outOfStock ? 'สินค้าหมดชั่วคราว' : '+ ใส่ตะกร้า'}
             </button>
           </div>
@@ -817,6 +911,7 @@
         if (!input.value) input.value = currentCustomer.roblox_username;
       }
       renderCartModal();
+      updateConfirmButtonState();
       const modal = document.getElementById('cart-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -908,11 +1003,20 @@
       const robloxUser = document.getElementById('checkout-roblox-user').value.trim().replace(/^@+/, '');
       if (!robloxUser) return showToast('กรุณากรอกชื่อตัวละคร Roblox ของคุณ', 'warning');
 
+      if (!selectedSlipFile) {
+        return showToast('กรุณาแนบสลิปหลักฐานการโอนเงินก่อนกดยืนยันครับ', 'warning');
+      }
+
       const btn = document.getElementById('confirm-order-btn');
       btn.disabled = true;
-      btn.textContent = 'กำลังบันทึกออเดอร์...';
+      btn.textContent = 'กำลังอัปโหลดสลิปและบันทึกออเดอร์...';
 
       try {
+        let slipUrl = null;
+        try {
+          slipUrl = await uploadSlipToImgBB(selectedSlipFile);
+        } catch (uploadErr) {}
+
         const { total } = calculatePricing();
         const orderCode = 'FK-' + Math.floor(100000 + Math.random() * 900000);
         const itemsSummary = cart.map(c => `${c.name} x${c.qty}`).join(', ');
@@ -924,6 +1028,7 @@
           total_amount: total,
           payment_method: selectedPaymentMethod,
           promo_used: appliedPromo ? appliedPromo.code : null,
+          slip_url: slipUrl || 'แนบสลิปแล้ว',
           status: 'pending'
         }]);
 
@@ -941,17 +1046,22 @@
         }
 
         if (SHOP_CONFIG.DISCORD_WEBHOOK && SHOP_CONFIG.DISCORD_WEBHOOK.startsWith('http')) {
+          const webhookPayload = {
+            content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💳 ช่องทางโอน: ${selectedPaymentMethod}\n💰 ยอดคำนวณ: **฿${total}**${slipUrl ? `\n🧾 สลิปโอนเงิน: ${slipUrl}` : ''}`
+          };
+          if (slipUrl) {
+            webhookPayload.embeds = [{ image: { url: slipUrl }, color: 15548997 }];
+          }
           fetch(SHOP_CONFIG.DISCORD_WEBHOOK, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💳 ช่องทางโอน: ${selectedPaymentMethod}\n💰 ยอดโอน: **฿${total}**`
-            })
+            body: JSON.stringify(webhookPayload)
           }).catch(() => {});
         }
 
         cart = [];
         appliedPromo = null;
+        clearSlipFile();
         updateCartBadge();
         closeCartModal();
         openThankYouModal(orderCode);
@@ -959,8 +1069,7 @@
       } catch (err) {
         showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'แจ้งโอนเงิน & ยืนยันสั่งซื้อ';
+        updateConfirmButtonState();
       }
     }
 
