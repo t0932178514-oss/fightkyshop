@@ -163,7 +163,7 @@
           <i data-lucide="user-check" class="w-6 h-6"></i>
         </div>
         <h3 class="text-lg font-bold text-white">ระบบสมาชิก FIGHTKY<span class="text-emerald-400">SHOP</span></h3>
-        <p class="text-xs text-zinc-400 mt-0.5">ล็อกอินครั้งเดียว จำชื่อ @Roblox และเช็กสถานะออเดอร์ได้ทันที</p>
+        <p class="text-xs text-zinc-400 mt-0.5">ล็อกอินเพื่อดูประวัติการซื้อและประวัติแจ้งหาของของคุณ</p>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-zinc-900 border border-zinc-800 mb-4">
@@ -192,19 +192,19 @@
     </div>
   </div>
 
-  <!-- 1. Modal ประวัติการซื้อขาย (Purchase History) -->
+  <!-- 1. Modal ประวัติการซื้อขายของฉันเท่านั้น (Private Purchase History) -->
   <div id="my-orders-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
     <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-red-500/35 shadow-2xl">
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2">
             <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
-            <span>ประวัติการซื้อขาย</span>
+            <span>ประวัติการซื้อขายของฉัน</span>
           </h3>
-          <p id="my-orders-subtitle" class="text-xs text-zinc-400 mt-0.5">ตรวจสอบสถานะการจัดส่งไอเทมของคุณ</p>
+          <p id="my-orders-subtitle" class="text-xs text-zinc-400 mt-0.5">แสดงเฉพาะประวัติการสั่งซื้อในบัญชีของคุณ</p>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="loadMyOrders()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-400 transition" title="รีเฟรชสถานะ">
+          <button id="refresh-orders-btn" type="button" onclick="loadMyOrders()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-400 transition" title="รีเฟรชสถานะ">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
           <button type="button" onclick="closeMyOrdersModal()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
@@ -213,21 +213,11 @@
         </div>
       </div>
 
-      <!-- ช่องค้นหาประวัติการซื้อขายด้วยชื่อ Roblox -->
-      <div class="px-5 pt-4 pb-2">
-        <div class="flex gap-2">
-          <input id="search-order-username" type="text" placeholder="พิมพ์ชื่อ @Roblox เพื่อค้นหาประวัติการซื้อ..." class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
-          <button type="button" onclick="loadMyOrders()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition shrink-0">
-            ค้นหา
-          </button>
-        </div>
-      </div>
-
-      <div id="my-orders-list" class="p-5 pt-2 overflow-y-auto space-y-3 flex-1">
+      <div id="my-orders-list" class="p-5 overflow-y-auto space-y-3 flex-1">
         <div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดรายการสั่งซื้อ...</div>
       </div>
 
-      <div id="my-orders-footer" class="p-4 border-t border-zinc-800 flex items-center justify-between bg-zinc-950/50 rounded-b-3xl">
+      <div class="p-4 border-t border-zinc-800 flex items-center justify-between bg-zinc-950/50 rounded-b-3xl">
         <button id="logout-btn-in-orders" type="button" onclick="logoutCustomer()" class="hidden px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-semibold items-center gap-1.5 transition">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span>ออกจากระบบ</span>
@@ -239,19 +229,19 @@
     </div>
   </div>
 
-  <!-- 2. Modal ประวัติแจ้งแอดมินหาของ (Item Request History) -->
+  <!-- 2. Modal ประวัติแจ้งแอดมินหาของของฉันเท่านั้น (Private Item Request History) -->
   <div id="request-history-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
     <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-red-500/35 shadow-2xl">
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2">
             <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
-            <span>ประวัติแจ้งแอดมินหาของ</span>
+            <span>ประวัติแจ้งแอดมินหาของของฉัน</span>
           </h3>
-          <p class="text-xs text-zinc-400 mt-0.5">รายการไอเทมที่ลูกค้าแจ้งให้แอดมินหามาลงร้าน</p>
+          <p id="my-requests-subtitle" class="text-xs text-zinc-400 mt-0.5">แสดงเฉพาะรายการที่คุณแจ้งให้แอดมินหาของ</p>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="loadRequestHistory()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 transition" title="รีเฟรชรายการ">
+          <button id="refresh-requests-btn" type="button" onclick="loadRequestHistory()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 transition" title="รีเฟรชรายการ">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
           <button type="button" onclick="closeRequestHistoryModal()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
@@ -260,11 +250,7 @@
         </div>
       </div>
 
-      <div class="px-5 pt-4 pb-2">
-        <input id="search-req-input" type="text" oninput="renderRequestHistoryList()" placeholder="ค้นหาชื่อไอเทม หรือชื่อผู้แจ้ง..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white focus:outline-none focus:border-amber-400" />
-      </div>
-
-      <div id="request-history-list" class="p-5 pt-2 overflow-y-auto space-y-2.5 flex-1">
+      <div id="request-history-list" class="p-5 overflow-y-auto space-y-2.5 flex-1">
         <div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการแจ้งหาของ...</div>
       </div>
 
@@ -447,7 +433,7 @@
 
     <!-- ช่องหัวข้อ 3 ปุ่มให้กดเข้าไปดูได้ -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <!-- ช่องที่ 1: ประวัติการซื้อขาย -->
+      <!-- ช่องที่ 1: ประวัติการซื้อขาย (ดูได้เฉพาะของตัวเอง) -->
       <button type="button" onclick="openMyOrdersModal()" class="glass-card red-led-card rounded-2xl p-4 border border-emerald-500/35 hover:border-emerald-400 text-left flex items-center gap-3.5 group transition">
         <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
           <i data-lucide="shopping-bag" class="w-5 h-5"></i>
@@ -457,11 +443,11 @@
             <h2 class="text-sm font-bold text-white group-hover:text-emerald-300 transition">ประวัติการซื้อขาย</h2>
             <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-emerald-400 transition"></i>
           </div>
-          <p class="text-[11px] text-zinc-400 truncate mt-0.5">เช็กสถานะออเดอร์และรายการที่สั่งซื้อ</p>
+          <p class="text-[11px] text-zinc-400 truncate mt-0.5">ดูรายการสั่งซื้อและสถานะของฉัน</p>
         </div>
       </button>
 
-      <!-- ช่องที่ 2: ประวัติแจ้งแอดมินหาของ -->
+      <!-- ช่องที่ 2: ประวัติแจ้งแอดมินหาของ (ดูได้เฉพาะของตัวเอง) -->
       <button type="button" onclick="openRequestHistoryModal()" class="glass-card red-led-card rounded-2xl p-4 border border-amber-400/35 hover:border-amber-400 text-left flex items-center gap-3.5 group transition">
         <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -471,7 +457,7 @@
             <h2 class="text-sm font-bold text-white group-hover:text-amber-300 transition">ประวัติแจ้งแอดมินหาของ</h2>
             <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-amber-300 transition"></i>
           </div>
-          <p class="text-[11px] text-zinc-400 truncate mt-0.5">ดูรายการขอไอเทมและสถานะการหาของ</p>
+          <p class="text-[11px] text-zinc-400 truncate mt-0.5">ดูรายการขอไอเทมของฉัน</p>
         </div>
       </button>
 
@@ -521,7 +507,7 @@
           <span>หาของชิ้นไหนไม่เจอ? พิมพ์บอกแอดมินให้หามาลงได้!</span>
         </h2>
         <button type="button" onclick="openRequestHistoryModal()" class="text-[11px] font-semibold text-amber-300 hover:underline shrink-0">
-          ดูประวัติที่แจ้ง &rarr;
+          ประวัติของฉัน &rarr;
         </button>
       </div>
       <form onsubmit="submitItemRequest(event)" class="flex flex-col sm:flex-row gap-2.5">
@@ -653,7 +639,6 @@
     let appliedPromo = null;
     let selectedPaymentMethod = 'PROMPTPAY';
     let selectedSlipFile = null;
-    let allItemRequests = [];
 
     let currentCustomer = null;
     let authMode = 'login';
@@ -907,26 +892,51 @@
       if (db) await db.auth.signOut();
       currentCustomer = null;
       document.getElementById('checkout-roblox-user').value = '';
-      document.getElementById('search-order-username').value = '';
+      document.getElementById('req-customer-name').value = '';
       renderCustomerNav();
       closeMyOrdersModal();
+      closeRequestHistoryModal();
       showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
     }
 
-    // ==================== 1. ประวัติการซื้อขาย ====================
+    function renderLoginRequiredBox(listEl, modalToCloseFn, descriptionText) {
+      listEl.innerHTML = `
+        <div class="py-8 px-4 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center mx-auto">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <div class="space-y-1">
+            <p class="text-sm font-bold text-white">กรุณาเข้าสู่ระบบก่อนดูประวัติส่วนตัว</p>
+            <p class="text-xs text-zinc-400">${descriptionText}</p>
+          </div>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" onclick="${modalToCloseFn}(); openAuthModal('login')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-xs transition">
+              เข้าสู่ระบบ
+            </button>
+            <button type="button" onclick="${modalToCloseFn}(); openAuthModal('register')" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs transition">
+              สมัครสมาชิก
+            </button>
+          </div>
+        </div>
+      `;
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+
+    // ==================== 1. ประวัติการซื้อขาย (ดูได้เฉพาะของตัวเอง) ====================
     function openMyOrdersModal() {
-      const searchInput = document.getElementById('search-order-username');
       const logoutBtn = document.getElementById('logout-btn-in-orders');
+      const refreshBtn = document.getElementById('refresh-orders-btn');
 
       if (currentCustomer) {
-        document.getElementById('my-orders-subtitle').textContent = `บัญชีสมาชิก: @${currentCustomer.roblox_username}`;
-        if (!searchInput.value) searchInput.value = currentCustomer.roblox_username;
+        document.getElementById('my-orders-subtitle').textContent = `บัญชีสมาชิก: @${currentCustomer.roblox_username} (แสดงเฉพาะของฉัน)`;
         logoutBtn.classList.remove('hidden');
         logoutBtn.classList.add('flex');
+        refreshBtn.classList.remove('hidden');
       } else {
-        document.getElementById('my-orders-subtitle').textContent = 'พิมพ์ชื่อ @Roblox เพื่อเช็กสถานะหรือดูรายการสั่งซื้อล่าสุด';
+        document.getElementById('my-orders-subtitle').textContent = 'เข้าสู่ระบบด้วยชื่อ @Roblox เพื่อดูประวัติการซื้อของฉัน';
         logoutBtn.classList.add('hidden');
         logoutBtn.classList.remove('flex');
+        refreshBtn.classList.add('hidden');
       }
 
       const modal = document.getElementById('my-orders-modal');
@@ -945,15 +955,20 @@
     async function loadMyOrders() {
       if (!db) return;
       const list = document.getElementById('my-orders-list');
-      const searchUser = document.getElementById('search-order-username').value.trim().replace(/^@+/, '');
-      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการซื้อขาย...</div>`;
 
-      let query = db.from('orders').select('*').order('id', { ascending: false }).limit(30);
-      if (searchUser) {
-        query = query.ilike('roblox_username', `%${searchUser}%`);
+      if (!currentCustomer) {
+        renderLoginRequiredBox(list, 'closeMyOrdersModal', 'เพื่อความเป็นส่วนตัว ระบบอนุญาตให้ดูเฉพาะประวัติการซื้อขายในบัญชีของคุณเองเท่านั้น');
+        return;
       }
 
-      const { data, error } = await query;
+      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการซื้อขายของ @${currentCustomer.roblox_username}...</div>`;
+
+      const { data, error } = await db
+        .from('orders')
+        .select('*')
+        .ilike('roblox_username', currentCustomer.roblox_username)
+        .order('id', { ascending: false })
+        .limit(50);
 
       if (error) {
         list.innerHTML = `<div class="text-center text-red-400 text-xs py-6">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
@@ -961,7 +976,7 @@
       }
 
       if (!data || !data.length) {
-        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">${searchUser ? `ไม่พบประวัติการสั่งซื้อของ @${searchUser}` : 'ยังไม่มีประวัติการสั่งซื้อในระบบ'}</div>`;
+        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">ยังไม่มีประวัติการสั่งซื้อในชื่อ @${currentCustomer.roblox_username}</div>`;
         return;
       }
 
@@ -973,7 +988,7 @@
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-amber-300">${o.order_code || '#' + o.id}</span>
-                <span class="text-[11px] font-semibold text-zinc-400">@${o.roblox_username || '-'}</span>
+                <span class="text-[11px] font-semibold text-zinc-400">@${o.roblox_username}</span>
               </div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">
                 ${isPending ? '⏳ รอส่งไอเทม' : '✓ ส่งสำเร็จแล้ว'}
@@ -989,8 +1004,18 @@
       }).join('');
     }
 
-    // ==================== 2. ประวัติแจ้งแอดมินหาของ ====================
+    // ==================== 2. ประวัติแจ้งแอดมินหาของ (ดูได้เฉพาะของตัวเอง) ====================
     function openRequestHistoryModal() {
+      const refreshBtn = document.getElementById('refresh-requests-btn');
+
+      if (currentCustomer) {
+        document.getElementById('my-requests-subtitle').textContent = `บัญชีสมาชิก: @${currentCustomer.roblox_username} (แสดงเฉพาะของฉัน)`;
+        refreshBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('my-requests-subtitle').textContent = 'เข้าสู่ระบบด้วยชื่อ @Roblox เพื่อดูประวัติแจ้งหาของของคุณ';
+        refreshBtn.classList.add('hidden');
+      }
+
       const modal = document.getElementById('request-history-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1007,38 +1032,33 @@
     async function loadRequestHistory() {
       if (!db) return;
       const list = document.getElementById('request-history-list');
-      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการแจ้งหาของ...</div>`;
 
+      if (!currentCustomer) {
+        renderLoginRequiredBox(list, 'closeRequestHistoryModal', 'เพื่อความเป็นส่วนตัว ระบบอนุญาตให้ดูเฉพาะรายการแจ้งหาของในบัญชีของคุณเองเท่านั้น');
+        return;
+      }
+
+      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการแจ้งหาของของ @${currentCustomer.roblox_username}...</div>`;
+
+      const uname = currentCustomer.roblox_username.toLowerCase();
       const { data, error } = await db
         .from('item_requests')
         .select('*')
+        .or(`customer_name.ilike.${uname},customer_name.ilike.@${uname}`)
         .order('id', { ascending: false })
-        .limit(40);
+        .limit(50);
 
       if (error) {
         list.innerHTML = `<div class="text-center text-red-400 text-xs py-6">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
         return;
       }
 
-      allItemRequests = data || [];
-      renderRequestHistoryList();
-    }
-
-    function renderRequestHistoryList() {
-      const list = document.getElementById('request-history-list');
-      const keyword = (document.getElementById('search-req-input').value || '').trim().toLowerCase();
-
-      const filtered = allItemRequests.filter(r =>
-        (r.requested_item || '').toLowerCase().includes(keyword) ||
-        (r.customer_name || '').toLowerCase().includes(keyword)
-      );
-
-      if (!filtered.length) {
-        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">ยังไม่มีรายการแจ้งหาของในระบบ</div>`;
+      if (!data || !data.length) {
+        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">ยังไม่มีรายการแจ้งหาของในชื่อ @${currentCustomer.roblox_username}</div>`;
         return;
       }
 
-      list.innerHTML = filtered.map(r => {
+      list.innerHTML = data.map(r => {
         const isDone = r.status === 'done' || r.status === 'completed';
         const timeStr = r.created_at ? new Date(r.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '';
         return `
@@ -1050,7 +1070,7 @@
               </span>
             </div>
             <div class="flex items-center justify-between text-[11px] text-zinc-400">
-              <span>ผู้แจ้ง: ${r.customer_name || 'ลูกค้าหน้าร้าน'}</span>
+              <span>ผู้แจ้ง: ${r.customer_name}</span>
               <span>${timeStr}</span>
             </div>
           </div>
@@ -1351,12 +1371,18 @@
       e.preventDefault();
       if (!db) return;
       const requested_item = document.getElementById('req-item-name').value.trim();
-      const customer_name = document.getElementById('req-customer-name').value.trim() || (currentCustomer ? '@' + currentCustomer.roblox_username : 'ลูกค้าหน้าร้าน');
+      const typedContact = document.getElementById('req-customer-name').value.trim();
+      const customer_name = currentCustomer
+        ? '@' + currentCustomer.roblox_username
+        : (typedContact || 'ลูกค้าหน้าร้าน');
 
       const { error } = await db.from('item_requests').insert([{ requested_item, customer_name, status: 'pending' }]);
       if (error) return showToast('ส่งคำขอไม่สำเร็จ', 'error');
 
       e.target.reset();
+      if (currentCustomer) {
+        document.getElementById('req-customer-name').value = '@' + currentCustomer.roblox_username;
+      }
       showToast('ส่งคำขอให้แอดมินเรียบร้อยแล้ว!', 'success');
     }
 
