@@ -356,7 +356,7 @@
         <p class="text-[11px] font-bold text-sky-300 uppercase tracking-wide">🎮 ขั้นตอนรับของในเกม Roblox</p>
         <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-950/90 border border-sky-500/45">
           <span class="text-base sm:text-lg font-extrabold text-amber-300 tracking-wide select-all">@solazd5zda</span>
-          <button type="button" onclick="copyTextValue('solazd5zsa', 'ชื่อตัวละคร @solazd5zda')" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 font-extrabold text-xs inline-flex items-center gap-1 shrink-0 transition">
+          <button type="button" onclick="copyTextValue('solazd5zda', 'ชื่อตัวละคร @solazd5zda')" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 font-extrabold text-xs inline-flex items-center gap-1 shrink-0 transition">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>คัดลอกชื่อ</span>
           </button>
@@ -1590,6 +1590,16 @@
 
       const { error } = await db.from('item_requests').insert([{ requested_item, customer_name, status: 'pending' }]);
       if (error) return showToast('ส่งคำขอไม่สำเร็จ', 'error');
+
+      if (SHOP_CONFIG.DISCORD_WEBHOOK && SHOP_CONFIG.DISCORD_WEBHOOK.startsWith('http')) {
+        fetch(SHOP_CONFIG.DISCORD_WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: `✨ **มีลูกค้าแจ้งให้แอดมินหาของ!**\n📦 สิ่งที่อยากได้: **${requested_item}**\n👤 ผู้แจ้ง / ช่องทางติดต่อ: \`${customer_name}\``
+          })
+        }).catch(() => {});
+      }
 
       e.target.reset();
       if (currentCustomer) {
