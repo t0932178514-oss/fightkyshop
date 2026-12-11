@@ -27,7 +27,7 @@
       min-height: 100vh;
     }
     .glass-card {
-      background: rgba(16, 22, 32, 0.92);
+      background: rgba(16, 22, 32, 0.94);
       backdrop-filter: blur(16px);
     }
 
@@ -160,7 +160,7 @@
   <!-- ================================================================== -->
 
   <!-- Toast แจ้งเตือน -->
-  <div id="toast-container" class="fixed top-24 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
+  <div id="toast-container" class="fixed top-24 left-0 right-0 mx-auto z-[90] w-[92%] max-w-sm pointer-events-none flex flex-col items-center gap-2"></div>
 
   <!-- Modal สมัครสมาชิก / เข้าสู่ระบบลูกค้า -->
   <div id="auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
@@ -524,30 +524,30 @@
 
   </main>
 
-  <!-- ==================== หน้าต่างตะกร้า & ชำระเงินแบบลอยด้านล่าง (Floating Bottom Sheet) ==================== -->
-  <div id="floating-checkout-dock" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[60] w-[95%] max-w-4xl animate-float-up">
+  <!-- ==================== หน้าต่างตะกร้า & ชำระเงินแบบลอยด้านล่าง (จัดกึ่งกลางพอดีจอ) ==================== -->
+  <div id="floating-checkout-dock" class="hidden fixed bottom-3 left-0 right-0 mx-auto z-[60] w-[94%] max-w-4xl animate-float-up">
     <div class="glass-card blue-led-box rounded-3xl border border-sky-400/60 shadow-[0_-10px_40px_rgba(2,132,199,0.35)] overflow-hidden">
 
       <!-- แถบหัวลอยด้านล่าง (คลิกเพื่อย่อ/ขยายได้) -->
-      <div onclick="toggleFloatingCheckout()" class="cursor-pointer px-4 py-3 bg-gradient-to-r from-sky-950/90 via-zinc-950/95 to-blue-950/90 border-b border-sky-500/30 flex items-center justify-between gap-2 select-none">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-300 flex items-center justify-center shrink-0">
+      <div onclick="toggleFloatingCheckout()" class="cursor-pointer px-3.5 sm:px-4 py-3 bg-gradient-to-r from-sky-950/90 via-zinc-950/95 to-blue-950/90 border-b border-sky-500/30 flex items-center justify-between gap-2 select-none">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-300 flex items-center justify-center shrink-0">
             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="text-xs sm:text-sm font-extrabold text-white truncate">ตะกร้าสินค้า &amp; โอนเงิน</span>
-              <span id="float-summary-badge" class="px-2 py-0.5 rounded-full bg-sky-500/25 border border-sky-400/40 text-sky-300 text-[11px] font-bold shrink-0">0 ชิ้น</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-extrabold text-white truncate">ตะกร้า &amp; โอนเงิน</span>
+              <span id="float-summary-badge" class="px-2 py-0.5 rounded-full bg-sky-500/25 border border-sky-400/40 text-sky-300 text-[10px] sm:text-[11px] font-bold shrink-0">0 ชิ้น</span>
             </div>
             <p id="float-mini-items" class="text-[11px] text-zinc-400 truncate">แตะเพื่อกรอกชื่อ โอนเงิน และแนบสลิป</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="event.stopPropagation(); clearCartAll()" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-500/20 border border-zinc-700 hover:border-red-500/40 text-[11px] text-zinc-400 hover:text-red-300 transition">
             ล้าง
           </button>
-          <button type="button" id="float-toggle-btn" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs flex items-center gap-1 shadow-[0_0_10px_rgba(14,165,233,0.4)] transition">
+          <button type="button" id="float-toggle-btn" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs flex items-center gap-1 shadow-[0_0_10px_rgba(14,165,233,0.4)] transition">
             <span id="float-toggle-text">ย่อลง</span>
             <i id="float-toggle-icon" data-lucide="chevron-down" class="w-4 h-4"></i>
           </button>
@@ -555,19 +555,19 @@
       </div>
 
       <!-- เนื้อหาข้างในหน้าต่างลอย (รายการสินค้า + โอนเงิน + แนบสลิป) -->
-      <div id="floating-checkout-body" class="p-4 sm:p-5 max-h-[72vh] overflow-y-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div id="floating-checkout-body" class="p-4 sm:p-5 max-h-[70vh] overflow-y-auto overflow-x-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           <!-- ฝั่งซ้าย: รายการสินค้า + ชื่อ Roblox + โค้ดส่วนลด -->
-          <div class="space-y-3.5">
+          <div class="space-y-3.5 min-w-0">
             <div>
               <label class="block text-xs font-bold text-zinc-300 mb-1.5">1. รายการสินค้าที่เลือก</label>
               <div id="cart-items-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-bold text-zinc-300">2. ชื่อตัวละคร Roblox ที่จะรับของ (@Username) *</label>
-                <span id="guest-hint-badge" class="text-[10px] text-sky-400">สั่งได้ทันทีไม่ต้องสมัคร</span>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <label class="block text-xs font-bold text-zinc-300 truncate">2. ชื่อตัวละคร Roblox (@Username) *</label>
+                <span id="guest-hint-badge" class="text-[10px] text-sky-400 shrink-0">สั่งได้ทันที</span>
               </div>
               <input id="checkout-roblox-user" type="text" required placeholder="กรอกชื่อในเกม Roblox ให้ถูกต้อง" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white focus:outline-none focus:border-sky-500" />
             </div>
@@ -575,25 +575,25 @@
             <div>
               <label class="block text-xs font-bold text-zinc-300 mb-1">3. โค้ดส่วนลด (ถ้ามี)</label>
               <div class="flex gap-2">
-                <input id="promo-input" type="text" placeholder="กรอกโค้ดส่วนลด" class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs uppercase text-white focus:outline-none focus:border-amber-400" />
-                <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs transition">ใช้โค้ด</button>
+                <input id="promo-input" type="text" placeholder="กรอกโค้ดส่วนลด" class="min-w-0 flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs uppercase text-white focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs shrink-0 transition">ใช้โค้ด</button>
               </div>
               <p id="promo-status-text" class="text-[11px] text-emerald-400 mt-1 hidden"></p>
             </div>
           </div>
 
           <!-- ฝั่งขวา: ช่องทางโอนเงิน + แนบสลิป + ปุ่มยืนยัน -->
-          <div class="space-y-3.5">
+          <div class="space-y-3.5 min-w-0">
             <div class="space-y-2">
               <label class="block text-xs font-bold text-zinc-300">4. เลือกช่องทางการโอนเงิน</label>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="pay-tab-promptpay" onclick="switchPaymentMethod('PROMPTPAY')" class="py-2 px-3 rounded-xl border border-sky-500 bg-sky-500/15 text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="qr-code" class="w-4 h-4"></i>
-                  <span>พร้อมเพย์ QR</span>
+                <button type="button" id="pay-tab-promptpay" onclick="switchPaymentMethod('PROMPTPAY')" class="py-2 px-2.5 rounded-xl border border-sky-500 bg-sky-500/15 text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">พร้อมเพย์ QR</span>
                 </button>
-                <button type="button" id="pay-tab-wallet" onclick="switchPaymentMethod('TRUEMONEY_WALLET')" class="py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-orange-400/50 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="wallet" class="w-4 h-4 text-orange-400"></i>
-                  <span>TrueMoney วอเลท</span>
+                <button type="button" id="pay-tab-wallet" onclick="switchPaymentMethod('TRUEMONEY_WALLET')" class="py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-orange-400/50 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="wallet" class="w-4 h-4 text-orange-400 shrink-0"></i>
+                  <span class="truncate">TrueMoney วอเลท</span>
                 </button>
               </div>
 
@@ -616,7 +616,7 @@
                 </div>
 
                 <div class="p-2.5 rounded-xl bg-zinc-950/85 border border-orange-400/30 flex items-center justify-between gap-2">
-                  <div>
+                  <div class="min-w-0">
                     <span class="text-[10px] text-orange-300 font-semibold block">วอเลทเบอร์หลัก (1)</span>
                     <span class="text-base sm:text-lg font-extrabold text-white tracking-wider select-all">0932178514</span>
                   </div>
@@ -627,7 +627,7 @@
                 </div>
 
                 <div class="p-2.5 rounded-xl bg-zinc-950/85 border border-orange-400/30 flex items-center justify-between gap-2">
-                  <div>
+                  <div class="min-w-0">
                     <span class="text-[10px] text-orange-300 font-semibold block">วอเลทเบอร์สำรอง (2)</span>
                     <span class="text-base sm:text-lg font-extrabold text-white tracking-wider select-all">0933904769</span>
                   </div>
@@ -641,12 +641,12 @@
 
             <!-- ช่องแนบสลิปโอนเงิน -->
             <div class="p-3 rounded-2xl bg-zinc-950/90 border border-sky-500/35 space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <i data-lucide="image-plus" class="w-4 h-4 text-sky-400"></i>
-                  <span>5. แนบสลิปหลักฐานการโอนเงิน *</span>
+              <div class="flex items-center justify-between gap-1">
+                <label class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
+                  <i data-lucide="image-plus" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                  <span class="truncate">5. แนบสลิปหลักฐานการโอนเงิน *</span>
                 </label>
-                <span id="slip-badge-status" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">จำเป็นต้องแนบ</span>
+                <span id="slip-badge-status" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold shrink-0">จำเป็นต้องแนบ</span>
               </div>
 
               <input id="slip-file-input" type="file" accept="image/*" onchange="handleSlipSelected(event)" class="hidden" />
@@ -659,9 +659,9 @@
 
               <div id="slip-preview-wrapper" class="hidden relative rounded-xl overflow-hidden border border-emerald-500/50 bg-zinc-900">
                 <img id="slip-preview-img" src="" alt="ตัวอย่างสลิป" class="max-h-32 w-full object-contain mx-auto bg-black/50" />
-                <div class="p-2 bg-zinc-950/90 flex items-center justify-between border-t border-zinc-800">
-                  <span id="slip-file-name" class="text-[11px] text-emerald-400 font-medium truncate max-w-[180px]">slip.jpg</span>
-                  <button type="button" onclick="clearSlipFile()" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-[11px] font-bold transition">
+                <div class="p-2 bg-zinc-950/90 flex items-center justify-between gap-2 border-t border-zinc-800">
+                  <span id="slip-file-name" class="text-[11px] text-emerald-400 font-medium truncate">slip.jpg</span>
+                  <button type="button" onclick="clearSlipFile()" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-[11px] font-bold shrink-0 transition">
                     เปลี่ยนรูป
                   </button>
                 </div>
@@ -755,13 +755,13 @@
       const boxWallet = document.getElementById('wallet-box');
 
       if (method === 'PROMPTPAY') {
-        tabPP.className = 'py-2 px-3 rounded-xl border border-sky-500 bg-sky-500/15 text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
-        tabWallet.className = 'py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-orange-400/50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        tabPP.className = 'py-2 px-2.5 rounded-xl border border-sky-500 bg-sky-500/15 text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        tabWallet.className = 'py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-orange-400/50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
         boxPP.classList.remove('hidden');
         boxWallet.classList.add('hidden');
       } else {
-        tabWallet.className = 'py-2 px-3 rounded-xl border border-orange-400 bg-orange-500/15 text-orange-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
-        tabPP.className = 'py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-sky-500/50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        tabWallet.className = 'py-2 px-2.5 rounded-xl border border-orange-400 bg-orange-500/15 text-orange-300 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+        tabPP.className = 'py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-sky-500/50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
         boxWallet.classList.remove('hidden');
         boxPP.classList.add('hidden');
       }
@@ -776,13 +776,13 @@
         btn.disabled = false;
         btn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg shadow-sky-500/30 transition cursor-pointer';
         btn.textContent = 'แจ้งโอนเงิน & ยืนยันสั่งซื้อ';
-        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0';
         badge.textContent = '✓ แนบสลิปแล้ว';
       } else {
         btn.disabled = true;
         btn.className = 'w-full py-3 rounded-xl bg-zinc-800 text-zinc-500 cursor-not-allowed font-extrabold text-sm transition';
         btn.textContent = 'กรุณาแนบสลิปก่อนยืนยันการโอน';
-        badge.className = 'px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold';
+        badge.className = 'px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold shrink-0';
         badge.textContent = 'จำเป็นต้องแนบ';
       }
     }
@@ -863,7 +863,7 @@
             <span class="max-w-[95px] sm:max-w-[140px] truncate">@${currentCustomer.roblox_username}</span>
           </button>
         `;
-        if (guestBadge) guestBadge.textContent = 'จำชื่ออัตโนมัติจากบัญชีสมาชิก';
+        if (guestBadge) guestBadge.textContent = 'จำชื่อจากบัญชี';
 
         const checkoutInput = document.getElementById('checkout-roblox-user');
         if (checkoutInput && !checkoutInput.value) checkoutInput.value = currentCustomer.roblox_username;
@@ -876,7 +876,7 @@
             <span>เข้าสู่ระบบ</span>
           </button>
         `;
-        if (guestBadge) guestBadge.textContent = 'สั่งได้ทันทีไม่ต้องสมัคร';
+        if (guestBadge) guestBadge.textContent = 'สั่งได้ทันที';
       }
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
@@ -1350,7 +1350,7 @@
             <p class="text-xs sm:text-sm font-bold text-white truncate">${c.name}</p>
             <p class="text-[11px] text-sky-400">จำนวน ${c.qty} ชิ้น</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="changeCartQty(${c.id}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition">-</button>
             <span class="w-5 text-center text-xs font-bold">${c.qty}</span>
             <button type="button" onclick="changeCartQty(${c.id}, 1)" class="w-7 h-7 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">+</button>
