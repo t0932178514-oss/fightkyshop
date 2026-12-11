@@ -28,7 +28,7 @@
       backdrop-filter: blur(14px);
     }
 
-    /* ==================== ระบบไฟ LED สีแดงรอบจอ & การ์ด (ลดแสงขอบลง 40%) ==================== */
+    /* ==================== ระบบไฟ LED สีแดงรอบจอ & การ์ด (ความสว่างลด 40%) ==================== */
     @keyframes ledFlowHorizontal {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -127,7 +127,7 @@
 </head>
 <body class="min-h-screen flex flex-col pb-12">
 
-  <!-- หลอดไฟ LED สีแดงวิ่งรอบขอบจอ 4 ด้าน (ความสว่างลดลง 40%) -->
+  <!-- หลอดไฟ LED สีแดงวิ่งรอบขอบจอ 4 ด้าน -->
   <div class="led-screen-top"></div>
   <div class="led-screen-bottom"></div>
   <div class="led-screen-left"></div>
@@ -192,16 +192,16 @@
     </div>
   </div>
 
-  <!-- Modal ประวัติการสั่งซื้อของฉัน (My Orders) -->
+  <!-- 1. Modal ประวัติการซื้อขาย (Purchase History) -->
   <div id="my-orders-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
     <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-red-500/35 shadow-2xl">
       <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i data-lucide="package-search" class="w-5 h-5 text-red-400"></i>
-            <span>ประวัติการสั่งซื้อของฉัน (My Orders)</span>
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
+            <span>ประวัติการซื้อขาย</span>
           </h3>
-          <p id="my-orders-subtitle" class="text-xs text-emerald-400 mt-0.5">@username</p>
+          <p id="my-orders-subtitle" class="text-xs text-zinc-400 mt-0.5">ตรวจสอบสถานะการจัดส่งไอเทมของคุณ</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="loadMyOrders()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-400 transition" title="รีเฟรชสถานะ">
@@ -213,17 +213,134 @@
         </div>
       </div>
 
-      <div id="my-orders-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+      <!-- ช่องค้นหาประวัติการซื้อขายด้วยชื่อ Roblox -->
+      <div class="px-5 pt-4 pb-2">
+        <div class="flex gap-2">
+          <input id="search-order-username" type="text" placeholder="พิมพ์ชื่อ @Roblox เพื่อค้นหาประวัติการซื้อ..." class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          <button type="button" onclick="loadMyOrders()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition shrink-0">
+            ค้นหา
+          </button>
+        </div>
+      </div>
+
+      <div id="my-orders-list" class="p-5 pt-2 overflow-y-auto space-y-3 flex-1">
         <div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดรายการสั่งซื้อ...</div>
       </div>
 
-      <div class="p-4 border-t border-zinc-800 flex items-center justify-between bg-zinc-950/50 rounded-b-3xl">
-        <button type="button" onclick="logoutCustomer()" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-semibold flex items-center gap-1.5 transition">
+      <div id="my-orders-footer" class="p-4 border-t border-zinc-800 flex items-center justify-between bg-zinc-950/50 rounded-b-3xl">
+        <button id="logout-btn-in-orders" type="button" onclick="logoutCustomer()" class="hidden px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-semibold items-center gap-1.5 transition">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span>ออกจากระบบ</span>
         </button>
-        <button type="button" onclick="closeMyOrdersModal()" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition">
+        <button type="button" onclick="closeMyOrdersModal()" class="ml-auto px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition">
           ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal ประวัติแจ้งแอดมินหาของ (Item Request History) -->
+  <div id="request-history-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col border border-red-500/35 shadow-2xl">
+      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+            <span>ประวัติแจ้งแอดมินหาของ</span>
+          </h3>
+          <p class="text-xs text-zinc-400 mt-0.5">รายการไอเทมที่ลูกค้าแจ้งให้แอดมินหามาลงร้าน</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="loadRequestHistory()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-400 transition" title="รีเฟรชรายการ">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="closeRequestHistoryModal()" class="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 pt-4 pb-2">
+        <input id="search-req-input" type="text" oninput="renderRequestHistoryList()" placeholder="ค้นหาชื่อไอเทม หรือชื่อผู้แจ้ง..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <div id="request-history-list" class="p-5 pt-2 overflow-y-auto space-y-2.5 flex-1">
+        <div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการแจ้งหาของ...</div>
+      </div>
+
+      <div class="p-4 border-t border-zinc-800 flex items-center justify-end bg-zinc-950/50 rounded-b-3xl">
+        <button type="button" onclick="closeRequestHistoryModal()" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold transition">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal ประกาศแจ้งลูกค้า (Customer Notice) -->
+  <div id="notice-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-card red-led-box animate-pop-in rounded-3xl max-w-md w-full max-h-[88vh] flex flex-col border border-red-500/45 shadow-2xl">
+      <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="megaphone" class="w-5 h-5 text-red-400"></i>
+          <span>ประกาศแจ้งลูกค้า</span>
+        </h3>
+        <button type="button" onclick="closeNoticeModal()" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-zinc-200 leading-relaxed flex-1">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-500/15 via-blue-500/10 to-zinc-900 border border-sky-400/35 text-center">
+          <p class="text-sm sm:text-base font-extrabold text-sky-300">📢 ประกาศแจ้งลูกค้าที่สนใจซื้อเพชรกับทางร้าน 💎</p>
+        </div>
+
+        <div class="border-t border-zinc-800"></div>
+
+        <!-- เงื่อนไขการซื้อขาย -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-emerald-500/30 space-y-1.5">
+          <p class="font-bold text-emerald-400">📌 เงื่อนไขการซื้อขาย</p>
+          <p class="text-zinc-200">• ลูกค้าต้องมี <span class="text-amber-300 font-bold">เลเวล 50+ ขึ้นไป</span></p>
+        </div>
+
+        <!-- แจ้งให้ทราบเกี่ยวกับระบบตลาด -->
+        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 space-y-1">
+          <p class="font-bold text-amber-300">⚠️ แจ้งให้ทราบเกี่ยวกับระบบตลาด</p>
+          <p class="text-zinc-200">ขณะนี้ตลาดกำลังมีปัญหา (บัค) ทำให้การซื้อขายอาจล่าช้ากว่าปกติ</p>
+        </div>
+
+        <!-- วิธีซื้อขายที่รวดเร็วที่สุด -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-2">
+          <p class="font-bold text-sky-300">🚀 วิธีซื้อขายที่รวดเร็วที่สุด</p>
+          <ol class="list-decimal list-inside space-y-1 text-zinc-200">
+            <li>ลูกค้าต้องลงประมูลไอเทมที่ต้องการขาย</li>
+            <li>ลูกค้าต้องค้นหาและเจอไอเทมประมูลของตัวเองด้วย</li>
+            <li>ทางร้านจะทำการค้นหาไอเทมของลูกค้าเช่นกัน</li>
+          </ol>
+        </div>
+
+        <!-- วิธีค้นหาไอเทมของตัวเอง -->
+        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-1.5">
+          <p class="font-bold text-purple-300">🔎 วิธีค้นหาไอเทมของตัวเอง</p>
+          <p class="text-zinc-200">ให้ลูกค้าพิมพ์ชื่อไอเทมที่ตัวเองลงขายลงในช่องค้นหา เพื่อตรวจสอบและหาไอเทมของตัวเองให้เจอ</p>
+        </div>
+
+        <!-- กรณีค้นหาไอเทมของตัวเองไม่เจอ -->
+        <div class="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/35 space-y-1.5">
+          <p class="font-bold text-red-400">❗ กรณีค้นหาไอเทมของตัวเองไม่เจอ</p>
+          <p class="text-zinc-200">ให้ลูกค้ากด <span class="text-amber-300 font-bold">ดึงของคืน</span> แล้วทำการลงประมูลใหม่อีกครั้งครับ</p>
+        </div>
+
+        <div class="border-t border-zinc-800"></div>
+
+        <div class="text-center space-y-1.5 pt-1">
+          <p class="text-zinc-300">💎 ขอความร่วมมือลูกค้าทุกท่านปฏิบัติตามขั้นตอนดังกล่าว เพื่อให้การซื้อขายรวดเร็วและสะดวกยิ่งขึ้น</p>
+          <p class="font-bold text-pink-300">🙏 ขอบคุณที่ไว้วางใจใช้บริการกับทางร้านครับ ❤️</p>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-zinc-800">
+        <button type="button" onclick="closeNoticeModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold text-xs sm:text-sm transition">
+          รับทราบ / ปิดประกาศ
         </button>
       </div>
     </div>
@@ -303,7 +420,7 @@
   </nav>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-5">
 
     <!-- แบนเนอร์สถานะร้านกรอบไฟ LED สีแดงเรืองแสง -->
     <div id="store-status-banner" class="glass-card red-led-box rounded-2xl p-4 border border-red-500/45 flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -328,6 +445,54 @@
       </div>
     </div>
 
+    <!-- ช่องหัวข้อ 3 ปุ่มให้กดเข้าไปดูได้ -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <!-- ช่องที่ 1: ประวัติการซื้อขาย -->
+      <button type="button" onclick="openMyOrdersModal()" class="glass-card red-led-card rounded-2xl p-4 border border-emerald-500/35 hover:border-emerald-400 text-left flex items-center gap-3.5 group transition">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <h2 class="text-sm font-bold text-white group-hover:text-emerald-300 transition">ประวัติการซื้อขาย</h2>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-emerald-400 transition"></i>
+          </div>
+          <p class="text-[11px] text-zinc-400 truncate mt-0.5">เช็กสถานะออเดอร์และรายการที่สั่งซื้อ</p>
+        </div>
+      </button>
+
+      <!-- ช่องที่ 2: ประวัติแจ้งแอดมินหาของ -->
+      <button type="button" onclick="openRequestHistoryModal()" class="glass-card red-led-card rounded-2xl p-4 border border-amber-400/35 hover:border-amber-400 text-left flex items-center gap-3.5 group transition">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <h2 class="text-sm font-bold text-white group-hover:text-amber-300 transition">ประวัติแจ้งแอดมินหาของ</h2>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-amber-300 transition"></i>
+          </div>
+          <p class="text-[11px] text-zinc-400 truncate mt-0.5">ดูรายการขอไอเทมและสถานะการหาของ</p>
+        </div>
+      </button>
+
+      <!-- ช่องที่ 3: แจ้งลูกค้า -->
+      <button type="button" onclick="openNoticeModal()" class="glass-card red-led-card rounded-2xl p-4 border border-red-500/40 hover:border-red-400 text-left flex items-center gap-3.5 group transition relative overflow-hidden">
+        <div class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <i data-lucide="megaphone" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-1">
+            <h2 class="text-sm font-bold text-white group-hover:text-red-300 transition flex items-center gap-1.5">
+              <span>แจ้งลูกค้า</span>
+              <span class="px-1.5 py-0.5 rounded bg-red-500/25 text-red-300 text-[9px] font-extrabold">สำคัญ</span>
+            </h2>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-red-400 transition"></i>
+          </div>
+          <p class="text-[11px] text-zinc-400 truncate mt-0.5">เงื่อนไขซื้อเพชร เลเวล 50+ &amp; ระบบตลาด</p>
+        </div>
+      </button>
+    </div>
+
     <!-- ช่องค้นหาและหมวดหมู่ -->
     <div class="flex flex-col sm:flex-row gap-3">
       <div class="relative flex-1">
@@ -350,10 +515,15 @@
 
     <!-- กล่องขอไอเทมเพิ่มเติม -->
     <div class="glass-card rounded-2xl p-5 border border-red-500/25 shadow-[0_0_15px_rgba(239,68,68,0.11)]">
-      <h2 class="text-sm sm:text-base font-bold text-red-400 red-led-text flex items-center gap-2 mb-2">
-        <i data-lucide="sparkles" class="w-4 h-4"></i>
-        <span>หาของชิ้นไหนไม่เจอ? พิมพ์บอกแอดมินให้หามาลงได้!</span>
-      </h2>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="text-sm sm:text-base font-bold text-red-400 red-led-text flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>หาของชิ้นไหนไม่เจอ? พิมพ์บอกแอดมินให้หามาลงได้!</span>
+        </h2>
+        <button type="button" onclick="openRequestHistoryModal()" class="text-[11px] font-semibold text-amber-300 hover:underline shrink-0">
+          ดูประวัติที่แจ้ง &rarr;
+        </button>
+      </div>
       <form onsubmit="submitItemRequest(event)" class="flex flex-col sm:flex-row gap-2.5">
         <input id="req-item-name" type="text" required placeholder="ชื่อไอเทม / ตัวละครที่อยากได้..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500" />
         <input id="req-customer-name" type="text" placeholder="ชื่อติดต่อกลับ (เช่น @Roblox หรือ Discord)" class="sm:w-60 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500" />
@@ -483,6 +653,7 @@
     let appliedPromo = null;
     let selectedPaymentMethod = 'PROMPTPAY';
     let selectedSlipFile = null;
+    let allItemRequests = [];
 
     let currentCustomer = null;
     let authMode = 'login';
@@ -736,17 +907,32 @@
       if (db) await db.auth.signOut();
       currentCustomer = null;
       document.getElementById('checkout-roblox-user').value = '';
+      document.getElementById('search-order-username').value = '';
       renderCustomerNav();
       closeMyOrdersModal();
       showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
     }
 
+    // ==================== 1. ประวัติการซื้อขาย ====================
     function openMyOrdersModal() {
-      if (!currentCustomer) return openAuthModal('login');
-      document.getElementById('my-orders-subtitle').textContent = `บัญชีสมาชิก: @${currentCustomer.roblox_username}`;
+      const searchInput = document.getElementById('search-order-username');
+      const logoutBtn = document.getElementById('logout-btn-in-orders');
+
+      if (currentCustomer) {
+        document.getElementById('my-orders-subtitle').textContent = `บัญชีสมาชิก: @${currentCustomer.roblox_username}`;
+        if (!searchInput.value) searchInput.value = currentCustomer.roblox_username;
+        logoutBtn.classList.remove('hidden');
+        logoutBtn.classList.add('flex');
+      } else {
+        document.getElementById('my-orders-subtitle').textContent = 'พิมพ์ชื่อ @Roblox เพื่อเช็กสถานะหรือดูรายการสั่งซื้อล่าสุด';
+        logoutBtn.classList.add('hidden');
+        logoutBtn.classList.remove('flex');
+      }
+
       const modal = document.getElementById('my-orders-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
       loadMyOrders();
     }
 
@@ -757,16 +943,17 @@
     }
 
     async function loadMyOrders() {
-      if (!db || !currentCustomer) return;
+      if (!db) return;
       const list = document.getElementById('my-orders-list');
-      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการสั่งซื้อ...</div>`;
+      const searchUser = document.getElementById('search-order-username').value.trim().replace(/^@+/, '');
+      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการซื้อขาย...</div>`;
 
-      const { data, error } = await db
-        .from('orders')
-        .select('*')
-        .ilike('roblox_username', currentCustomer.roblox_username)
-        .order('id', { ascending: false })
-        .limit(30);
+      let query = db.from('orders').select('*').order('id', { ascending: false }).limit(30);
+      if (searchUser) {
+        query = query.ilike('roblox_username', `%${searchUser}%`);
+      }
+
+      const { data, error } = await query;
 
       if (error) {
         list.innerHTML = `<div class="text-center text-red-400 text-xs py-6">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
@@ -774,7 +961,7 @@
       }
 
       if (!data || !data.length) {
-        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">ยังไม่มีประวัติการสั่งซื้อในชื่อ @${currentCustomer.roblox_username}</div>`;
+        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">${searchUser ? `ไม่พบประวัติการสั่งซื้อของ @${searchUser}` : 'ยังไม่มีประวัติการสั่งซื้อในระบบ'}</div>`;
         return;
       }
 
@@ -784,18 +971,105 @@
         return `
           <div class="p-3.5 rounded-2xl bg-zinc-900/90 border ${isPending ? 'border-amber-400/40' : 'border-zinc-800'} space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amber-300">${o.order_code || '#' + o.id}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-amber-300">${o.order_code || '#' + o.id}</span>
+                <span class="text-[11px] font-semibold text-zinc-400">@${o.roblox_username || '-'}</span>
+              </div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">
                 ${isPending ? '⏳ รอส่งไอเทม' : '✓ ส่งสำเร็จแล้ว'}
               </span>
             </div>
             <p class="text-xs text-zinc-200 leading-relaxed">${o.items_summary}</p>
-            <div class="flex items-center justify-end text-[11px] text-zinc-400 pt-1">
+            <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+              <span>${o.payment_method === 'TRUEMONEY_WALLET' ? 'วอเลท' : 'พร้อมเพย์'}</span>
               <span>${timeStr}</span>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    // ==================== 2. ประวัติแจ้งแอดมินหาของ ====================
+    function openRequestHistoryModal() {
+      const modal = document.getElementById('request-history-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      loadRequestHistory();
+    }
+
+    function closeRequestHistoryModal() {
+      const modal = document.getElementById('request-history-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function loadRequestHistory() {
+      if (!db) return;
+      const list = document.getElementById('request-history-list');
+      list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">กำลังโหลดประวัติการแจ้งหาของ...</div>`;
+
+      const { data, error } = await db
+        .from('item_requests')
+        .select('*')
+        .order('id', { ascending: false })
+        .limit(40);
+
+      if (error) {
+        list.innerHTML = `<div class="text-center text-red-400 text-xs py-6">โหลดข้อมูลไม่สำเร็จ: ${error.message}</div>`;
+        return;
+      }
+
+      allItemRequests = data || [];
+      renderRequestHistoryList();
+    }
+
+    function renderRequestHistoryList() {
+      const list = document.getElementById('request-history-list');
+      const keyword = (document.getElementById('search-req-input').value || '').trim().toLowerCase();
+
+      const filtered = allItemRequests.filter(r =>
+        (r.requested_item || '').toLowerCase().includes(keyword) ||
+        (r.customer_name || '').toLowerCase().includes(keyword)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-center text-zinc-400 text-sm py-8">ยังไม่มีรายการแจ้งหาของในระบบ</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(r => {
+        const isDone = r.status === 'done' || r.status === 'completed';
+        const timeStr = r.created_at ? new Date(r.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '';
+        return `
+          <div class="p-3.5 rounded-2xl bg-zinc-900/90 border ${isDone ? 'border-emerald-500/35' : 'border-amber-400/35'} space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white">${r.requested_item}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${isDone ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
+                ${isDone ? '✓ หามาลงแล้ว' : '⏳ กำลังหาของ'}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-zinc-400">
+              <span>ผู้แจ้ง: ${r.customer_name || 'ลูกค้าหน้าร้าน'}</span>
+              <span>${timeStr}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 3. ประกาศแจ้งลูกค้า ====================
+    function openNoticeModal() {
+      const modal = document.getElementById('notice-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+
+    function closeNoticeModal() {
+      const modal = document.getElementById('notice-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function openThankYouModal(orderCode) {
