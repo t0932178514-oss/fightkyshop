@@ -524,7 +524,7 @@
 
   </main>
 
-  <!-- ==================== หน้าต่างตะกร้า & ชำระเงินแบบลอยด้านล่าง (จัดกึ่งกลางพอดีจอ) ==================== -->
+  <!-- ==================== หน้าต่างตะกร้า & ชำระเงินแบบลอยด้านล่าง ==================== -->
   <div id="floating-checkout-dock" class="hidden fixed bottom-3 left-0 right-0 mx-auto z-[60] w-[94%] max-w-4xl animate-float-up">
     <div class="glass-card blue-led-box rounded-3xl border border-sky-400/60 shadow-[0_-10px_40px_rgba(2,132,199,0.35)] overflow-hidden">
 
@@ -539,7 +539,7 @@
               <span class="text-xs sm:text-sm font-extrabold text-white truncate">ตะกร้า &amp; โอนเงิน</span>
               <span id="float-summary-badge" class="px-2 py-0.5 rounded-full bg-sky-500/25 border border-sky-400/40 text-sky-300 text-[10px] sm:text-[11px] font-bold shrink-0">0 ชิ้น</span>
             </div>
-            <p id="float-mini-items" class="text-[11px] text-zinc-400 truncate">แตะเพื่อกรอกชื่อ โอนเงิน และแนบสลิป</p>
+            <p id="float-mini-items" class="text-[11px] text-zinc-400 truncate">แตะเพื่อดูสรุปราคา สแกน QR และแนบสลิป</p>
           </div>
         </div>
 
@@ -554,14 +554,14 @@
         </div>
       </div>
 
-      <!-- เนื้อหาข้างในหน้าต่างลอย (รายการสินค้า + โอนเงิน + แนบสลิป) -->
-      <div id="floating-checkout-body" class="p-4 sm:p-5 max-h-[70vh] overflow-y-auto overflow-x-hidden">
+      <!-- เนื้อหาข้างในหน้าต่างลอย -->
+      <div id="floating-checkout-body" class="p-4 sm:p-5 max-h-[72vh] overflow-y-auto overflow-x-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-          <!-- ฝั่งซ้าย: รายการสินค้า + ชื่อ Roblox + โค้ดส่วนลด -->
+          <!-- ฝั่งซ้าย: รายการสินค้า + ชื่อ Roblox + โค้ดส่วนลด + กล่องสรุปราคาปกติและส่วนลด -->
           <div class="space-y-3.5 min-w-0">
             <div>
               <label class="block text-xs font-bold text-zinc-300 mb-1.5">1. รายการสินค้าที่เลือก</label>
-              <div id="cart-items-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+              <div id="cart-items-list" class="space-y-2 max-h-36 overflow-y-auto pr-1"></div>
             </div>
 
             <div>
@@ -580,9 +580,39 @@
               </div>
               <p id="promo-status-text" class="text-[11px] text-emerald-400 mt-1 hidden"></p>
             </div>
+
+            <!-- กล่องคำนวณราคาปกติ หักส่วนลดตามข้อเสนอ และแสดงยอดสุทธิ -->
+            <div class="p-3.5 rounded-2xl bg-zinc-950/95 border border-sky-500/35 space-y-2 text-xs">
+              <div class="flex items-center justify-between text-zinc-300">
+                <span>ราคาปกติรวม (<span id="summary-qty-count">0</span> ชิ้น)</span>
+                <span class="font-semibold">฿<span id="summary-subtotal">0</span></span>
+              </div>
+
+              <div id="summary-bulk-row" class="hidden flex items-center justify-between text-emerald-400">
+                <span id="summary-bulk-label">โปรโมชันซื้อครบ 2 ชิ้น ลดเพิ่ม 5%</span>
+                <span class="font-bold">-฿<span id="summary-bulk-discount">0</span></span>
+              </div>
+
+              <div id="summary-promo-row" class="hidden flex items-center justify-between text-amber-300">
+                <span id="summary-promo-label">ส่วนลดโค้ดพิเศษ</span>
+                <span class="font-bold">-฿<span id="summary-promo-discount">0</span></span>
+              </div>
+
+              <div id="summary-offer-hint" class="px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-[11px] text-sky-300">
+                💡 ซื้อเพิ่มอีก 1 ชิ้น รับส่วนลดโปรโมชัน 5% ทันที!
+              </div>
+
+              <div class="pt-2 border-t border-zinc-800 flex items-center justify-between">
+                <span class="text-sm font-bold text-white">ยอดโอนสุทธิ</span>
+                <div class="text-right">
+                  <span id="summary-original-strike" class="hidden text-xs text-zinc-500 line-through mr-1.5">฿0</span>
+                  <span class="text-xl font-extrabold text-sky-400 blue-led-text">฿<span id="summary-total">0</span></span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- ฝั่งขวา: ช่องทางโอนเงิน + แนบสลิป + ปุ่มยืนยัน -->
+          <!-- ฝั่งขวา: ช่องทางโอนเงิน (QR พร้อมเพย์เปลี่ยนตามยอดสุทธิ) + แนบสลิป + ปุ่มยืนยัน -->
           <div class="space-y-3.5 min-w-0">
             <div class="space-y-2">
               <label class="block text-xs font-bold text-zinc-300">4. เลือกช่องทางการโอนเงิน</label>
@@ -597,10 +627,13 @@
                 </button>
               </div>
 
-              <!-- กล่องพร้อมเพย์ 0932178514 -->
+              <!-- กล่องพร้อมเพย์ 0932178514 (QR เปลี่ยนตามยอดราคาสุทธิอัตโนมัติ) -->
               <div id="promptpay-box" class="p-3.5 rounded-2xl bg-white text-zinc-900 text-center space-y-1.5">
-                <p class="text-xs font-extrabold text-blue-900">สแกน QR Code พร้อมเพย์ (093-217-8514)</p>
-                <img id="promptpay-qr-img" src="https://promptpay.io/0932178514.png" alt="PromptPay QR" class="w-32 h-32 mx-auto rounded-lg border border-zinc-200" />
+                <p class="text-xs font-extrabold text-blue-900">
+                  สแกน QR พร้อมเพย์ · ยอดโอน <span class="text-emerald-600 text-sm">฿<span id="qr-amount-label">0</span></span>
+                </p>
+                <img id="promptpay-qr-img" src="https://promptpay.io/0932178514.png" alt="PromptPay QR" class="w-36 h-36 mx-auto rounded-lg border border-zinc-200 bg-white" />
+                <p class="text-[10px] text-zinc-500">QR Code ระบุยอดเงินตามราคาหลังหักส่วนลดให้อัตโนมัติ</p>
                 <div>
                   <button type="button" onclick="copyNumber('0932178514', 'พร้อมเพย์')" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] inline-flex items-center gap-1 transition">
                     <i data-lucide="copy" class="w-3 h-3"></i>
@@ -612,7 +645,9 @@
               <!-- กล่องวอเลท 2 เบอร์ (0932178514 และ 0933904769) -->
               <div id="wallet-box" class="hidden p-3.5 rounded-2xl bg-gradient-to-br from-orange-500/15 to-amber-500/10 border border-orange-400/40 space-y-2">
                 <div class="text-center">
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[10px] font-bold">TrueMoney Wallet (เลือกโอนเบอร์ใดก็ได้)</span>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[10px] font-bold">
+                    TrueMoney Wallet · โอนยอด ฿<span id="wallet-amount-label">0</span>
+                  </span>
                 </div>
 
                 <div class="p-2.5 rounded-xl bg-zinc-950/85 border border-orange-400/30 flex items-center justify-between gap-2">
@@ -736,7 +771,8 @@
         toggleIcon.setAttribute('data-lucide', 'chevron-down');
       } else {
         body.classList.add('hidden');
-        toggleText.textContent = 'โอนเงิน & แนบสลิป';
+        const { total } = calculatePricing();
+        toggleText.textContent = `ชำระเงิน ฿${total}`;
         toggleIcon.setAttribute('data-lucide', 'chevron-up');
       }
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
@@ -772,10 +808,12 @@
     function updateConfirmButtonState() {
       const btn = document.getElementById('confirm-order-btn');
       const badge = document.getElementById('slip-badge-status');
+      const { total } = calculatePricing();
+
       if (selectedSlipFile) {
         btn.disabled = false;
         btn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg shadow-sky-500/30 transition cursor-pointer';
-        btn.textContent = 'แจ้งโอนเงิน & ยืนยันสั่งซื้อ';
+        btn.textContent = `แจ้งโอนเงิน ฿${total.toLocaleString()} & ยืนยันสั่งซื้อ`;
         badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0';
         badge.textContent = '✓ แนบสลิปแล้ว';
       } else {
@@ -999,7 +1037,7 @@
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
 
-    // ==================== 1. ประวัติการซื้อขาย (ดูได้เฉพาะของตัวเอง) ====================
+    // ==================== 1. ประวัติการซื้อขาย ====================
     function openMyOrdersModal() {
       const logoutBtn = document.getElementById('logout-btn-in-orders');
       const refreshBtn = document.getElementById('refresh-orders-btn');
@@ -1073,7 +1111,7 @@
             </div>
             <p class="text-xs text-zinc-200 leading-relaxed">${o.items_summary}</p>
             <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
-              <span>${o.payment_method === 'TRUEMONEY_WALLET' ? 'วอเลท' : 'พร้อมเพย์'}</span>
+              <span>ยอดโอน <strong class="text-sky-400">฿${o.total_amount}</strong> · ${o.payment_method === 'TRUEMONEY_WALLET' ? 'วอเลท' : 'พร้อมเพย์'}</span>
               <span>${timeStr}</span>
             </div>
           </div>
@@ -1081,7 +1119,7 @@
       }).join('');
     }
 
-    // ==================== 2. ประวัติแจ้งแอดมินหาของ (ดูได้เฉพาะของตัวเอง) ====================
+    // ==================== 2. ประวัติแจ้งแอดมินหาของ ====================
     function openRequestHistoryModal() {
       const refreshBtn = document.getElementById('refresh-requests-btn');
 
@@ -1307,7 +1345,7 @@
       const bulkDiscount = bulkGroups > 0 ? Math.round(subtotal * 0.05) : 0;
       const promoDiscount = appliedPromo ? Number(appliedPromo.discount || 0) : 0;
       const total = Math.max(1, subtotal - bulkDiscount - promoDiscount);
-      return { subtotal, bulkDiscount, promoDiscount, total };
+      return { subtotal, totalItems, bulkGroups, bulkDiscount, promoDiscount, total };
     }
 
     function renderFloatingCart() {
@@ -1323,8 +1361,9 @@
 
       dock.classList.remove('hidden');
 
-      const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
-      document.getElementById('float-summary-badge').textContent = `${totalQty} ชิ้น`;
+      const { subtotal, totalItems, bulkDiscount, promoDiscount, total } = calculatePricing();
+
+      document.getElementById('float-summary-badge').textContent = `${totalItems} ชิ้น · ฿${total.toLocaleString()}`;
       document.getElementById('float-mini-items').textContent = cart.map(c => `${c.name} x${c.qty}`).join(', ');
 
       const toggleText = document.getElementById('float-toggle-text');
@@ -1335,7 +1374,7 @@
         toggleIcon.setAttribute('data-lucide', 'chevron-down');
       } else {
         body.classList.add('hidden');
-        toggleText.textContent = 'โอนเงิน & แนบสลิป';
+        toggleText.textContent = `ชำระเงิน ฿${total.toLocaleString()}`;
         toggleIcon.setAttribute('data-lucide', 'chevron-up');
       }
 
@@ -1348,7 +1387,7 @@
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800">
           <div class="min-w-0 flex-1">
             <p class="text-xs sm:text-sm font-bold text-white truncate">${c.name}</p>
-            <p class="text-[11px] text-sky-400">จำนวน ${c.qty} ชิ้น</p>
+            <p class="text-[11px] text-sky-400">฿${c.price.toLocaleString()} × ${c.qty} = <strong class="text-white">฿${(c.price * c.qty).toLocaleString()}</strong></p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="changeCartQty(${c.id}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition">-</button>
@@ -1358,7 +1397,45 @@
         </div>
       `).join('');
 
-      document.getElementById('promptpay-qr-img').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_PHONE}.png`;
+      // อัปเดตกล่องคำนวณราคาปกติและส่วนลดตามข้อเสนอ
+      document.getElementById('summary-qty-count').textContent = totalItems;
+      document.getElementById('summary-subtotal').textContent = subtotal.toLocaleString();
+
+      const bulkRow = document.getElementById('summary-bulk-row');
+      const offerHint = document.getElementById('summary-offer-hint');
+      if (bulkDiscount > 0) {
+        bulkRow.classList.remove('hidden');
+        document.getElementById('summary-bulk-label').textContent = `โปรโมชันซื้อครบทุกๆ 2 ชิ้น (ลด 5%)`;
+        document.getElementById('summary-bulk-discount').textContent = bulkDiscount.toLocaleString();
+        offerHint.classList.add('hidden');
+      } else {
+        bulkRow.classList.add('hidden');
+        offerHint.classList.remove('hidden');
+      }
+
+      const promoRow = document.getElementById('summary-promo-row');
+      if (promoDiscount > 0 && appliedPromo) {
+        promoRow.classList.remove('hidden');
+        document.getElementById('summary-promo-label').textContent = `โค้ดส่วนลด (${appliedPromo.code})`;
+        document.getElementById('summary-promo-discount').textContent = promoDiscount.toLocaleString();
+      } else {
+        promoRow.classList.add('hidden');
+      }
+
+      const strikeEl = document.getElementById('summary-original-strike');
+      if (total < subtotal) {
+        strikeEl.textContent = `฿${subtotal.toLocaleString()}`;
+        strikeEl.classList.remove('hidden');
+      } else {
+        strikeEl.classList.add('hidden');
+      }
+      document.getElementById('summary-total').textContent = total.toLocaleString();
+
+      // อัปเดต QR Code พร้อมเพย์และยอดโอนตามราคาสุทธิอัตโนมัติ
+      document.getElementById('qr-amount-label').textContent = total.toLocaleString();
+      document.getElementById('wallet-amount-label').textContent = total.toLocaleString();
+      document.getElementById('promptpay-qr-img').src = `https://promptpay.io/${SHOP_CONFIG.PROMPTPAY_PHONE}/${total}.png`;
+
       updateConfirmButtonState();
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
     }
@@ -1382,7 +1459,7 @@
         statusText.classList.remove('hidden');
       } else {
         appliedPromo = data;
-        statusText.textContent = `ใช้โค้ด ${data.code} สำเร็จ!`;
+        statusText.textContent = `ใช้โค้ด ${data.code} สำเร็จ! ลดเพิ่ม ฿${Number(data.discount).toLocaleString()}`;
         statusText.className = 'text-[11px] text-emerald-400 mt-1';
         statusText.classList.remove('hidden');
       }
@@ -1440,7 +1517,7 @@
 
         if (SHOP_CONFIG.DISCORD_WEBHOOK && SHOP_CONFIG.DISCORD_WEBHOOK.startsWith('http')) {
           const webhookPayload = {
-            content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💳 ช่องทางโอน: ${selectedPaymentMethod}\n💰 ยอดคำนวณ: **฿${total}**${slipUrl ? `\n🧾 สลิปโอนเงิน: ${slipUrl}` : ''}`
+            content: `🛒 **มีออเดอร์ใหม่เข้า!** (${orderCode})\n👤 ลูกค้า Roblox: \`${robloxUser}\`\n📦 รายการ: ${itemsSummary}\n💳 ช่องทางโอน: ${selectedPaymentMethod}\n💰 ยอดโอนสุทธิ: **฿${total}**${slipUrl ? `\n🧾 สลิปโอนเงิน: ${slipUrl}` : ''}`
           };
           if (slipUrl) {
             webhookPayload.embeds = [{ image: { url: slipUrl }, color: 3447003 }];
